@@ -1,8 +1,11 @@
 import express from "express";
 import fs from "fs";
 import path from "path";
+import { timingSafeEqual } from "crypto";
+import { isIP } from "net";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
+import { Firestore } from "@google-cloud/firestore";
 import {
   DISCOVERY_CATEGORIES,
   COIMBATORE_NEIGHBOURHOODS,
@@ -20,28 +23,82 @@ import {
 } from "./src/data/contact.ts";
 
 import {
-  logClickEvent,
-  updateClickEvent,
-  getFraudRadarSummary,
-  clearFraudLogs,
+  applyClickEventUpdate,
+  createClickLogEntry,
+  summarizeClickLogs,
+  type ClickLogEntry,
 } from "./src/data/fraudRadar.ts";
 
+function safeEqual(a: string, b: string): boolean {
+  const aHash = Buffer.from(a);
+  const bHash = Buffer.from(b);
+  return aHash.length === bHash.length && timingSafeEqual(aHash, bHash);
+}
+
+function requireAdmin(req: express.Request, res: express.Response, next: express.NextFunction) {
+  res.setHeader("Cache-Control", "no-store");
+  const expectedUsername = process.env.ADMIN_USERNAME;
+  const expectedPassword = process.env.ADMIN_PASSWORD;
+  if (!expectedUsername || !expectedPassword) {
+    return res.status(503).send("Admin access is not configured.");
+  }
+
+  const header = req.get("authorization") || "";
+  const match = header.match(/^Basic\s+(.+)$/i);
+  if (!match) {
+    res.setHeader("WWW-Authenticate", 'Basic realm="Get Taxi Security Dashboard", charset="UTF-8"');
+    return res.status(401).send("Authentication required.");
+  }
+
+  let supplied = "";
+  try {
+    supplied = Buffer.from(match[1], "base64").toString("utf8");
+  } catch {
+    supplied = "";
+  }
+  const separator = supplied.indexOf(":");
+  const username = separator >= 0 ? supplied.slice(0, separator) : "";
+  const password = separator >= 0 ? supplied.slice(separator + 1) : "";
+  if (!safeEqual(username, expectedUsername) || !safeEqual(password, expectedPassword)) {
+    res.setHeader("WWW-Authenticate", 'Basic realm="Get Taxi Security Dashboard", charset="UTF-8"');
+    return res.status(401).send("Invalid credentials.");
+  }
+  next();
+}
+
+function isSameOriginRequest(req: express.Request): boolean {
+  const origin = req.get("origin");
+  if (!origin) return true;
+  try {
+    return new URL(origin).host === req.get("host");
+  } catch {
+    return false;
+  }
+}
+
 function extractClientIp(req: express.Request): string {
+  const normalize = (value: string) => {
+    const candidate = value.trim().replace(/^::ffff:/, "");
+    return isIP(candidate) ? candidate : "";
+  };
   const forwarded = req.headers["x-forwarded-for"];
   if (typeof forwarded === "string") {
     const first = forwarded.split(",")[0].trim();
-    if (first) return first.replace(/^::ffff:/, "");
+    const candidate = normalize(first);
+    if (candidate) return candidate;
   }
   const cfIp = req.headers["cf-connecting-ip"];
   if (typeof cfIp === "string" && cfIp) {
-    return cfIp.trim();
+    const candidate = normalize(cfIp);
+    if (candidate) return candidate;
   }
   const realIp = req.headers["x-real-ip"];
   if (typeof realIp === "string" && realIp) {
-    return realIp.trim();
+    const candidate = normalize(realIp);
+    if (candidate) return candidate;
   }
   const remote = req.socket?.remoteAddress || req.ip || "127.0.0.1";
-  return remote.replace(/^::ffff:/, "");
+  return normalize(remote) || "unknown";
 }
 
 function sanitizeField(val: unknown, maxLen = 240): string {
@@ -51,9 +108,38 @@ function sanitizeField(val: unknown, maxLen = 240): string {
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: "64kb" }));
-  app.use(express.text({ type: ["text/plain", "application/x-www-form-urlencoded"] }));
-  const PORT = 3000;
+  app.disable("x-powered-by");
+  const PORT = Number(process.env.PORT) || 8080;
+  const firestore = new Firestore({ ignoreUndefinedProperties: true });
+  const clickLogsCollection = firestore.collection("clickLogs");
+  const pendingUpdatesCollection = firestore.collection("pendingClickUpdates");
+  const defaultSecurityOrigins = process.env.NODE_ENV === "production"
+    ? "https://gettaxikovai.in,https://www.gettaxikovai.in"
+    : "http://localhost:3000,http://localhost:5173";
+  const allowedOrigins = new Set(
+    (process.env.SECURITY_ALLOWED_ORIGINS || defaultSecurityOrigins)
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  );
+
+  app.use("/api/security", (req: express.Request, res: express.Response, next: express.NextFunction) => {
+    const origin = req.get("origin");
+    if (origin && !allowedOrigins.has(origin) && !isSameOriginRequest(req)) {
+      return res.status(403).json({ ok: false, error: "Origin not allowed" });
+    }
+    if (origin) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Vary", "Origin");
+      res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+      res.setHeader("Access-Control-Max-Age", "600");
+    }
+    if (req.method === "OPTIONS") return res.sendStatus(204);
+    next();
+  });
+  app.use(express.json({ limit: "16kb" }));
+  app.use(express.text({ type: ["text/plain", "application/x-www-form-urlencoded"], limit: "16kb" }));
 
   // Directory Health & Metadata Status Endpoint
   app.get("/api/directory/status", (_req: express.Request, res: express.Response) => {
@@ -201,8 +287,8 @@ async function startServer() {
     }
   });
 
-  // Google Ads Click Fraud & IP Security Telemetry Endpoints
-  app.post("/api/security/log-click", (req: express.Request, res: express.Response) => {
+  // Public telemetry ingestion. Admin reads, deletes and dashboard access are authenticated below.
+  app.post("/api/security/log-click", async (req: express.Request, res: express.Response) => {
     try {
       let body = req.body;
       if (typeof body === "string") {
@@ -210,22 +296,61 @@ async function startServer() {
       }
       body = body || {};
 
+      const eventId = typeof body.id === "string" ? body.id : "";
+      if (!/^clk_[a-zA-Z0-9_-]{8,80}$/.test(eventId)) {
+        return res.status(400).json({ ok: false, error: "Invalid event ID" });
+      }
+
       const clientIp = extractClientIp(req);
-      const entry = logClickEvent({
+      const eventReference = clickLogsCollection.doc(eventId);
+      const pendingReference = pendingUpdatesCollection.doc(eventId);
+      const existingEvent = await eventReference.get();
+      if (existingEvent.exists) {
+        return res.json({ ok: true, entry: existingEvent.data() });
+      }
+
+      const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+      const recentFromIp = await clickLogsCollection
+        .where("ip", "==", clientIp)
+        .where("timestamp", ">=", new Date(cutoff).toISOString())
+        .orderBy("timestamp", "desc")
+        .limit(100)
+        .get();
+      const repeatVisits = recentFromIp.size + 1;
+      const rawLandingPage = sanitizeField(body.landingPage || "/", 200).split(/[?#]/, 1)[0];
+      const landingPage = rawLandingPage.startsWith("/") ? rawLandingPage : "/";
+      const eventDetails = {
         ip: clientIp,
-        isGoogleAd: Boolean(body.isGoogleAd),
+        isGoogleAd: body.isGoogleAd === true,
         gclid: typeof body.gclid === "string" ? sanitizeField(body.gclid, 150) : undefined,
         source: sanitizeField(body.source || "Direct", 80),
-        landingPage: sanitizeField(body.landingPage || "/", 200),
-        userAgent: sanitizeField(body.userAgent || req.headers["user-agent"] || "unknown", 300),
+        landingPage,
+        userAgent: sanitizeField(req.headers["user-agent"] || "unknown", 300),
         deviceType: body.deviceType === "mobile" || body.deviceType === "tablet" ? body.deviceType : "desktop",
-        sessionVisitsToday: Number(body.sessionVisitsToday) || 1,
-        dwellSeconds: Number(body.dwellSeconds) || 0,
-        area: typeof body.area === "string" ? sanitizeField(body.area, 100) : "",
-        coordinates: body.coordinates && typeof body.coordinates.lat === "number" && typeof body.coordinates.lng === "number"
-          ? { lat: body.coordinates.lat, lng: body.coordinates.lng }
-          : undefined,
-        interacted: Boolean(body.interacted),
+        sessionVisitsToday: repeatVisits,
+        dwellSeconds: 0,
+        area: "Location not collected",
+        interacted: false,
+      };
+      const entry = await firestore.runTransaction(async (transaction) => {
+        const [eventSnapshot, pendingSnapshot] = await Promise.all([
+          transaction.get(eventReference),
+          transaction.get(pendingReference),
+        ]);
+        if (eventSnapshot.exists) return eventSnapshot.data() as ClickLogEntry;
+
+        const pending = pendingSnapshot.data();
+        const created = createClickLogEntry({
+          ...eventDetails,
+          dwellSeconds: Math.max(0, Number(pending?.dwellSeconds) || 0),
+          interacted: pending?.interacted === true,
+        }, repeatVisits, eventId);
+        transaction.set(eventReference, {
+          ...created,
+          expireAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
+        });
+        if (pendingSnapshot.exists) transaction.delete(pendingReference);
+        return created;
       });
 
       return res.json({ ok: true, entry });
@@ -235,7 +360,7 @@ async function startServer() {
     }
   });
 
-  app.post("/api/security/update-dwell", (req: express.Request, res: express.Response) => {
+  app.post("/api/security/update-dwell", async (req: express.Request, res: express.Response) => {
     try {
       let body = req.body;
       if (typeof body === "string") {
@@ -244,22 +369,49 @@ async function startServer() {
       body = body || {};
 
       const id = typeof body.id === "string" ? body.id : "";
-      const dwellSeconds = Number(body.dwellSeconds) || 0;
-      const interacted = Boolean(body.interacted);
-      const coordinates = body.coordinates && typeof body.coordinates.lat === "number" && typeof body.coordinates.lng === "number"
-        ? { lat: body.coordinates.lat, lng: body.coordinates.lng }
-        : undefined;
+      if (!/^clk_[a-zA-Z0-9_-]{8,80}$/.test(id)) return res.status(400).json({ ok: false });
+      const eventReference = clickLogsCollection.doc(id);
+      const pendingReference = pendingUpdatesCollection.doc(id);
+      const requestedDwell = Math.min(86_400, Math.max(0, Number(body.dwellSeconds) || 0));
+      const requestedInteraction = body.interacted === true;
+      const result = await firestore.runTransaction(async (transaction) => {
+        const [eventSnapshot, pendingSnapshot] = await Promise.all([
+          transaction.get(eventReference),
+          transaction.get(pendingReference),
+        ]);
+        if (eventSnapshot.exists) {
+          const item = eventSnapshot.data() as ClickLogEntry;
+          const next = applyClickEventUpdate(item, {
+            dwellSeconds: requestedDwell,
+            interacted: requestedInteraction,
+          });
+          transaction.set(eventReference, next);
+          return "updated" as const;
+        }
 
-      updateClickEvent(id, { dwellSeconds, coordinates, interacted });
-      return res.json({ ok: true });
+        const pending = pendingSnapshot.data();
+        transaction.set(pendingReference, {
+          id,
+          dwellSeconds: Math.max(requestedDwell, Number(pending?.dwellSeconds) || 0),
+          interacted: requestedInteraction || pending?.interacted === true,
+          expireAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+        });
+        return "pending" as const;
+      });
+      return res.json({ ok: true, pending: result === "pending" });
     } catch {
-      return res.json({ ok: false });
+      return res.status(500).json({ ok: false });
     }
   });
 
-  app.get("/api/security/fraud-logs", (_req: express.Request, res: express.Response) => {
+  app.get("/api/security/fraud-logs", requireAdmin, async (_req: express.Request, res: express.Response) => {
     try {
-      const summary = getFraudRadarSummary();
+      const snapshot = await clickLogsCollection.orderBy("timestamp", "desc").limit(500).get();
+      const entries = snapshot.docs.map((doc) => {
+        const { expireAt: _expireAt, ...entry } = doc.data() as ClickLogEntry & { expireAt?: unknown };
+        return entry;
+      });
+      const summary = summarizeClickLogs(entries);
       return res.json(summary);
     } catch (err) {
       console.error("Failed to retrieve fraud radar logs:", err);
@@ -267,9 +419,20 @@ async function startServer() {
     }
   });
 
-  app.post("/api/security/clear-logs", (_req: express.Request, res: express.Response) => {
+  app.post("/api/security/clear-logs", requireAdmin, async (req: express.Request, res: express.Response) => {
     try {
-      clearFraudLogs();
+      if (!isSameOriginRequest(req)) {
+        return res.status(403).json({ ok: false, error: "Cross-origin request blocked" });
+      }
+      for (const collection of [clickLogsCollection, pendingUpdatesCollection]) {
+        while (true) {
+          const snapshot = await collection.limit(400).get();
+          if (snapshot.empty) break;
+          const batch = firestore.batch();
+          snapshot.docs.forEach((doc) => batch.delete(doc.ref));
+          await batch.commit();
+        }
+      }
       return res.json({ ok: true, message: "Fraud logs cleared successfully" });
     } catch {
       return res.status(500).json({ error: "Failed to clear logs" });
@@ -278,6 +441,14 @@ async function startServer() {
 
   const rootDir = process.cwd();
   const distPath = path.join(rootDir, "dist");
+
+  app.get("/admin-security.html", requireAdmin, (_req: express.Request, res: express.Response) => {
+    const adminPagePath = process.env.NODE_ENV === "production"
+      ? path.join(distPath, "admin-security.html")
+      : path.join(rootDir, "public", "admin-security.html");
+    res.setHeader("Cache-Control", "no-store");
+    return res.sendFile(adminPagePath);
+  });
 
   // Clean URL rewrite & 404 check middleware
   app.use((req: express.Request, res: express.Response, next: express.NextFunction) => {

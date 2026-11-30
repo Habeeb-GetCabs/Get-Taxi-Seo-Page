@@ -73,27 +73,27 @@
       <!-- Real-Time Metrics Grid -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl shadow-sm">
-          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Monitored Clicks</span>
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Recent Clicks</span>
           <span id="metric-total-clicks" class="text-2xl sm:text-4xl font-black text-white block">--</span>
-          <span class="text-[11px] text-slate-500 mt-1 block">Google Search & Direct visits</span>
+          <span class="text-[11px] text-slate-500 mt-1 block">Latest 500 stored visits</span>
         </div>
 
         <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl shadow-sm">
           <span class="text-xs font-bold text-rose-400 uppercase tracking-wider block mb-1">Suspicious / Repeat Clicks</span>
           <span id="metric-suspicious-clicks" class="text-2xl sm:text-4xl font-black text-rose-400 block">--</span>
-          <span class="text-[11px] text-slate-500 mt-1 block">Rapid bounces & repeat devices</span>
+          <span class="text-[11px] text-slate-500 mt-1 block">Rapid bounces & repeat visits in latest 500</span>
         </div>
 
         <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl shadow-sm">
           <span class="text-xs font-bold text-amber-400 uppercase tracking-wider block mb-1">Estimated Threat Rate</span>
           <span id="metric-fraud-rate" class="text-2xl sm:text-4xl font-black text-amber-400 block">--%</span>
-          <span class="text-[11px] text-slate-500 mt-1 block">% of paid ad traffic flagged</span>
+          <span class="text-[11px] text-slate-500 mt-1 block">% of paid visits flagged in latest 500</span>
         </div>
 
         <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl shadow-sm">
           <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider block mb-1">Unique Suspicious IPs</span>
           <span id="metric-unique-ips" class="text-2xl sm:text-4xl font-black text-emerald-400 block">--</span>
-          <span class="text-[11px] text-slate-500 mt-1 block">Ready for IP exclusion block</span>
+          <span class="text-[11px] text-slate-500 mt-1 block">Unique IPs in latest 500 records</span>
         </div>
       </div>
 
@@ -102,7 +102,7 @@
         <div class="p-5 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="text-lg font-black text-white">Live Visitor & Click Telemetry Log</h2>
-            <p class="text-xs text-slate-400">Captured in real-time with Google Click ID (gclid) & detected area</p>
+            <p class="text-xs text-slate-400">Metrics cover the latest 500 records; the table shows the latest 100. Google Click ID is shown when present. Precise location is not collected.</p>
           </div>
 
           <div class="flex items-center gap-2">
@@ -219,12 +219,21 @@
     <script>
       let currentLogs = [];
 
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[char]);
+      }
+
       function fetchLogs() {
         const refreshBtn = document.getElementById('refresh-btn');
         refreshBtn.innerHTML = '<span>⏳ Refreshing...</span>';
         
         fetch('/api/security/fraud-logs')
-          .then(r => r.json())
+          .then(r => {
+            if (!r.ok) throw new Error(r.status === 401 ? 'Sign in to view security logs.' : 'Unable to load security logs.');
+            return r.json();
+          })
           .then(data => {
             currentLogs = data.recentLogs || [];
             document.getElementById('metric-total-clicks').textContent = data.totalLogs;
@@ -281,13 +290,13 @@
                 </span>
               </td>
               <td class="p-4 font-mono font-bold text-white flex items-center gap-2">
-                <span>${item.ip}</span>
-                <button onclick="navigator.clipboard.writeText('${item.ip}'); alert('IP Copied: ${item.ip}');" class="text-slate-500 hover:text-amber-400 cursor-pointer p-0.5" title="Copy IP">
+                <span>${escapeHtml(item.ip)}</span>
+                <button data-copy-ip="${escapeHtml(item.ip)}" class="text-slate-500 hover:text-amber-400 cursor-pointer p-0.5" title="Copy IP">
                   📋
                 </button>
               </td>
               <td class="p-4 font-bold text-amber-300">
-                ${item.area || 'Coimbatore Region'}
+                ${escapeHtml(item.area || 'Location not collected')}
               </td>
               <td class="p-4 text-slate-400">${timeFormatted}</td>
               <td class="p-4 text-center">
@@ -299,11 +308,11 @@
                 ${item.dwellSeconds > 0 ? item.dwellSeconds + 's' : '< 1s'}
               </td>
               <td class="p-4 max-w-xs truncate text-slate-400">
-                <span class="block text-slate-200 font-semibold truncate">${item.landingPage}</span>
-                ${item.gclid ? `<span class="block font-mono text-[10px] text-amber-400/80 truncate">gclid: ${item.gclid}</span>` : '<span class="text-[10px] text-slate-500">Non-Ad Visit</span>'}
+                <span class="block text-slate-200 font-semibold truncate">${escapeHtml(item.landingPage)}</span>
+                ${item.gclid ? `<span class="block font-mono text-[10px] text-amber-400/80 truncate">gclid: ${escapeHtml(item.gclid)}</span>` : '<span class="text-[10px] text-slate-500">Non-Ad Visit</span>'}
               </td>
               <td class="p-4 max-w-xs text-xs">
-                ${(item.threatReasons || []).map(r => `<span class="block text-[11px] text-slate-400">• ${r}</span>`).join('')}
+                ${(item.threatReasons || []).map(r => `<span class="block text-[11px] text-slate-400">• ${escapeHtml(r)}</span>`).join('')}
               </td>
             </tr>
           `;
@@ -312,6 +321,11 @@
 
       document.getElementById('threat-filter').addEventListener('change', renderTable);
       document.getElementById('refresh-btn').addEventListener('click', fetchLogs);
+      document.getElementById('clicks-table-body').addEventListener('click', event => {
+        const button = event.target.closest('button[data-copy-ip]');
+        if (!button) return;
+        navigator.clipboard.writeText(button.dataset.copyIp).then(() => alert('IP copied: ' + button.dataset.copyIp));
+      });
 
       document.getElementById('copy-ips-btn').addEventListener('click', () => {
         fetch('/api/security/fraud-logs')

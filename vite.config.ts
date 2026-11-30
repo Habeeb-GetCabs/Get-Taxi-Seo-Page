@@ -18,8 +18,17 @@ function getHtmlEntries() {
 }
 
 export default defineConfig(() => {
+  const securityApiBaseUrl = (process.env.VITE_SECURITY_API_BASE_URL || '').replace(/\/+$/, '');
   return {
     base: './',
+    plugins: [{
+      name: 'security-api-runtime-config',
+      transformIndexHtml(html) {
+        const encodedBaseUrl = JSON.stringify(securityApiBaseUrl).replace(/</g, '\\u003c');
+        const config = `<script>window.GTK_SECURITY_API_BASE_URL = ${encodedBaseUrl};</script>`;
+        return html.replace('</head>', `${config}\n</head>`);
+      },
+    }],
     build: {
       rollupOptions: {
         input: getHtmlEntries(),

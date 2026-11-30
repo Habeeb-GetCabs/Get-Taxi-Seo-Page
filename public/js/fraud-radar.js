@@ -5,78 +5,48 @@
 (function () {
   if (typeof window === 'undefined') return;
 
+  // Set at build time by Vite. Missing configuration keeps telemetry disabled on Pages.
+  var apiBase = String(window.GTK_SECURITY_API_BASE_URL || '').replace(/\/+$/, '');
+  if (!apiBase) return;
+
   var startTime = performance.now();
   var urlParams = new URLSearchParams(window.location.search);
   var gclid = urlParams.get('gclid') || '';
   var isGoogleAd = Boolean(gclid || urlParams.get('utm_source') === 'google' || document.referrer.indexOf('google.') !== -1);
   var userInteracted = false;
-  var clickEventId = null;
-  var userCoords = null;
+  var initialBeaconSent = false;
+  var clickEventId = 'clk_' + Date.now() + '_' + (
+    window.crypto && window.crypto.randomUUID
+      ? window.crypto.randomUUID().replace(/-/g, '')
+      : Math.random().toString(36).slice(2, 14)
+  );
 
-  // 1. Session & Daily Visit Tracking in LocalStorage
-  var todayKey = 'gtk_v_' + new Date().toISOString().slice(0, 10);
-  var currentVisits = 1;
-  try {
-    var storedVisits = parseInt(localStorage.getItem(todayKey) || '0', 10);
-    currentVisits = storedVisits + 1;
-    localStorage.setItem(todayKey, currentVisits.toString());
-  } catch (e) {
-    // LocalStorage unavailable/disabled
-  }
-
-  // 2. Device Detection
+  // Device category is coarse and does not request geolocation.
   var ua = navigator.userAgent || '';
   var deviceType = /Mobi|Android|iPhone|iPad/i.test(ua) ? 'mobile' : /Tablet|iPad/i.test(ua) ? 'tablet' : 'desktop';
 
-  // 3. High-Accuracy Location Probe (HTML5 Geolocation)
-  if ('geolocation' in navigator) {
-    navigator.geolocation.getCurrentPosition(
-      function (pos) {
-        if (pos && pos.coords) {
-          userCoords = {
-            lat: pos.coords.latitude,
-            lng: pos.coords.longitude,
-          };
-          // If we got coords after initial beacon, update server
-          if (clickEventId) {
-            sendUpdateBeacon(false);
-          }
-        }
-      },
-      function () {
-        // User denied or timeout — graceful fallback to IP Gateway
-      },
-      { maximumAge: 600000, timeout: 3500, enableHighAccuracy: true }
-    );
-  }
-
   // 4. Send Initial Log Beacon
   function sendInitialBeacon() {
+    if (initialBeaconSent) return;
+    initialBeaconSent = true;
     var payload = {
+      id: clickEventId,
       isGoogleAd: isGoogleAd,
       gclid: gclid,
       source: isGoogleAd ? 'Google Ads Search' : (document.referrer ? 'Referral' : 'Direct'),
-      landingPage: window.location.pathname + window.location.search,
+      landingPage: window.location.pathname,
       userAgent: ua,
       deviceType: deviceType,
-      sessionVisitsToday: currentVisits,
       dwellSeconds: 0,
-      coordinates: userCoords,
       interacted: false,
     };
 
-    fetch('/api/security/log-click', {
+    fetch(apiBase + '/api/security/log-click', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
       keepalive: true,
     })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        if (data && data.entry) {
-          clickEventId = data.entry.id;
-        }
-      })
       .catch(function () {});
   }
 
@@ -86,14 +56,13 @@
     var payload = JSON.stringify({
       id: clickEventId,
       dwellSeconds: dwellSec,
-      coordinates: userCoords,
       interacted: userInteracted,
     });
 
     if (isUnload && navigator.sendBeacon) {
-      navigator.sendBeacon('/api/security/update-dwell', payload);
+      navigator.sendBeacon(apiBase + '/api/security/update-dwell', payload);
     } else {
-      fetch('/api/security/update-dwell', {
+      fetch(apiBase + '/api/security/update-dwell', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: payload,
@@ -131,11 +100,13 @@
   // Track unload / visibility changes
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') {
+      sendInitialBeacon();
       sendUpdateBeacon(true);
     }
   });
 
   window.addEventListener('beforeunload', function () {
+    sendInitialBeacon();
     sendUpdateBeacon(true);
   });
 
