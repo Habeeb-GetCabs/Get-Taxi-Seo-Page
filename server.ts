@@ -474,7 +474,10 @@ async function startServer() {
         }
       } else if (req.path.endsWith(".html")) {
         const requestedHtml = req.path.replace(/^\/+/, "");
-        if (!fs.existsSync(path.join(baseDir, requestedHtml))) {
+        const publicHtmlExists =
+          process.env.NODE_ENV !== "production" &&
+          fs.existsSync(path.join(rootDir, "public", requestedHtml));
+        if (!fs.existsSync(path.join(baseDir, requestedHtml)) && !publicHtmlExists) {
           const fallbackIndex = path.join(baseDir, "index.html");
           if (fs.existsSync(fallbackIndex)) {
             return res.status(404).sendFile(fallbackIndex);
