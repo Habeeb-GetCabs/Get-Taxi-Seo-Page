@@ -82,10 +82,33 @@
     document.body.appendChild(el);
   }
 
+  function loadGoogleTag() {
+    if (document.getElementById('gtk-google-tag')) return;
+    var script = document.createElement('script');
+    script.id = 'gtk-google-tag';
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-387L71HHYR';
+    script.onload = function () {
+      var consent = window.GTKTracking && typeof window.GTKTracking.getConsentState === 'function'
+        ? window.GTKTracking.getConsentState()
+        : readChoice();
+      if (consent && consent.analytics_storage === 'granted' && typeof window.gtag === 'function') {
+        window.gtag('event', 'page_view', {
+          page_location: window.location.origin + window.location.pathname,
+          page_path: window.location.pathname
+        });
+      }
+    };
+    document.head.appendChild(script);
+  }
+
   function init() {
     choice = readChoice();
     if (!choice) render();
-    else addSettingsButton();
+    else {
+      addSettingsButton();
+      if (choice.analytics_storage === 'granted' || choice.ad_storage === 'granted') loadGoogleTag();
+    }
     window.GTKConsentManager = {
       initialized: true,
       open: function () { choice = readChoice(); render(); },
