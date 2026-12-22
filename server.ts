@@ -75,9 +75,14 @@ function requireAdmin(req: express.Request, res: express.Response, next: express
 
 function isSameOriginRequest(req: express.Request): boolean {
   const origin = req.get("origin");
-  if (!origin) return true;
+  // Browser-originated admin mutations must carry an explicit same-origin Origin header.
+  if (!origin) return false;
   try {
-    return new URL(origin).host === req.get("host");
+    const parsed = new URL(origin);
+    const protocolAllowed = process.env.NODE_ENV === "production"
+      ? parsed.protocol === "https:"
+      : parsed.protocol === "https:" || parsed.protocol === "http:";
+    return protocolAllowed && parsed.host === req.get("host");
   } catch {
     return false;
   }
