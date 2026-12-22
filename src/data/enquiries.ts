@@ -255,11 +255,18 @@ export function computeEnquiryIdempotencyKey(
       input.destination.toLowerCase(),
       input.stops.join(">").toLowerCase(),
       input.tripType.toLowerCase(),
+      input.duration.toLowerCase(),
       input.vehicle.toLowerCase(),
       input.travelDate.toLowerCase(),
       input.returnDate.toLowerCase(),
+      input.pickupTime.toLowerCase(),
+      String(input.passengers),
+      input.luggage.toLowerCase(),
+      input.stops.join(">").toLowerCase(),
       (input.customerPhone || "").replace(/\D/g, ""),
       (input.customerName || "").toLowerCase(),
+      (input.placeName || "").toLowerCase(),
+      input.notes.toLowerCase(),
     ].join("|");
   }
   return createHash("sha256").update(basis).digest("hex");
