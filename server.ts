@@ -89,28 +89,8 @@ function isSameOriginRequest(req: express.Request): boolean {
 }
 
 function extractClientIp(req: express.Request): string {
-  const normalize = (value: string) => {
-    const candidate = value.trim().replace(/^::ffff:/, "");
-    return isIP(candidate) ? candidate : "";
-  };
-  const forwarded = req.headers["x-forwarded-for"];
-  if (typeof forwarded === "string") {
-    const first = forwarded.split(",")[0].trim();
-    const candidate = normalize(first);
-    if (candidate) return candidate;
-  }
-  const cfIp = req.headers["cf-connecting-ip"];
-  if (typeof cfIp === "string" && cfIp) {
-    const candidate = normalize(cfIp);
-    if (candidate) return candidate;
-  }
-  const realIp = req.headers["x-real-ip"];
-  if (typeof realIp === "string" && realIp) {
-    const candidate = normalize(realIp);
-    if (candidate) return candidate;
-  }
-  const remote = req.socket?.remoteAddress || req.ip || "127.0.0.1";
-  return normalize(remote) || "unknown";
+  const candidate = String(req.ip || req.socket?.remoteAddress || "").trim().replace(/^::ffff:/, "");
+  return isIP(candidate) ? candidate : "unknown";
 }
 
 function sanitizeField(val: unknown, maxLen = 240): string {
@@ -151,6 +131,9 @@ function sanitizeAttribution(raw: unknown): Record<string, string> | undefined {
 
 async function startServer() {
   const app = express();
+  // Cloud Run adds one trusted proxy hop and appends the verified client address to X-Forwarded-For.
+  // Trust only that hop; never choose the caller-controlled left-most X-Forwarded-For value.
+  app.set("trust proxy", 1);
   app.disable("x-powered-by");
   const PORT = Number(process.env.PORT) || 8080;
   const firestore = new Firestore({ ignoreUndefinedProperties: true });
