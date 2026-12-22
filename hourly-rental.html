@@ -410,13 +410,13 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1" for="hourly-pkg-select">Select Duration Package</label>
                     <select id="hourly-pkg-select" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-400 focus:outline-none">
                       <option value="1" data-km="10">1 Hour / 10 Kms Included</option>
-                      <option value="2" data-km="20">2 Hours / 20 Kms Included</option>
-                      <option value="3" data-km="30">3 Hours / 30 Kms Included</option>
-                      <option value="4" data-km="40">4 Hours / 40 Kms Included</option>
-                      <option value="6" data-km="60">6 Hours / 60 Kms Included</option>
-                      <option value="8" data-km="80" selected>8 Hours / 80 Kms (Executive Day)</option>
-                      <option value="10" data-km="100">10 Hours / 100 Kms Included</option>
-                      <option value="12" data-km="120">12 Hours / 120 Kms (Full Day Retention)</option>
+                      <option value="2" data-km="20">2 Hours / 20 Kms Free</option>
+                      <option value="3" data-km="30">3 Hours / 30 Kms Free</option>
+                      <option value="4" data-km="40">4 Hours / 40 Kms Free</option>
+                      <option value="6" data-km="60">6 Hours / 60 Kms Free</option>
+                      <option value="8" data-km="80" selected>8 Hours / 80 Kms Free</option>
+                      <option value="10" data-km="100">10 Hours / 100 Kms Free</option>
+                      <option value="12" data-km="120">12 Hours / 120 Kms Free</option>
                     </select>
                   </div>
 
@@ -1163,7 +1163,7 @@
               * Fast 10-Min Doorstep Pickup: Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.
             </p>
             <p class="text-slate-400 font-medium leading-relaxed mt-1">
-              Tariff Rate Card: One-Way Drop from ₹16/km (Sedan), ₹20/km (SUV), ₹20/km (Premium SUV) with 130 km min & ₹500 driver batta | Hourly Rentals from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs).
+              Tariff Rate Card: One-Way Drop from ₹17/km (Sedan), ₹20/km (SUV), ₹20/km (Premium SUV) with 130 km min & ₹500 driver batta | Hourly Rentals from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs).
             </p>
           </div>
           <div class="flex flex-wrap items-center md:justify-end gap-3 text-slate-400">
@@ -1274,13 +1274,9 @@
             pkgDisplay.textContent = `${hoursNum} ${hoursNum === 1 ? 'Hour' : 'Hours'} / ${km} KM Included`;
           }
 
-          let fareText = '';
-          if (vehicle === 'sedan') {
-            const fare = hoursNum === 1 ? 375 : (750 + ((hoursNum - 2) * 350));
-            fareText = `₹${fare.toLocaleString('en-IN')}`;
-          } else {
-            fareText = 'Contact Us for Quote';
-          }
+          const hourlyRate = hoursNum <= 2 ? 375 : (hoursNum <= 4 ? 350 : 300);
+          const fare = hoursNum * hourlyRate;
+          let fareText = `₹${fare.toLocaleString('en-IN')} (10 km free per hour; extra km ₹20/km)`;
 
           if (fareDisplay) {
             fareDisplay.textContent = fareText;
