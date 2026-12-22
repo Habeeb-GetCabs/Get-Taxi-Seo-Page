@@ -266,10 +266,10 @@ function generateHomePage() {
             ⏱️
           </div>
           <h3 class="text-lg font-bold text-slate-900 mb-1">Hourly Rentals</h3>
-          <p class="text-xs text-slate-500 mb-4">1 Hr ₹375 • 2 Hrs ₹750 • 4 Hrs ₹1,450 • 8 Hrs ₹2,850</p>
+          <p class="text-xs text-slate-500 mb-4">1–2 Hrs ₹375/hour • 3–4 Hrs ₹350/hour • 5–12 Hrs ₹300/hour</p>
           <div class="space-y-2 text-sm border-t border-amber-200 pt-3">
             <div class="flex justify-between"><span class="text-slate-600">1 Hr / 2 Hrs:</span> <strong class="text-slate-900">₹375 / ₹750</strong></div>
-            <div class="flex justify-between"><span class="text-slate-600">4 Hrs / 8 Hrs:</span> <strong class="text-emerald-700 font-bold">₹1,450 / ₹2,850</strong></div>
+            <div class="flex justify-between"><span class="text-slate-600">3–4 Hrs / 5–12 Hrs:</span> <strong class="text-emerald-700 font-bold">₹350/hour / ₹300/hour</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">12 Hrs Full Day:</span> <strong class="text-slate-900">₹4,250</strong></div>
           </div>
           <div class="mt-4 pt-3 border-t border-amber-200">
@@ -493,9 +493,9 @@ function generateHomePage() {
             <tr>
               <td class="py-3.5 px-4 font-bold text-white">Local Executive Rental (Sedan)</td>
               <td class="py-3.5 px-4">8 Hours Package</td>
-              <td class="py-3.5 px-4 font-extrabold text-amber-400">₹2,850</td>
-              <td class="py-3.5 px-4">₹28 / km</td>
-              <td class="py-3.5 px-4">₹350 / hr</td>
+              <td class="py-3.5 px-4 font-extrabold text-amber-400">₹2,400</td>
+              <td class="py-3.5 px-4">₹20 / km</td>
+              <td class="py-3.5 px-4">₹300 / hr</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-white">Airport Executive Transfer</td>
@@ -1282,7 +1282,10 @@ function generateHomePage() {
 
         distDisp.textContent = distText;
 
-        fareDisp.textContent = '₹' + estimatedFare.toLocaleString('en-IN');
+        const fareText = activeRideType === 'local' && currentDrivingKm > 25
+          ? '₹' + (estimatedFare - 20).toLocaleString('en-IN') + '~₹' + estimatedFare.toLocaleString('en-IN')
+          : '₹' + estimatedFare.toLocaleString('en-IN');
+        fareDisp.textContent = fareText;
         breakdownDisp.textContent = breakdownText;
 
         const msgText = 'Hello Get Taxi Kovai, I want to book a taxi:\\n\\n' +
@@ -1291,7 +1294,7 @@ function generateHomePage() {
             (activeRideType !== 'hourly' ? '• Drop: ' + (dropText || 'As requested') + '\\n' : '') +
             (distText ? '• Coverage: ' + distText + '\\n' : '') +
             '• Vehicle: ' + vehName + '\\n' +
-            '• Estimated Fare: ₹' + estimatedFare.toLocaleString('en-IN') + '\\n' + breakdownText + '\\n\\n' +
+            '• Estimated Fare: ' + fareText + '\\n' + breakdownText + '\\n\\n' +
             'Please confirm driver availability and prompt doorstep pickup.';
 
         whatsappBtn.href = 'https://wa.me/919043700334?text=' + encodeURIComponent(msgText);
@@ -1486,7 +1489,7 @@ function generateTariffsPage() {
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Capacity: <strong class="text-slate-900">${v.passengers} Passengers + ${v.luggage} Bags</strong></span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>One-Way Drop: <strong class="text-slate-900">${v.id === 'sedan' ? '₹17/km (+₹500 Batta)' : (v.id === 'suv' ? '₹20/km (+₹500 Batta)' : 'Custom Quote')}</strong></span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Zero surge pricing policy</span></li>
-                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>${v.id === 'sedan' ? 'Hourly rental: 1h ₹375 | 2h ₹750 | 4h ₹1,450 | 8h ₹2,850' : 'Custom hourly & tour packages available'}</span></li>
+                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>'Hourly: ₹375/hour (1–2h), ₹350/hour (3–4h), ₹300/hour (5–12h)'</span></li>
               </ul>
             </div>
             <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20get%20a%20fare%20quote%20for%20a%20${encodeURIComponent(v.name)}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tariffs_fleet_card" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs text-center shadow-md transition font-syne uppercase tracking-wider">
