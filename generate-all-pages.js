@@ -285,7 +285,7 @@ function generateHomePage() {
           <h3 class="text-lg font-bold text-slate-900 mb-1">One-Way Drop Taxi</h3>
           <p class="text-xs text-slate-500 mb-4">Sedan ₹17/km • SUV ₹20/km • Creta ₹20/km</p>
           <div class="space-y-2 text-sm border-t border-slate-200 pt-3">
-            <div class="flex justify-between"><span class="text-slate-600">One-Way Rates:</span> <strong class="text-emerald-700 font-bold">From ₹16 / km</strong></div>
+            <div class="flex justify-between"><span class="text-slate-600">One-Way Rates:</span> <strong class="text-emerald-700 font-bold">Sedan ₹17/km • SUV ₹20/km</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">Min Billable:</span> <strong class="text-slate-900">130 KM + ₹500 Batta</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">Extra Charges:</span> <strong class="text-slate-900">Tolls & Permits Extra</strong></div>
           </div>
@@ -338,7 +338,7 @@ function generateHomePage() {
           <div>
             <div class="flex justify-between items-start mb-3">
               <h3 class="text-lg font-bold text-slate-950 group-hover:text-amber-600 transition-colors">${rc.route}</h3>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-300/80 text-amber-950 font-black text-sm">₹${rc.fare}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-300/80 text-amber-950 font-black text-sm">Quote by tariff</span>
             </div>
             <p class="text-xs text-slate-500 font-semibold mb-2 flex items-center gap-1">
               <span class="text-amber-600 font-bold">📍</span> Distance: ${rc.distance}
@@ -348,7 +348,7 @@ function generateHomePage() {
               ${rc.attractions.map(att => `<span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-medium">• ${att}</span>`).join('')}
             </div>
           </div>
-          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20would%20like%20to%20book%20a%20cab%20for%20route%20${encodeURIComponent(rc.route)}%20(Fare%20₹${rc.fare})" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="fixed_route_card" class="block w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-center font-black text-xs shadow-md transition font-syne uppercase tracking-wider">
+          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20please%20quote%20the%20${encodeURIComponent(rc.route)}%20route%20using%20the%20current%20tariff." target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="fixed_route_card" class="block w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-center font-black text-xs shadow-md transition font-syne uppercase tracking-wider">
             Book Route on WhatsApp
           </a>
         </div>
@@ -387,7 +387,7 @@ function generateHomePage() {
               </div>
               <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
                 <div>
-                  <span class="text-[11px] text-slate-500 block">Starting From</span>
+                  <span class="text-[11px] text-slate-500 block">${tour.durationDays > 1 ? "Tour Fare Formula" : "Starting From"}</span>
                   <span class="text-xl font-black text-slate-900">${tour.durationDays > 1 ? "Calculated by tariff" : "₹" + tour.startingPrice.toLocaleString()}</span>
                 </div>
                 <a href="${pageUrl}" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
@@ -434,7 +434,7 @@ function generateHomePage() {
             </div>
             <p class="text-xs text-slate-600 mb-4">${v.popularFor}</p>
             <div class="bg-slate-50 rounded-xl p-3.5 space-y-1.5 text-xs border border-slate-200/80 mb-5">
-              <div class="flex justify-between"><span class="text-slate-500">One-Way Drop:</span> <strong class="text-slate-950 font-bold">${v.id === 'sedan' ? '₹16 / KM (+₹500 Batta)' : (v.id === 'suv' ? '₹20 / KM (+₹500 Batta)' : 'Custom Quote')}</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">One-Way Drop:</span> <strong class="text-slate-950 font-bold">${v.id === 'sedan' ? '₹17 / KM + ₹500 bata' : (v.id === 'suv' || v.id === 'crysta' ? '₹20 / KM + ₹500 bata' : 'Quote by vehicle')}</strong></div>
               <div class="flex justify-between"><span class="text-slate-500">Round Trip:</span> <strong class="text-slate-950 font-bold">₹${v.ratePerKmRoundTrip} / KM</strong></div>
               <div class="flex justify-between"><span class="text-slate-500">Min One-Way Distance:</span> <strong class="text-slate-700 font-semibold">${v.minKmOneWay} KM</strong></div>
             </div>
@@ -1420,7 +1420,7 @@ function generateTariffsPage() {
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 bg-white/95 backdrop-blur-xs p-6 rounded-2xl border border-amber-300 shadow-sm text-center">
           <div class="p-3">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-600 block">Sedan One-Way</span>
-            <span class="text-3xl sm:text-4xl font-black text-amber-600 mt-1 block">₹16 <span class="text-base font-bold text-slate-700">/ KM</span></span>
+            <span class="text-3xl sm:text-4xl font-black text-amber-600 mt-1 block">₹17 <span class="text-base font-bold text-slate-700">/ KM</span></span>
             <span class="text-[11px] text-slate-600 mt-1 block font-semibold">+ ₹500 Driver Batta • Min 130 KM</span>
           </div>
           <div class="p-3 border-y sm:border-y-0 sm:border-x border-slate-200">
@@ -1430,7 +1430,7 @@ function generateTariffsPage() {
           </div>
           <div class="p-3">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-600 block">SUV</span>
-            <span class="text-3xl sm:text-4xl font-black text-emerald-700 mt-1 block">₹25 <span class="text-base font-bold text-slate-700">/ KM</span></span>
+            <span class="text-3xl sm:text-4xl font-black text-emerald-700 mt-1 block">₹20 <span class="text-base font-bold text-slate-700">/ KM</span></span>
             <span class="text-[11px] text-slate-600 mt-1 block font-semibold">+ ₹500 Driver Batta • Min 130 KM</span>
           </div>
         </div>
@@ -1504,10 +1504,10 @@ function generateTariffsPage() {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="text-center max-w-3xl mx-auto mb-10">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 text-xs font-bold mb-2">
-          ⭐ Fixed Point-to-Point Package Fares
+          ⭐ Popular Routes • Tariff-Based Quotes
         </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">16 Fixed Point-to-Point Package Fares</h2>
-        <p class="text-sm text-slate-300 mt-1">Transparent package rates with doorstep pickup across Coimbatore.</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Popular Point-to-Point Routes</h2>
+        <p class="text-sm text-slate-300 mt-1">Route quotes are calculated using your selected vehicle and the applicable local or outstation tariff.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -1516,12 +1516,12 @@ function generateTariffsPage() {
           <div>
             <div class="flex justify-between items-start mb-2">
               <h3 class="font-bold text-slate-950 group-hover:text-amber-600 transition-colors text-base">${rc.route}</h3>
-              <span class="px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300/80 text-amber-950 font-extrabold text-sm">₹${rc.fare}</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300/80 text-amber-950 font-extrabold text-sm">Quote by tariff</span>
             </div>
             <p class="text-xs text-slate-500 font-medium mb-2">Distance: ${rc.distance}</p>
             <p class="text-xs text-slate-600 leading-relaxed mb-3">${rc.description}</p>
           </div>
-          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20book%20the%20${encodeURIComponent(rc.route)}%20cab%20package%20(Fare%20₹${rc.fare})" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tariffs_route_card" class="block w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-center font-bold text-xs shadow-md transition font-syne uppercase tracking-wider">
+          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20please%20quote%20the%20${encodeURIComponent(rc.route)}%20route%20using%20the%20current%20tariff." target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tariffs_route_card" class="block w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-center font-bold text-xs shadow-md transition font-syne uppercase tracking-wider">
             Book Route on WhatsApp
           </a>
         </div>
@@ -1637,7 +1637,7 @@ function generateToursDirectoryPage() {
             <div class="p-6 pt-0">
               <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
                 <div>
-                  <span class="text-xs text-slate-500 block">Starting Fare</span>
+                  <span class="text-xs text-slate-500 block">${tour.durationDays > 1 ? "Tour Fare Formula" : "Starting Fare"}</span>
                   <span class="text-2xl font-black text-slate-900">${tour.durationDays > 1 ? "Calculated by tariff" : "₹" + tour.startingPrice.toLocaleString()}</span>
                 </div>
                 <div class="flex gap-2">
