@@ -292,4 +292,26 @@ await test("7. Admin listing, filtering, summary counts, and status lifecycle tr
   assert.equal(convertedItems[0].statusHistory[2].status, "converted");
 });
 
+await test("8. Content-based idempotency keeps materially different passenger or trip details separate", async () => {
+  const store = createTransactionalMemoryRepo();
+  const common = {
+    sourceForm: "mmt-planner-form",
+    pickup: "Gandhipuram",
+    destination: "Ooty",
+    tripType: "Round-Trip",
+    vehicle: "Sedan",
+    travelDate: "2026-12-28",
+  };
+  const first = await persistEnquiry(store.repo, { ...common, passengers: 2, notes: "Two passengers" }, {
+    now: () => new Date("2026-12-21T10:15:00.000Z"),
+  });
+  const second = await persistEnquiry(store.repo, { ...common, passengers: 5, notes: "Five passengers" }, {
+    now: () => new Date("2026-12-21T10:15:00.000Z"),
+  });
+  assert.equal(first.statusCode, 201);
+  assert.equal(second.statusCode, 201);
+  assert.equal(second.body.duplicate, false);
+  assert.equal(store.enquiries.size, 2);
+});
+
 console.log(`\nALL ${passed} ENQUIRY PERSISTENCE TESTS PASSED.`);
