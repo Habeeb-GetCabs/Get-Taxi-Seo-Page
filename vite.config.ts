@@ -36,7 +36,12 @@ export default defineConfig(() => {
           "  gtag('consent', 'default', defaults);",
           "})();"
         ].join('\n');
-        const consentReady = html.replace("gtag('js', new Date());", consentBootstrap);
+        const googleTagGated = html
+          .replace(/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-387L71HHYR"><\/script>\s*/i, '')
+          .replace("gtag('config', 'G-387L71HHYR');", "gtag('config', 'G-387L71HHYR', { send_page_view: false });")
+          .replace("gtag('config', 'AW-17918498714');", "gtag('config', 'AW-17918498714', { send_page_view: false });")
+          .replace("gtag('config', 'GT-5NR4LTD2');", "gtag('config', 'GT-5NR4LTD2', { send_page_view: false });");
+        const consentReady = googleTagGated.replace("gtag('js', new Date());", consentBootstrap);
         const withConsentScript = consentReady.includes('/js/conversion-tracking.js') && !consentReady.includes('/js/consent-manager.js')
           ? consentReady.replace('</head>', '<script src="/js/consent-manager.js" defer></script>\n</head>')
           : consentReady;
