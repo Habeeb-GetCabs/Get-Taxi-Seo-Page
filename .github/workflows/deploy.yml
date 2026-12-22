@@ -33,6 +33,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Regenerate tariff-driven static pages
+        run: npx tsx generate-all-pages.js
+
       - name: Run conversion tracking regression tests
         run: node tests/conversion-tracking.test.mjs
 
