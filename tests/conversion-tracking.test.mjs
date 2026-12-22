@@ -815,4 +815,34 @@ await test('11. Static HTML audit: all 35 form pages use /api/enquiries and zero
   assert.equal(formPages, 35);
 });
 
+await test('12. Optional analytics and advertising consent default to denied until an explicit choice', async () => {
+  const s = createTrackerSandbox();
+  assert.equal(s.GTK.getConsentState().analytics_storage, 'denied');
+  assert.equal(s.GTK.getConsentState().ad_storage, 'denied');
+  assert.equal(s.GTK.getConsentState().ad_user_data, 'denied');
+  assert.equal(s.GTK.getConsentState().ad_personalization, 'denied');
+  assert.equal(s.GTK.trackEvent('phone_click', {}), false);
+  assert.equal(s.events.length, 0);
+
+  s.GTK.setConsentState({
+    analytics_storage: 'granted',
+    ad_storage: 'granted',
+    ad_user_data: 'granted',
+    ad_personalization: 'granted',
+  });
+  assert.equal(s.GTK.getConsentState().analytics_storage, 'granted');
+  assert.equal(s.GTK.trackEvent('phone_click', {}), true);
+  assert.equal(s.events.length, 1);
+
+  s.GTK.setConsentState({
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  assert.equal(s.GTK.getConsentState().analytics_storage, 'denied');
+  assert.equal(s.GTK.trackEvent('phone_click', {}), false);
+  assert.equal(s.events.length, 1);
+});
+
 console.log(`\nALL ${results.length} STAGE-TWO/THREE TRACKING TESTS PASSED.`);
