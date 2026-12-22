@@ -270,7 +270,7 @@ function generateHomePage() {
           <div class="space-y-2 text-sm border-t border-amber-200 pt-3">
             <div class="flex justify-between"><span class="text-slate-600">1 Hr / 2 Hrs:</span> <strong class="text-slate-900">₹375 / ₹750</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">3–4 Hrs / 5–12 Hrs:</span> <strong class="text-emerald-700 font-bold">₹350/hour / ₹300/hour</strong></div>
-            <div class="flex justify-between"><span class="text-slate-600">12 Hrs Full Day:</span> <strong class="text-slate-900">₹4,250</strong></div>
+            <div class="flex justify-between"><span class="text-slate-600">10 km free per hour; extra km:</span> <strong class="text-slate-900">₹20/km</strong></div>
           </div>
           <div class="mt-4 pt-3 border-t border-amber-200">
             <a href="hourly-rental.html" class="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1">Explore Hourly Packages &rarr;</a>
@@ -283,10 +283,10 @@ function generateHomePage() {
             🚀
           </div>
           <h3 class="text-lg font-bold text-slate-900 mb-1">One-Way Drop Taxi</h3>
-          <p class="text-xs text-slate-500 mb-4">Sedan ₹17/km • SUV ₹20/km • Creta ₹20/km</p>
+          <p class="text-xs text-slate-500 mb-4">Sedan ₹17/km • SUV ₹20/km</p>
           <div class="space-y-2 text-sm border-t border-slate-200 pt-3">
             <div class="flex justify-between"><span class="text-slate-600">One-Way Rates:</span> <strong class="text-emerald-700 font-bold">Sedan ₹17/km • SUV ₹20/km</strong></div>
-            <div class="flex justify-between"><span class="text-slate-600">Min Billable:</span> <strong class="text-slate-900">130 KM + ₹500 Batta</strong></div>
+            <div class="flex justify-between"><span class="text-slate-600">Min Billable:</span> <strong class="text-slate-900">130 km minimum + ₹500 driver bata</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">Extra Charges:</span> <strong class="text-slate-900">Tolls & Permits Extra</strong></div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-200">
@@ -1397,7 +1397,7 @@ function generateTariffsPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Call Taxi In Coimbatore Tariffs & Rate Card - Get Taxi Kovai",
-    "description": "Transparent One-Way taxi tariff: Sedan ₹17/km, SUV ₹20/km + ₹500 driver batta (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.",
+    "description": "Transparent One-Way taxi tariff: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.",
     "url": `${SITE_URL}/tariffs.html`
   };
 
@@ -1487,7 +1487,7 @@ function generateTariffsPage() {
               </div>
               <ul class="space-y-2 text-xs text-slate-600 mt-4 mb-6">
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Capacity: <strong class="text-slate-900">${v.passengers} Passengers + ${v.luggage} Bags</strong></span></li>
-                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>One-Way Drop: <strong class="text-slate-900">${v.id === 'sedan' ? '₹17/km (+₹500 Batta)' : (v.id === 'suv' ? '₹20/km (+₹500 Batta)' : 'Custom Quote')}</strong></span></li>
+                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>One-Way Drop: <strong class="text-slate-900">${v.id === 'sedan' ? '₹17/km (+₹500 driver bata)' : (v.id === 'suv' ? '₹20/km (+₹500 Batta)' : 'Custom Quote')}</strong></span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Zero surge pricing policy</span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>'Hourly: ₹375/hour (1–2h), ₹350/hour (3–4h), ₹300/hour (5–12h)'</span></li>
               </ul>
