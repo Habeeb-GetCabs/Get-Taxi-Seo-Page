@@ -25,7 +25,8 @@
       if (typeof window.gtag === 'function') window.gtag('consent', 'update', next);
     }
     choice = readChoice() || next;
-    render();
+    var panel = document.getElementById('gtk-cookie-consent');
+    if (panel) panel.remove();
     addSettingsButton();
     if (granted) loadGoogleTag();
   }
