@@ -1397,7 +1397,7 @@ function generateTariffsPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Call Taxi In Coimbatore Tariffs & Rate Card - Get Taxi Kovai",
-    "description": "Transparent One-Way taxi tariff: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.",
+    "description": "Transparent One-Way taxi tariff: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (minimum 130 km charged distance; tolls and permits extra). Hourly rentals from ₹375.",
     "url": `${SITE_URL}/tariffs.html`
   };
 
@@ -1487,7 +1487,7 @@ function generateTariffsPage() {
               </div>
               <ul class="space-y-2 text-xs text-slate-600 mt-4 mb-6">
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Capacity: <strong class="text-slate-900">${v.passengers} Passengers + ${v.luggage} Bags</strong></span></li>
-                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>One-Way Drop: <strong class="text-slate-900">${v.id === 'sedan' ? '₹17/km (+₹500 driver bata)' : (v.id === 'suv' ? '₹20/km (+₹500 Batta)' : 'Custom Quote')}</strong></span></li>
+                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>One-Way Drop: <strong class="text-slate-900">${v.id === 'sedan' ? '₹17/km (+₹500 driver bata)' : (v.id === 'suv' ? '₹20/km (+₹500 driver bata)' : 'Custom Quote')}</strong></span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Zero surge pricing policy</span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>'Hourly: ₹375/hour (1–2h), ₹350/hour (3–4h), ₹300/hour (5–12h)'</span></li>
               </ul>
@@ -1572,7 +1572,7 @@ function generateTariffsPage() {
 
   return generateHtmlPage({
     title: 'Call Taxi In Coimbatore Tariffs & Rate Card | Get Taxi Kovai +91 90437 00334',
-    description: 'One-Way Drop taxi tariff: Sedan ₹17/km, SUV ₹20/km + ₹500 driver batta (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.',
+    description: 'One-Way Drop taxi tariff: Sedan ₹17/km, SUV ₹20/km + ₹500 driver bata (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.',
     keywords: 'Call Taxi In Coimbatore tariff, Coimbatore taxi rate card, Ooty drop taxi price, one way taxi Coimbatore rate card, outstation cab tariff Coimbatore, Kovai call taxi +91 90437 00334',
     canonicalUrl: `${SITE_URL}/tariffs.html`,
     activeNav: 'tariffs',
@@ -2757,7 +2757,7 @@ function generateAboutPage() {
             Founded in the heart of Gandhipuram, Coimbatore, <strong>Get Taxi Kovai</strong> was built to solve a major frustration among passengers: unexpected surge pricing, driver cancellations, and exorbitant return kilometer charges on one-way outstation trips.
           </p>
           <p>
-            We introduced transparent rates (<strong class="text-slate-900">local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km</strong>, <strong class="text-slate-900">One-Way Drop: Sedan ₹17/km, SUV ₹20/km + ₹500 driver batta</strong>, and <strong class="text-slate-900">Sedan round trip ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km</strong>) with a simple policy: what you are quoted is what you pay.
+            We introduced transparent rates (<strong class="text-slate-900">local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km</strong>, <strong class="text-slate-900">One-Way Drop: Sedan ₹17/km, SUV ₹20/km + ₹500 driver bata</strong>, and <strong class="text-slate-900">Sedan round trip ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km</strong>) with a simple policy: what you are quoted is what you pay.
           </p>
           <p>
             Today, our network covers over 500+ verified vehicles ranging from compact hatchbacks to executive sedans, spacious Ertigas, luxury Innova Crystas, and 14-seater Tempo Travellers.
