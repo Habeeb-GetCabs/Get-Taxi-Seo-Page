@@ -207,7 +207,7 @@ function getFooter() {
             Coimbatore’s most trusted call taxi, local discovery directory, and outstation cab network. Serving local city rides, CJB Airport drops, Nilgiri hill station tours, and inter-district one-way drops with transparent fares.
           </p>
           <p class="text-[11px] text-amber-400/90 leading-relaxed font-semibold mb-6 bg-amber-400/10 p-2.5 rounded-lg border border-amber-400/20">
-            *Transparent Tariff Schedule: One-Way Drop from ₹16/km (Sedan), ₹20/km (SUV), ₹25/km (Premium SUV) | Hourly Rentals from ₹375 (1 hr), ₹750 (2 hrs), ₹1,450 (4 hrs) & ₹2,850 (8 hrs).
+            Tariffs: Local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km. One-way: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (130 km minimum). Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Hourly: ₹375/hour (1–2h), ₹350/hour (3–4h), ₹300/hour (5–12h); 10 km free/hour, extra km ₹20. Multi-day tours: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500), no driver bata.
           </p>
           <div class="flex items-center gap-3 text-white font-semibold">
             <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-amber-400 text-xs">⭐ 4.9 / 5.0</span>
