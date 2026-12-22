@@ -242,12 +242,12 @@ function getFooter() {
         <div>
           <h4 class="text-white font-bold text-base mb-4 tracking-wide">Popular Cab Routes</h4>
           <ul class="space-y-2.5 text-xs">
-            <li><a href="tour-ooty-coonoor.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>Coimbatore to Ooty Taxi</span> <span class="text-amber-400 font-semibold">₹3,500</span></a></li>
+            <li><a href="tour-ooty-coonoor.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>Coimbatore to Ooty Taxi</span> <span class="text-amber-400 font-semibold">2-Day Tour</span></a></li>
             <li><a href="tour-isha-yoga.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>Coimbatore to Isha Yoga Adiyogi</span> <span class="text-amber-400 font-semibold">₹3,000</span></a></li>
             <li><a href="tour-valparai.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>Coimbatore to Valparai 40 Bends</span> <span class="text-amber-400 font-semibold">Tour Package</span></a></li>
             <li><a href="tour-kodaikanal.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>Coimbatore to Kodaikanal</span> <span class="text-amber-400 font-semibold">Tour Package</span></a></li>
             <li><a href="blog-coimbatore-airport-cjb-taxi-transfer-guide.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>CJB Airport Transfers</span> <span class="text-amber-400 font-semibold">24/7 Pickup</span></a></li>
-            <li><a href="blog-coimbatore-to-bangalore-bengaluru-one-way-drop-taxi-fares-guide.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>Coimbatore to Bangalore Drop</span> <span class="text-amber-400 font-semibold">₹16/km</span></a></li>
+            <li><a href="blog-coimbatore-to-bangalore-bengaluru-one-way-drop-taxi-fares-guide.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>Coimbatore to Bangalore Drop</span> <span class="text-amber-400 font-semibold">₹17/km</span></a></li>
           </ul>
         </div>
 
@@ -287,7 +287,7 @@ function getFooter() {
             * Fast 10-Min Doorstep Pickup: Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.
           </p>
           <p class="text-slate-400 font-medium leading-relaxed mt-1">
-            Tariff Rate Card: One-Way Drop from ₹16/km (Sedan), ₹20/km (SUV), ₹25/km (Premium SUV) with 130 km min & ₹500 driver batta | Hourly Rentals from ₹375 (1 hr), ₹750 (2 hrs), ₹1,450 (4 hrs) & ₹2,850 (8 hrs).
+            Tariffs: Local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km. One-way: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (130 km minimum). Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Hourly: ₹375/hour (1–2h), ₹350/hour (3–4h), ₹300/hour (5–12h); 10 km free/hour, extra km ₹20. Multi-day tours: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500), no driver bata.
           </p>
         </div>
         <div class="flex flex-wrap items-center md:justify-end gap-3 text-slate-400">
