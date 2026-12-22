@@ -96,7 +96,7 @@ function generateHomePage() {
           </h1>
 
           <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-            Experience reliable, transparent taxi travel with Coimbatore’s premier call taxi service. Instant local city rides, One-Way Drops (Sedan ₹16/km, SUV ₹20/km, Premium SUV / Creta ₹25/km), and Hourly Rentals (from ₹375 for 1 Hr & ₹750 for 2 Hrs). 6,000+ satisfied customers, verified drivers, and zero hidden charges.
+            Experience reliable, transparent taxi travel with Coimbatore’s premier call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Rentals (from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs)). 6,000+ satisfied customers, verified drivers, and zero hidden charges.
             <span class="block text-xs text-slate-400 mt-1">*Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.</span>
           </p>
 
@@ -283,7 +283,7 @@ function generateHomePage() {
             🚀
           </div>
           <h3 class="text-lg font-bold text-slate-900 mb-1">One-Way Drop Taxi</h3>
-          <p class="text-xs text-slate-500 mb-4">Sedan ₹16/km • SUV ₹20/km • Creta ₹25/km</p>
+          <p class="text-xs text-slate-500 mb-4">Sedan ₹17/km • SUV ₹20/km • Creta ₹20/km</p>
           <div class="space-y-2 text-sm border-t border-slate-200 pt-3">
             <div class="flex justify-between"><span class="text-slate-600">One-Way Rates:</span> <strong class="text-emerald-700 font-bold">From ₹16 / km</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">Min Billable:</span> <strong class="text-slate-900">130 KM + ₹500 Batta</strong></div>
@@ -388,7 +388,7 @@ function generateHomePage() {
               <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
                 <div>
                   <span class="text-[11px] text-slate-500 block">Starting From</span>
-                  <span class="text-xl font-black text-slate-900">₹${tour.startingPrice.toLocaleString()}</span>
+                  <span class="text-xl font-black text-slate-900">${tour.durationDays > 1 ? "Calculated by tariff" : "₹" + tour.startingPrice.toLocaleString()}</span>
                 </div>
                 <a href="${pageUrl}" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
                   View Details &rarr;
@@ -779,7 +779,7 @@ function generateHomePage() {
             <li>
               <a href="oneway.html" class="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 hover:shadow-xs transition group">
                 <span class="font-bold text-slate-800 group-hover:text-amber-600">Coimbatore to Bangalore</span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[10px]">₹16/km</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[10px]">₹17/km</span>
               </a>
             </li>
           </ul>
@@ -1216,14 +1216,16 @@ function generateHomePage() {
           distText = '~' + km + ' KM Local';
           bookingSummary = 'Local Ride from ' + pickupText + ' to ' + dropText;
 
-          if (isCrysta) {
-            breakdownText = '*Premium 7-Seater Toyota Innova Crysta AC • Call or WhatsApp for custom quote';
-          } else if (isSedan) {
+          if (isSedan) {
             estimatedFare = Math.round(80 + (km * 28));
-            breakdownText = '*Estimated Fare for Executive AC Sedan • Fast doorstep pickup across Coimbatore';
+            breakdownText = '*Sedan: ₹80 base + ₹28/km';
           } else {
-            estimatedFare = Math.round(100 + (km * 40));
-            breakdownText = '*Estimated Fare for Family AC SUV • Fast doorstep pickup across Coimbatore';
+            estimatedFare = Math.round(100 + (km * 45));
+            breakdownText = '*SUV: ₹100 base + ₹45/km';
+          }
+          if (km > 25) {
+            estimatedFare += 150;
+            breakdownText += ' + ₹150 out-of-city charge (over 25 km)';
           }
         } else if (activeRideType === 'outstation') {
           if (fareLabel) fareLabel.textContent = 'Estimated Outstation Fare';
@@ -1262,12 +1264,10 @@ function generateHomePage() {
           distText = '~' + km + ' KM Route';
           bookingSummary = 'Outstation Trip from ' + pickupText + ' to ' + dropText;
 
-          if (isCrysta) {
-            breakdownText = '*Innova Crysta 7-Seater Luxury Outstation • Call/WhatsApp for custom quote';
-          } else {
-            estimatedFare = Math.round(300 + (km * 30) + 300);
-            breakdownText = '*Estimated Outstation Fare • Toll and applicable permit charges are extra';
-          }
+          const chargedKm = Math.max(130, km);
+          const ratePerKm = isSedan ? 17 : 20;
+          estimatedFare = Math.round((chargedKm * ratePerKm) + 500);
+          breakdownText = '*One-way outstation: ' + chargedKm + ' km charged × ₹' + ratePerKm + '/km + ₹500 driver bata. Toll and permits extra.';
         } else if (activeRideType === 'hourly') {
           if (fareLabel) fareLabel.textContent = 'Estimated Fare';
           distLabel.textContent = 'Rental Package';
@@ -1275,40 +1275,23 @@ function generateHomePage() {
           distText = hours + (hours === 1 ? ' Hour Package' : ' Hours Package');
           bookingSummary = 'Hourly Rental (' + distText + ') from ' + (pickupText || 'Coimbatore');
 
-          if (isCrysta) {
-            breakdownText = '*Innova Crysta 7-Seater Luxury Hourly Rental • Contact us for custom package quote';
-          } else if (isSedan) {
-            estimatedFare = hours === 1 ? 375 : 750 + ((hours - 2) * 350);
-            breakdownText = '*Estimated Hourly Rental Fare • Dedicated Executive AC Sedan & Chauffeur';
-          } else {
-            breakdownText = '*Family SUV (Ertiga 6-Seater AC) Hourly Rental • Contact us for custom package quote';
-          }
+          const hourlyRate = hours <= 2 ? 375 : (hours <= 4 ? 350 : 300);
+          estimatedFare = hours * hourlyRate;
+          breakdownText = '*Hourly rate: ₹' + hourlyRate + '/hour. Includes 10 free km per hour; extra km ₹20/km.';
         }
 
         distDisp.textContent = distText;
 
-        if (isCrysta || (activeRideType === 'hourly' && !isSedan)) {
-          fareDisp.innerHTML = '<span class="text-sm sm:text-base font-black text-amber-600 block leading-tight">Contact Us for Quote</span>';
-        } else {
-          fareDisp.textContent = '₹' + estimatedFare.toLocaleString('en-IN');
-        }
+        fareDisp.textContent = '₹' + estimatedFare.toLocaleString('en-IN');
         breakdownDisp.textContent = breakdownText;
 
-        const msgText = (isCrysta || (activeRideType === 'hourly' && !isSedan))
-          ? 'Hello Get Taxi Kovai, I want to book a ' + vehName + ':\\n\\n' +
-            '• Trip: ' + (bookingSummary || 'Call Taxi In Coimbatore') + '\\n' +
-            '• Pickup: ' + (pickupText || 'Coimbatore Doorstep') + '\\n' +
-            (activeRideType !== 'hourly' ? '• Drop: ' + (dropText || 'As requested') + '\\n' : '') +
-            (distText ? '• Package/Route: ' + distText + '\\n' : '') +
-            '• Vehicle: ' + vehName + '\\n\\n' +
-            'Please share your best price and confirm driver availability.'
-          : 'Hello Get Taxi Kovai, I want to book a taxi:\\n\\n' +
+        const msgText = 'Hello Get Taxi Kovai, I want to book a taxi:\\n\\n' +
             '• Trip: ' + (bookingSummary || 'Call Taxi In Coimbatore') + '\\n' +
             '• Pickup: ' + (pickupText || 'Coimbatore Doorstep') + '\\n' +
             (activeRideType !== 'hourly' ? '• Drop: ' + (dropText || 'As requested') + '\\n' : '') +
             (distText ? '• Coverage: ' + distText + '\\n' : '') +
             '• Vehicle: ' + vehName + '\\n' +
-            '• Estimated Fare: ₹' + estimatedFare.toLocaleString('en-IN') + '\\n\\n' +
+            '• Estimated Fare: ₹' + estimatedFare.toLocaleString('en-IN') + '\\n' + breakdownText + '\\n\\n' +
             'Please confirm driver availability and prompt doorstep pickup.';
 
         whatsappBtn.href = 'https://wa.me/919043700334?text=' + encodeURIComponent(msgText);
@@ -1394,7 +1377,7 @@ function generateHomePage() {
 
   return generateHtmlPage({
     title: 'Call Taxi In Coimbatore | Get Taxi Kovai +91 90437 00334 | Fast Pickup',
-    description: 'Book Call Taxi In Coimbatore with Get Taxi Kovai. Prompt doorstep pickup across Coimbatore, instant local city rides, Hourly rentals from ₹375, and One-Way drops from ₹16/km. Call +91 90437 00334!',
+    description: 'Book Call Taxi In Coimbatore with Get Taxi Kovai. Prompt doorstep pickup across Coimbatore, instant local city rides, Hourly rentals from ₹375, and One-Way drops from ₹17/km. Call +91 90437 00334!',
     keywords: 'Call Taxi In Coimbatore, Get Taxi Kovai, taxi in Coimbatore, Coimbatore airport cab, Ooty drop taxi, outstation cabs Coimbatore, hourly rental cab Coimbatore, Kovai call taxi +91 90437 00334',
     canonicalUrl: `${SITE_URL}/`,
     activeNav: 'home',
@@ -1411,7 +1394,7 @@ function generateTariffsPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Call Taxi In Coimbatore Tariffs & Rate Card - Get Taxi Kovai",
-    "description": "Transparent One-Way taxi tariff: Sedan ₹16/km, SUV ₹20/km, Premium SUV / Creta ₹25/km + ₹500 driver batta (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.",
+    "description": "Transparent One-Way taxi tariff: Sedan ₹17/km, SUV ₹20/km + ₹500 driver batta (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.",
     "url": `${SITE_URL}/tariffs.html`
   };
 
@@ -1446,7 +1429,7 @@ function generateTariffsPage() {
             <span class="text-[11px] text-slate-600 mt-1 block font-semibold">+ ₹500 Driver Batta • Min 130 KM</span>
           </div>
           <div class="p-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 block">Premium SUV / Creta</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 block">SUV</span>
             <span class="text-3xl sm:text-4xl font-black text-emerald-700 mt-1 block">₹25 <span class="text-base font-bold text-slate-700">/ KM</span></span>
             <span class="text-[11px] text-slate-600 mt-1 block font-semibold">+ ₹500 Driver Batta • Min 130 KM</span>
           </div>
@@ -1501,7 +1484,7 @@ function generateTariffsPage() {
               </div>
               <ul class="space-y-2 text-xs text-slate-600 mt-4 mb-6">
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Capacity: <strong class="text-slate-900">${v.passengers} Passengers + ${v.luggage} Bags</strong></span></li>
-                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>One-Way Drop: <strong class="text-slate-900">${v.id === 'sedan' ? '₹16/km (+₹500 Batta)' : (v.id === 'suv' ? '₹20/km (+₹500 Batta)' : 'Custom Quote')}</strong></span></li>
+                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>One-Way Drop: <strong class="text-slate-900">${v.id === 'sedan' ? '₹17/km (+₹500 Batta)' : (v.id === 'suv' ? '₹20/km (+₹500 Batta)' : 'Custom Quote')}</strong></span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Zero surge pricing policy</span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>${v.id === 'sedan' ? 'Hourly rental: 1h ₹375 | 2h ₹750 | 4h ₹1,450 | 8h ₹2,850' : 'Custom hourly & tour packages available'}</span></li>
               </ul>
@@ -1586,7 +1569,7 @@ function generateTariffsPage() {
 
   return generateHtmlPage({
     title: 'Call Taxi In Coimbatore Tariffs & Rate Card | Get Taxi Kovai +91 90437 00334',
-    description: 'One-Way Drop taxi tariff: Sedan ₹16/km, SUV ₹20/km, Premium SUV / Creta ₹25/km + ₹500 driver batta (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.',
+    description: 'One-Way Drop taxi tariff: Sedan ₹17/km, SUV ₹20/km + ₹500 driver batta (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.',
     keywords: 'Call Taxi In Coimbatore tariff, Coimbatore taxi rate card, Ooty drop taxi price, one way taxi Coimbatore rate card, outstation cab tariff Coimbatore, Kovai call taxi +91 90437 00334',
     canonicalUrl: `${SITE_URL}/tariffs.html`,
     activeNav: 'tariffs',
@@ -1655,7 +1638,7 @@ function generateToursDirectoryPage() {
               <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
                 <div>
                   <span class="text-xs text-slate-500 block">Starting Fare</span>
-                  <span class="text-2xl font-black text-slate-900">₹${tour.startingPrice.toLocaleString()}</span>
+                  <span class="text-2xl font-black text-slate-900">${tour.durationDays > 1 ? "Calculated by tariff" : "₹" + tour.startingPrice.toLocaleString()}</span>
                 </div>
                 <div class="flex gap-2">
                   <a href="${pageUrl}" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
@@ -2392,7 +2375,7 @@ function generateIndividualTourPage(tour) {
     "name": tour.title,
     "description": tour.subtitle,
     "touristType": tour.category,
-    "offers": {
+    "offers": tour.durationDays > 1 ? undefined : {
       "@type": "Offer",
       "price": tour.startingPrice.toString(),
       "priceCurrency": "INR"
@@ -2428,8 +2411,9 @@ function generateIndividualTourPage(tour) {
         
         <div class="flex flex-wrap gap-4 mt-6 items-center">
           <div class="bg-slate-900/80 backdrop-blur-xs px-4 py-2 rounded-xl border border-slate-800">
-            <span class="text-[11px] text-slate-400 block">Starting From</span>
-            <span class="text-2xl font-black text-amber-400">₹${tour.startingPrice.toLocaleString()}</span>
+            <span class="text-[11px] text-slate-400 block">${tour.durationDays > 1 ? "Tour Fare Formula" : "Starting From"}</span>
+            <span class="text-2xl font-black text-amber-400">${tour.durationDays > 1 ? "₹2,000/day + ₹12/km" : "₹" + tour.startingPrice.toLocaleString()}</span>
+            ${tour.durationDays > 1 ? `<p class="text-xs text-slate-300 mt-1">Hill charge: Sedan ₹300 / SUV ₹500. No driver bata.</p>` : ""}
           </div>
           <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20book%20the%20${encodeURIComponent(tour.title)}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tour_hero" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg transition">
             <span>Book Tour on WhatsApp</span>
@@ -2521,14 +2505,14 @@ function generateIndividualTourPage(tour) {
         <!-- Right: Vehicle Price Selector & Booking Widget -->
         <div class="lg:col-span-4 space-y-6">
           <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-lg sticky top-28">
-            <h3 class="text-lg font-bold text-slate-900 mb-1">Vehicle Price Rates</h3>
-            <p class="text-xs text-slate-500 mb-4">All-inclusive tour cab rates</p>
+            <h3 class="text-lg font-bold text-slate-900 mb-1">${tour.durationDays > 1 ? "Multi-Day Tour Fare Formula" : "Vehicle Price Rates"}</h3>
+            <p class="text-xs text-slate-500 mb-4">${tour.durationDays > 1 ? "Day rent + running distance + applicable hill charge. No driver bata." : "All-inclusive tour cab rates"}</p>
 
             <div class="space-y-3 mb-6">
               ${tour.vehiclePrices.map(vp => `
               <div class="flex justify-between items-center p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-amber-400 transition">
                 <span class="text-xs font-bold text-slate-800">${vp.vehicleName}</span>
-                <span class="text-sm font-black text-amber-600">₹${vp.totalPrice.toLocaleString()}</span>
+                <span class="text-sm font-black text-amber-600">${tour.durationDays > 1 ? "Calculated by tariff" : "₹" + vp.totalPrice.toLocaleString()}</span>
               </div>
               `).join('')}
             </div>
@@ -2552,7 +2536,7 @@ function generateIndividualTourPage(tour) {
 
   return generateHtmlPage({
     title: `${tour.title} | Get Taxi Kovai`,
-    description: `${tour.title} from Coimbatore. ${tour.subtitle}. All-inclusive private AC cab package starting from ₹${tour.startingPrice}. Call +91 90437 00334.`,
+    description: `${tour.title} from Coimbatore. ${tour.subtitle}. Multi-day tour fare: (days × ₹2,000) + (total km × ₹12) + hill charge (Sedan ₹300 / SUV ₹500), no driver bata. Call +91 90437 00334.`,
     keywords: `${tour.title}, Coimbatore to ${tour.destinationsCovered[0]} taxi, ${tour.category} tour Kovai, outstation cab Coimbatore`,
     canonicalUrl,
     activeNav: 'tours',
@@ -2770,7 +2754,7 @@ function generateAboutPage() {
             Founded in the heart of Gandhipuram, Coimbatore, <strong>Get Taxi Kovai</strong> was built to solve a major frustration among passengers: unexpected surge pricing, driver cancellations, and exorbitant return kilometer charges on one-way outstation trips.
           </p>
           <p>
-            We introduced transparent rates (<strong class="text-slate-900">Base ₹80 + ₹28/km local Sedan</strong>, <strong class="text-slate-900">One-Way Drop: Sedan ₹16/km, SUV ₹20/km, Premium SUV / Creta ₹25/km + ₹500 driver batta</strong>, and <strong class="text-slate-900">₹15/km round-trips</strong>) with a simple policy: what you are quoted is what you pay.
+            We introduced transparent rates (<strong class="text-slate-900">local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km</strong>, <strong class="text-slate-900">One-Way Drop: Sedan ₹17/km, SUV ₹20/km + ₹500 driver batta</strong>, and <strong class="text-slate-900">Sedan round trip ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km</strong>) with a simple policy: what you are quoted is what you pay.
           </p>
           <p>
             Today, our network covers over 500+ verified vehicles ranging from compact hatchbacks to executive sedans, spacious Ertigas, luxury Innova Crystas, and 14-seater Tempo Travellers.
