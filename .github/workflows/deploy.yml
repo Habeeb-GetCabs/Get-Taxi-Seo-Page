@@ -50,6 +50,9 @@ jobs:
           VITE_SECURITY_API_BASE_URL: ${{ vars.GTK_SECURITY_API_BASE_URL }}
         run: npx vite build
 
+      - name: Verify consent gating in built HTML
+        run: node tests/consent-build.test.mjs
+
       - name: Remove admin dashboard from public Pages artifact
         run: rm -f dist/admin-security.html
 
