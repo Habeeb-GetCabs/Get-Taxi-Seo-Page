@@ -1197,7 +1197,7 @@ function generateHomePage() {
 
           const pLoc = findLocationInText(pickupText);
           const dLoc = findLocationInText(dropText);
-          const isOutstationDest = (dLoc && OUTSTATION_KEYS.includes(dLoc.key)) || (pLoc && OUTSTATION_KEYS.includes(pLoc.key)) || (currentDrivingKm && currentDrivingKm > 45);
+          const isOutstationDest = (dLoc && OUTSTATION_KEYS.includes(dLoc.key)) || (pLoc && OUTSTATION_KEYS.includes(pLoc.key));
           if (isOutstationDest) {
             distDisp.textContent = 'Outstation Route';
             fareDisp.textContent = '—';
