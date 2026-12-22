@@ -98,6 +98,7 @@ await test("1. Successful persistence creates unique server leadId, stores detai
   assert.equal(res.body.persisted, true);
   assert.equal(res.body.deliveryConfirmed, true);
   assert.equal(res.body.deliveryStatus, "persisted");
+  assert.match(String(res.body.disclaimer), /not a confirmed taxi booking/i);
   assert.equal(res.body.duplicate, false);
   assert.match(String(res.body.leadId), /^GTK-\d{8}-[A-F0-9]{8}$/);
   assert.equal(store.enquiries.size, 1);
