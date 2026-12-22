@@ -92,7 +92,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Nestled at an elevation of 3,500 feet in the Anamalai Hills, Valparai is a pristine hill station surrounded by sprawling emerald tea gardens and dense tropical rainforests.',
       'The highlight of the drive from Coimbatore to Valparai (105 km) is ascending the legendary 40 Hairpin Bends starting after the Aliyar Dam checkpoint. Each hairpin bend presents breathtaking panoramic views of the Aliyar reservoir below.',
       'Valparai is famous for wildlife sightings including Nilgiri Tahr, Lion-tailed Macaques, Asian Elephants, and Great Indian Hornbills.',
-      'Why book Get Taxi Kovai for Valparai? Navigating 40 continuous hairpin bends requires skilled, calm driver reflexes. Get Taxi Kovai provides top-maintained SUVs (Ertiga & Innova Crysta) with seasoned hill drivers at just ₹15/km for outstation round trips (+ ₹400 driver batta).',
+      'Why book Get Taxi Kovai for Valparai? Navigating 40 continuous hairpin bends requires skilled, calm driver reflexes. Get Taxi Kovai provides top-maintained SUVs (Ertiga & Innova Crysta) with seasoned hill drivers at Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km for outstation round trips.',
       'Reserve your Valparai cab today by calling +91 90437 00334!'
     ]
   },
@@ -192,7 +192,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Topslip is a picturesque forest region in the Anamalai Tiger Reserve, situated near Pollachi about 75 km from Coimbatore.',
       'Famous for elephant safaris, jungle trekking, and bird watching, Topslip offers an immersive dip into Western Ghats biodiversity.',
       'Visitors can combine Topslip with Kozhikamuthi Elephant Camp and Karianshola national park.',
-      'Book Get Taxi Kovai outstation cabs (₹15/km round-trip + ₹400 batta) for a relaxing wilderness trip.',
+      'Book Get Taxi Kovai outstation cabs (Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km for round trips) for a relaxing wilderness trip.',
       'Call or WhatsApp +91 90437 00334 for weekend nature getaways!'
     ]
   },
@@ -312,7 +312,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Munnar, Kerala’s premier hill station, is located 160 km southwest of Coimbatore. The route takes travelers through Pollachi, Udumalpet, Chinnar Wildlife Sanctuary, and Marayoor sandal forests.',
       'Route Highlights: Driving through Chinnar Wildlife Sanctuary offers chances to spot wild elephants, spotted deer, and star tortoises along the highway.',
       'Munnar Attractions: Eravikulam National Park (home to Nilgiri Tahr), Tea Museum, Mattupetty Dam, Kundala Lake, and Top Station.',
-      'Why Book Get Taxi Kovai for Munnar? Interstate permits (Tamil Nadu to Kerala), expert mountain drivers, clean AC Ertiga/Innova Crysta, and transparent billing at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km per day.',
+      'Why Book Get Taxi Kovai for Munnar? Interstate permits (Tamil Nadu to Kerala), expert mountain drivers, clean AC Ertiga/Innova Crysta, and transparent round-trip billing at Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km.',
       'Call +91 90437 00334 to reserve your Coimbatore-Munnar holiday cab!'
     ]
   },
@@ -412,7 +412,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Madurai, the cultural capital of Tamil Nadu and home to the world-renowned Meenakshi Sundareswarar Temple, lies 215 km southeast of Coimbatore (~4 hours drive).',
       'Route Options: Travelers can take the smooth route via Palladam, Dharapuram, and Oddanchatram, or travel via Karur and Dindigul.',
       'Sightseeing Highlights: Meenakshi Amman Temple, Thirumalai Nayakkar Mahal, Gandhi Memorial Museum, and tasting authentic Madurai Jigarthanda.',
-      'Fare Tariff: Outstation round-trip package at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km, or one-way drop at Sedan ₹17/km (SUV ₹20/km, SUV ₹20/km) + ₹500 batta (min 130 km; tolls & permits extra).',
+      'Fare Tariff: Outstation round-trip package at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km, or one-way drop at Sedan ₹17/km or SUV ₹20/km + ₹500 batta (min 130 km; tolls & permits extra).',
       'Call +91 90437 00334 to plan your Madurai temple cab trip today!'
     ]
   },
@@ -509,7 +509,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ['Top Taxi Coimbatore', 'Top Rated Taxi', 'Get Taxi Kovai +91 90437 00334', 'No Hidden Fees'],
     excerpt: 'Discover why over 50,000 passengers trust Get Taxi Kovai as the most transparent, affordable, and reliable taxi service in Coimbatore.',
     content: [
-      '1. Unbeatable Transparent Pricing: Local Sedan rides start at Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km; One-Way Outstation drops at Sedan ₹17/km, SUV ₹20/km, SUV ₹20/km (+ ₹500 driver bata, min 130 km); Round Trips at ₹15/km; Airport transfers at Base ₹100 + ₹30/km.',
+      '1. Unbeatable Transparent Pricing: Local Sedan rides start at Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km; One-Way Outstation drops at Sedan ₹17/km, SUV ₹20/km, SUV ₹20/km (+ ₹500 driver bata, min 130 km); Round Trips: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Local fares: Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km, plus ₹150 when distance exceeds 25 km.',
       '2. Zero Return Kilometer Fee: Save up to 50% on outstation drop journeys across Tamil Nadu, Karnataka, and Kerala.',
       '3. Hourly Rental Tariff Rule: 1–2 hours ₹375/hour; 3–4 hours ₹350/hour; 5–12 hours ₹300/hour. Includes 10 free km/hour; extra km ₹20/km.',
       '4. Ooty fares are calculated using the applicable one-way or multi-day tariff.',
@@ -539,7 +539,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Architectural Wonders of Tanjore Big Temple: The temple features a towering 216-foot Vimana tower capped by a massive 80-ton single stone granite Kumbam, a colossal 20-ton monolithic Nandi bull statue carved from a single rock, and vibrant Chola fresco paintings.',
       'Other Tanjore Attractions: Combine your temple visit with the Thanjavur Maratha Palace, Saraswathi Mahal Library (one of Asia’s oldest manuscript libraries), and the Tanjore Art Gallery featuring ancient Chola bronze sculptures.',
       'Distance & Route: The drive from Coimbatore to Thanjavur takes ~4.5 hours via Karur and Trichy. You can also visit Srirangam Ranganathaswamy Temple en-route near Trichy.',
-      'Get Taxi Kovai Taxi Tariff: Travel in supreme comfort with one-way drop at Sedan ₹17/km (SUV ₹20/km, SUV ₹20/km) + ₹500 batta (min 130 km) or round-trip at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km with courteous drivers who wait until your darshan is complete.',
+      'Get Taxi Kovai Taxi Tariff: Travel in supreme comfort with one-way drop at Sedan ₹17/km or SUV ₹20/km + ₹500 batta (min 130 km) or round-trip at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km with courteous drivers who wait until your darshan is complete.',
       'Book your Tanjore Big Temple cab today by calling +91 90437 00334!'
     ]
   }
