@@ -198,7 +198,6 @@ export const TARIFF_POLICIES = [
     title: 'Outstation Round Trip Rules',
     points: [
       'Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km.',
-      '',
       'Ghat road & Nilgiri hill station driving charges included.',
       'Tollgate fees, State Permit and parking charges extra if applicable.',
     ],
