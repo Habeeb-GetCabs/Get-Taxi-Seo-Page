@@ -26,6 +26,7 @@
     }
     choice = readChoice() || next;
     render();
+    if (granted) loadGoogleTag();
   }
 
   function button(label, primary, callback) {
