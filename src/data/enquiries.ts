@@ -285,7 +285,7 @@ export function buildWhatsappUrlForEnquiry(record: EnquiryRecord): string {
 }
 
 export function buildConfirmedDisclaimer(leadId: string): string {
-  return `Your enquiry has been saved securely (Ref: ${leadId}). Our dispatch desk will contact you shortly, or you can message us on WhatsApp or call +91 ${CALL_PHONE_DISPLAY} for immediate confirmation.`;
+  return `Your enquiry has been saved securely (Ref: ${leadId}). This is an enquiry receipt, not a confirmed taxi booking. Our team must confirm vehicle availability and the final fare. For immediate assistance, message us on WhatsApp or call +91 ${CALL_PHONE_DISPLAY}.`;
 }
 
 export function summarizeEnquiries(entries: EnquiryRecord[]) {
