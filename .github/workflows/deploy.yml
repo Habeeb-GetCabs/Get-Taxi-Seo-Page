@@ -36,6 +36,9 @@ jobs:
       - name: Run conversion tracking regression tests
         run: node tests/conversion-tracking.test.mjs
 
+      - name: Run enquiry persistence regression tests
+        run: npx tsx tests/enquiries-persistence.test.ts
+
       - name: Build
         env:
           VITE_SECURITY_API_BASE_URL: ${{ vars.GTK_SECURITY_API_BASE_URL }}
