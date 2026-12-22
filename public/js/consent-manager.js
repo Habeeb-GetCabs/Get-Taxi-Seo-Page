@@ -26,6 +26,7 @@
     }
     choice = readChoice() || next;
     render();
+    addSettingsButton();
     if (granted) loadGoogleTag();
   }
 
