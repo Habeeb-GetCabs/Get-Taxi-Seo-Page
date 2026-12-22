@@ -40,7 +40,7 @@ export default defineConfig(() => {
         const withConsentScript = consentReady.includes('/js/conversion-tracking.js') && !consentReady.includes('/js/consent-manager.js')
           ? consentReady.replace('</head>', '<script src="/js/consent-manager.js" defer></script>\n</head>')
           : consentReady;
-        return withConsentScript.replace('</head>', `${config}\\n</head>`);
+        return withConsentScript.replace('</head>', `${config}\n</head>`);
       },
     }],
     build: {
