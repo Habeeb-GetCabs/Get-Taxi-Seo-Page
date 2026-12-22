@@ -1284,9 +1284,7 @@
 
           if (whatsappBtn) {
             const pickup = pickupInput && pickupInput.value.trim() ? pickupInput.value.trim() : 'Coimbatore';
-            const msg = vehicle === 'sedan'
-              ? `Hi Get Taxi Kovai, I want to book an hourly taxi rental: ${hoursNum} ${hoursNum === 1 ? 'Hour' : 'Hours'} (${vehicleLabel}) starting from ${pickup}. Estimated Fare: ${fareText}. Please share cab availability.`
-              : `Hi Get Taxi Kovai, I want to request an hourly taxi quote for ${hoursNum} ${hoursNum === 1 ? 'Hour' : 'Hours'} (${vehicleLabel}) starting from ${pickup}. Please share current rate and availability.`;
+            const msg = `Hi Get Taxi Kovai, I want to book an hourly taxi rental: ${hoursNum} ${hoursNum === 1 ? 'Hour' : 'Hours'} (${vehicleLabel}) starting from ${pickup}. Estimated Fare: ${fareText}. Includes 10 free km/hour; extra km ₹20/km. Please share cab availability.`;
             whatsappBtn.href = `https://wa.me/919043700334?text=${encodeURIComponent(msg)}`;
           }
         }
