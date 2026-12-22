@@ -82,7 +82,7 @@
   }
 
   function getConsentState() {
-    var state = { analytics_storage: 'granted', ad_storage: 'granted' };
+    var state = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
 
     try {
       if (window.GTK_CONSENT && typeof window.GTK_CONSENT === 'object') {
@@ -93,8 +93,10 @@
       var stored = safeStorageGet(getLocalStorage(), 'gtk_consent');
       if (stored) {
         var parsed = JSON.parse(stored);
-        if (parsed && parsed.analytics_storage === 'denied') state.analytics_storage = 'denied';
-        if (parsed && parsed.ad_storage === 'denied') state.ad_storage = 'denied';
+        ['analytics_storage', 'ad_storage', 'ad_user_data', 'ad_personalization'].forEach(function (key) {
+          if (parsed && parsed[key] === 'denied') state[key] = 'denied';
+          else if (parsed && parsed.consent_version === 2 && parsed[key] === 'granted') state[key] = 'granted';
+        });
       }
 
       // Respect any Google Consent Mode updates already pushed to dataLayer
@@ -105,9 +107,9 @@
             if (entry[2].analytics_storage === 'denied' || entry[2].analytics_storage === 'granted') {
               state.analytics_storage = entry[2].analytics_storage;
             }
-            if (entry[2].ad_storage === 'denied' || entry[2].ad_storage === 'granted') {
-              state.ad_storage = entry[2].ad_storage;
-            }
+            ['ad_storage', 'ad_user_data', 'ad_personalization'].forEach(function (key) {
+              if (entry[2][key] === 'denied' || entry[2][key] === 'granted') state[key] = entry[2][key];
+            });
           }
         }
       }
@@ -768,8 +770,12 @@
     setConsentState: function (nextConsent) {
       if (!nextConsent || typeof nextConsent !== 'object') return;
       var cleaned = {
-        analytics_storage: nextConsent.analytics_storage === 'denied' ? 'denied' : 'granted',
-        ad_storage: nextConsent.ad_storage === 'denied' ? 'denied' : 'granted',
+        analytics_storage: nextConsent.analytics_storage === 'granted' ? 'granted' : 'denied',
+        ad_storage: nextConsent.ad_storage === 'granted' ? 'granted' : 'denied',
+        ad_user_data: nextConsent.ad_user_data === 'granted' ? 'granted' : 'denied',
+        ad_personalization: nextConsent.ad_personalization === 'granted' ? 'granted' : 'denied',
+        consent_version: 2,
+        updated_at: new Date().toISOString(),
       };
       safeStorageSet(getLocalStorage(), 'gtk_consent', JSON.stringify(cleaned));
       window.GTK_CONSENT = cleaned;
