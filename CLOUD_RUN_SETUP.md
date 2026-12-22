@@ -42,3 +42,20 @@ Open the Cloud Run dashboard URL over HTTPS and enter the username and password 
 ## Data and privacy
 
 Click records are stored in the Firestore `clickLogs` collection with a 90-day expiry. Short-lived interaction updates that arrive before the initial click record are held in `pendingClickUpdates` for up to 24 hours. Both TTL policies must be enabled for automatic deletion. The client no longer requests precise device geolocation. IP addresses and advertising click IDs are still collected by the public telemetry endpoint; disclose this collection in the site's privacy notice before enabling the API URL.
+
+## Customer Enquiries Persistence (Stage 3)
+
+Customer enquiries reuse the exact same Cloud Run Express service and Firestore database (`roles/datastore.user` via Application Default Credentials) and the exact same Basic Auth admin panel (`/admin-security.html`). No separate database or authentication system is required.
+
+- `enquiries` collection: permanent enquiry documents keyed by server-generated `leadId` (`GTK-YYYYMMDD-XXXXXXXX`). Contains customer details, trip details, sanitized campaign attribution (`gclid`, `gbraid`, `wbraid`, `utm_*`, `landing_page`, `original_enquiry_timestamp`), status (`received`, `pending`, `contacted`, `converted`, `failed`), and `statusHistory`.
+- `enquiryIdempotency` collection: short-lived atomic deduplication locks keyed by SHA-256 hash.
+
+Optional index & TTL commands (safe, non-destructive):
+
+```powershell
+gcloud firestore indexes composite create --project YOUR_PROJECT_ID --collection-group=enquiries --query-scope=collection --field-config=field-path=status,order=ascending --field-config=field-path=createdAt,order=descending
+gcloud firestore fields ttls update expireAt --collection-group=enquiryIdempotency --enable-ttl
+```
+
+Setting the GitHub Actions repository variable `GTK_SECURITY_API_BASE_URL` to the Cloud Run service URL enables both telemetry and `POST /api/enquiries` persistence from the GitHub Pages frontend. When unset or unreachable, the frontend does not fire `generate_lead`, preserves all entered form values, and offers direct WhatsApp/call (`9043700334`) handoff.
+

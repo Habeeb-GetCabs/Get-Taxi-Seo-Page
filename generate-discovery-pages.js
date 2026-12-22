@@ -281,7 +281,7 @@ export function generateExploreTamilNaduPage() {
             <p class="text-xs text-slate-600 mt-1">Our directory currently indexes verified Coimbatore neighbourhoods, key local services, and 17 major Tamil Nadu & cross-state travel corridors. Need a cab to an unlisted address?</p>
             <div class="mt-3 flex justify-center gap-3">
               <a href="make-my-trip.html" class="px-4 py-2 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs">Get Taxi Trip Planner</a>
-              <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold text-xs">Ask Dispatch on WhatsApp</a>
+              <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="explore_hub_cta" class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold text-xs">Ask Dispatch on WhatsApp</a>
             </div>
           </div>
         </div>
@@ -1336,12 +1336,13 @@ export function generatePlaceDetailPage(place) {
               <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition cursor-pointer">
                 Prepare WhatsApp Quote Request
               </button>
+              <div id="place-eq-error-alert" class="hidden rounded-xl bg-rose-950 border border-rose-700 p-3 text-[11px] font-bold text-rose-200" role="alert"></div>
               <div id="place-eq-handoff" class="hidden rounded-xl bg-emerald-950 border border-emerald-800 p-3 space-y-2 text-xs">
-                <p class="font-extrabold text-emerald-400">✓ Quote Request Prepared</p>
-                <p class="text-[11px] text-slate-200 leading-relaxed">
-                  <strong>Important:</strong> This enquiry is not saved or sent automatically. Click the button below to open WhatsApp and <strong>press Send</strong> to transmit your request to our 24/7 dispatch desk (+91 ${PHONE_DISPLAY}).
+                <p id="place-eq-heading" class="font-extrabold text-emerald-400">Action Required — Not Yet Delivered</p>
+                <p id="place-eq-message" class="text-[11px] text-slate-200 leading-relaxed">
+                  <strong>Important:</strong> Automated delivery could not be confirmed, and this enquiry is not saved or sent automatically. Your entered details remain in the form for retry. Click below to open WhatsApp and <strong>press Send</strong>, or call (+91 ${PHONE_DISPLAY}).
                 </p>
-                <a id="place-eq-wa-btn" href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs text-center block transition">
+                <a id="place-eq-wa-btn" href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="place_enquiry_handoff" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs text-center block transition">
                   Open WhatsApp & Press Send →
                 </a>
               </div>
@@ -1387,16 +1388,18 @@ export function generatePlaceDetailPage(place) {
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const form = document.querySelector('.place-enquiry-form');
+      const errorAlert = document.getElementById('place-eq-error-alert');
       const handoffBox = document.getElementById('place-eq-handoff');
+      const headingEl = document.getElementById('place-eq-heading');
+      const messageEl = document.getElementById('place-eq-message');
       const waBtn = document.getElementById('place-eq-wa-btn');
       if (form) {
-        function buildWaUrl() {
-          const pickup = form.querySelector('.eq-pickup').value;
-          const drop = form.querySelector('.eq-drop').value;
-          const type = form.querySelector('.eq-type').value;
-          const pax = form.querySelector('.eq-pax').value;
+        let isSubmitting = false;
+        let lastAttemptKey = '';
+        let lastIdempotencyKey = '';
+        function buildWaUrl(pickup, drop, type, pax, leadId) {
           const msg = encodeURIComponent(
-            'Hello Get Taxi Kovai, I would like to request a quote:\\n' +
+            'Hello Get Taxi Kovai, I would like to request a quote' + (leadId ? ' (Ref: ' + leadId + ')' : '') + ':\\n' +
             '• Place: ${place.name.replace(/'/g, "\\'")}\\n' +
             '• Pickup: ' + pickup + '\\n' +
             '• Destination: ' + drop + '\\n' +
@@ -1405,11 +1408,117 @@ export function generatePlaceDetailPage(place) {
           );
           return 'https://wa.me/91${PHONE_NUMBER}?text=' + msg;
         }
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', async function(e) {
           e.preventDefault();
-          const url = buildWaUrl();
-          if (waBtn) waBtn.href = url;
-          if (handoffBox) handoffBox.classList.remove('hidden');
+          if (isSubmitting) return;
+          if (errorAlert) errorAlert.classList.add('hidden');
+          if (handoffBox) handoffBox.classList.add('hidden');
+
+          const pickup = (form.querySelector('.eq-pickup').value || '').trim();
+          const drop = (form.querySelector('.eq-drop').value || '').trim();
+          const type = form.querySelector('.eq-type').value;
+          const pax = form.querySelector('.eq-pax').value;
+          if (!pickup || !drop) {
+            if (errorAlert) {
+              errorAlert.textContent = 'Please provide both a pickup location and destination.';
+              errorAlert.classList.remove('hidden');
+            }
+            return;
+          }
+
+          isSubmitting = true;
+          const submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = true;
+
+          const subKey = ['${place.slug}', pickup, drop, type, pax].join('|');
+          if (lastAttemptKey !== subKey || !lastIdempotencyKey) {
+            lastAttemptKey = subKey;
+            lastIdempotencyKey = window.GTKTracking && typeof window.GTKTracking.createIdempotencyKey === 'function'
+              ? window.GTKTracking.createIdempotencyKey()
+              : 'idem_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 12);
+          }
+
+          try {
+            const payload = {
+              sourceForm: 'place-enquiry-form',
+              placeName: '${place.name.replace(/'/g, "\\'")}',
+              pickup: pickup,
+              destination: drop,
+              tripType: type,
+              vehicle: pax,
+              idempotencyKey: lastIdempotencyKey,
+            };
+
+            let result;
+            if (window.GTKTracking && typeof window.GTKTracking.submitEnquiryToBackend === 'function') {
+              result = await window.GTKTracking.submitEnquiryToBackend(payload);
+            } else {
+              const apiBase = String(window.GTK_SECURITY_API_BASE_URL || '').trim().replace(/\\/+$/, '');
+              const res = await fetch((apiBase || '') + '/api/enquiries', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+              });
+              const data = res.status === 404 || res.status === 405 ? null : await res.json().catch(function() { return null; });
+              const okConfirmed = Boolean(res.ok && data && data.ok === true && data.persisted === true && data.deliveryConfirmed === true);
+              result = {
+                confirmed: okConfirmed,
+                httpStatus: res.status,
+                data: data,
+                leadId: okConfirmed ? (data.leadId || data.enquiryId || '') : '',
+                deliveryStatus: okConfirmed ? 'persisted' : 'not_persisted',
+                persisted: okConfirmed,
+                error: okConfirmed ? '' : ((data && data.error) || 'Could not save your enquiry right now. Your details remain in the form — please retry, WhatsApp, or call +91 ${PHONE_DISPLAY}.'),
+              };
+            }
+
+            if (result && result.confirmed && result.data) {
+              const leadId = result.leadId || result.data.leadId || result.data.enquiryId || '';
+              if (headingEl) headingEl.textContent = '✓ Enquiry Saved — Ref: ' + leadId;
+              if (messageEl) messageEl.textContent = result.data.disclaimer || ('Your enquiry has been saved securely (Ref: ' + leadId + '). You can also send it on WhatsApp or call +91 ${PHONE_DISPLAY}.');
+              if (waBtn) waBtn.href = result.data.whatsappUrl || buildWaUrl(pickup, drop, type, pax, leadId);
+              if (handoffBox) handoffBox.classList.remove('hidden');
+
+              if (window.GTKTracking && typeof window.GTKTracking.trackFormLead === 'function') {
+                window.GTKTracking.trackFormLead({
+                  formId: 'place-enquiry-form',
+                  formType: 'place_enquiry',
+                  tripType: type,
+                  vehicleType: pax,
+                  leadId: leadId,
+                  httpStatus: result.httpStatus,
+                  status: result.data.status,
+                  persisted: result.persisted === true,
+                  deliveryConfirmed: true,
+                  deliveryStatus: result.deliveryStatus || 'persisted',
+                  submissionMode: 'backend_persisted',
+                  fingerprintInput: subKey
+                });
+              }
+            } else {
+              if (errorAlert) {
+                errorAlert.textContent = (result && result.error) || 'Could not save your enquiry right now. Your details remain in the form — please retry, WhatsApp, or call +91 ${PHONE_DISPLAY}.';
+                errorAlert.classList.remove('hidden');
+              }
+              if (headingEl) headingEl.textContent = 'Action Required — Enquiry Not Saved';
+              if (messageEl) messageEl.textContent = 'Automated delivery could not be confirmed. Your entered details remain in the form for retry. Click below to open WhatsApp and press Send, or call +91 ${PHONE_DISPLAY}.';
+              if (waBtn) waBtn.href = buildWaUrl(pickup, drop, type, pax, '');
+              if (handoffBox && (!result || result.reason !== 'validation_error')) handoffBox.classList.remove('hidden');
+            }
+          } catch (_err) {
+            if (errorAlert) {
+              errorAlert.textContent = 'Unable to save your enquiry right now. Your details remain in the form — please retry, WhatsApp, or call +91 ${PHONE_DISPLAY}.';
+              errorAlert.classList.remove('hidden');
+            }
+            if (headingEl) headingEl.textContent = 'Action Required — Enquiry Not Saved';
+            if (waBtn) waBtn.href = buildWaUrl(pickup, drop, type, pax, '');
+            if (handoffBox) handoffBox.classList.remove('hidden');
+          } finally {
+            setTimeout(function() {
+              isSubmitting = false;
+              if (submitBtn) submitBtn.disabled = false;
+            }, 800);
+          }
         });
       }
     });
@@ -1780,7 +1889,7 @@ export function generateScenicRoutesPage() {
             </div>
             <div class="flex flex-wrap gap-2">
               <a href="make-my-trip.html?dest=${encodeURIComponent(route.destination)}" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">Customize Route in Get Taxi Trip Planner</a>
-              <a href="https://wa.me/91${PHONE_NUMBER}?text=${encodeURIComponent(`Hello Get Taxi Kovai, I would like a cab quote for the ${route.title} route.`)}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">Request Route Quote</a>
+              <a href="https://wa.me/91${PHONE_NUMBER}?text=${encodeURIComponent(`Hello Get Taxi Kovai, I would like a cab quote for the ${route.title} route.`)}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="scenic_route_card" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">Request Route Quote</a>
             </div>
           </div>
 
@@ -2074,13 +2183,13 @@ export function generateMakeMyTripPage(options = {}) {
 
             <div id="mmt-status-banner" class="hidden rounded-2xl bg-emerald-50 border border-emerald-300 p-4 text-xs text-emerald-950 space-y-2" role="status" aria-live="polite">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-extrabold text-emerald-900">✓ Trip Enquiry Validated — Action Required: Send on WhatsApp</span>
+                <span id="mmt-status-heading" class="font-extrabold text-emerald-900">Action Required — Send on WhatsApp</span>
                 <span id="mmt-ref-badge" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-950 font-bold text-[11px]"></span>
               </div>
               <p id="mmt-status-disclaimer" class="text-slate-700 leading-relaxed"></p>
               <div class="flex flex-wrap gap-2 pt-1">
-                <a id="mmt-status-wa-link" href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">Open WhatsApp & Press Send →</a>
-                <a href="${PHONE_HREF}" data-conversion-intent="call" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">Call 24/7 Dispatch (+91 ${PHONE_DISPLAY})</a>
+                <a id="mmt-status-wa-link" href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="trip_planner_handoff" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">Open WhatsApp & Press Send →</a>
+                <a href="${PHONE_HREF}" data-conversion-intent="call" data-cta-location="trip_planner_handoff" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">Call 24/7 Dispatch (+91 ${PHONE_DISPLAY})</a>
               </div>
             </div>
 
@@ -2309,8 +2418,15 @@ export function generateMakeMyTripPage(options = {}) {
         });
       });
 
-      document.getElementById('mmt-planner-form').addEventListener('submit', async function(e) {
+      const mmtForm = document.getElementById('mmt-planner-form');
+      let mmtSubmitting = false;
+      let mmtLastAttemptKey = '';
+      let mmtLastIdempotencyKey = '';
+      let mmtLastLeadKey = '';
+      let mmtLastLeadId = '';
+      mmtForm.addEventListener('submit', async function(e) {
         e.preventDefault();
+        if (mmtSubmitting) return;
         errorAlert.classList.add('hidden');
         statusBanner.classList.add('hidden');
 
@@ -2328,7 +2444,17 @@ export function generateMakeMyTripPage(options = {}) {
           return;
         }
 
+        const fpInput = [pickupVal, destVal, selectedStops.join('>'), typeEl.value, durEl.value, vehEl.value, dateEl.value || 'Flexible', returnDateEl.value || ''].join('|');
+        const attemptKey = fpInput + '|' + (phoneEl.value || '').trim() + '|' + (notesEl.value || '').trim();
+        if (mmtLastAttemptKey !== attemptKey || !mmtLastIdempotencyKey) {
+          mmtLastAttemptKey = attemptKey;
+          mmtLastIdempotencyKey = window.GTKTracking && typeof window.GTKTracking.createIdempotencyKey === 'function'
+            ? window.GTKTracking.createIdempotencyKey()
+            : 'idem_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 12);
+        }
+
         const payload = {
+          sourceForm: 'mmt-planner-form',
           pickup: pickupVal,
           destination: destVal,
           stops: selectedStops,
@@ -2340,35 +2466,16 @@ export function generateMakeMyTripPage(options = {}) {
           travelDate: dateEl.value || 'Flexible',
           returnDate: returnDateEl.value || '',
           pickupTime: timeEl.value || 'Flexible',
-          phone: (phoneEl.value || '').trim(),
+          customerPhone: (phoneEl.value || '').trim(),
           notes: (notesEl.value || '').trim(),
+          idempotencyKey: mmtLastIdempotencyKey,
         };
 
-        try {
-          const res = await fetch('/api/directory/enquiry', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-          if (res.status === 404 || res.status === 405) {
-            throw new Error('Static host fallback');
-          }
-          const data = await res.json();
-          if (!res.ok || !data.ok) {
-            errorAlert.textContent = data.error || 'Could not validate trip enquiry. Please check your inputs.';
-            errorAlert.classList.remove('hidden');
-            return;
-          }
-          const resolvedId = data.enquiryId || ('GTK-' + Date.now().toString(36).toUpperCase().slice(-6));
-          refBadge.textContent = 'Ref: ' + resolvedId;
-          statusDisclaimer.textContent = data.disclaimer || data.disclosure || 'IMPORTANT: Your enquiry is NOT saved on our server or dispatched automatically. Please click the WhatsApp button below and press Send in WhatsApp to transmit your trip details to our 24/7 dispatch desk (+91 ${PHONE_DISPLAY}), or call us directly.';
-          statusWaLink.href = data.whatsappUrl;
-          statusBanner.classList.remove('hidden');
-        } catch (err) {
-          const fallbackId = 'GTK-' + Date.now().toString(36).toUpperCase().slice(-6);
+        const statusHeadingEl = document.getElementById('mmt-status-heading');
+        const buildFallbackWa = function(refId) {
           const stopsText = selectedStops.length > 0 ? selectedStops.join(' -> ') : 'Direct (No extra stops)';
           const fallbackMsg = encodeURIComponent(
-            'Hello Get Taxi Kovai, I would like a custom Get Taxi Trip Planner taxi quote (Ref: ' + fallbackId + '):\\n' +
+            'Hello Get Taxi Kovai, I would like a custom Get Taxi Trip Planner taxi quote' + (refId ? ' (Ref: ' + refId + ')' : '') + ':\\n' +
             '• Pickup: ' + pickupVal + '\\n' +
             '• Primary Destination: ' + destVal + '\\n' +
             '• Sightseeing Stops: ' + stopsText + '\\n' +
@@ -2378,10 +2485,106 @@ export function generateMakeMyTripPage(options = {}) {
             '• Contact Phone: ' + (phoneEl.value || 'On WhatsApp') +
             (notesEl.value ? '\\n• Notes: ' + notesEl.value : '')
           );
-          refBadge.textContent = 'Ref: ' + fallbackId;
-          statusDisclaimer.textContent = 'IMPORTANT: Your enquiry is NOT saved on our server or dispatched automatically. Please click the WhatsApp button below and press Send in WhatsApp to transmit your trip details to our 24/7 dispatch desk (+91 ${PHONE_DISPLAY}), or call us directly.';
-          statusWaLink.href = 'https://wa.me/91${PHONE_NUMBER}?text=' + fallbackMsg;
+          return 'https://wa.me/91${PHONE_NUMBER}?text=' + fallbackMsg;
+        };
+
+        mmtSubmitting = true;
+        const submitBtn = mmtForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+          let result;
+          if (window.GTKTracking && typeof window.GTKTracking.submitEnquiryToBackend === 'function') {
+            result = await window.GTKTracking.submitEnquiryToBackend(payload);
+          } else {
+            const apiBase = String(window.GTK_SECURITY_API_BASE_URL || '').trim().replace(/\\/+$/, '');
+            const res = await fetch((apiBase || '') + '/api/enquiries', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            if (res.status === 404 || res.status === 405) {
+              result = {
+                confirmed: false,
+                reason: 'endpoint_unavailable',
+                httpStatus: res.status,
+                error: 'Online enquiry saving is unavailable on this host right now. Your entered details are preserved in the form — please retry, send via WhatsApp below, or call +91 ${PHONE_DISPLAY}.',
+              };
+            } else {
+              const data = await res.json().catch(function() { return null; });
+              const confirmed = Boolean(
+                res.ok && data && data.ok === true &&
+                data.deliveryConfirmed === true &&
+                ((data.persisted === true && data.status !== 'prepared_for_dispatch') || (data.deliveryStatus === 'accepted' && data.deliveryProvider && data.deliveryReference))
+              );
+              result = {
+                confirmed: confirmed,
+                reason: confirmed ? 'confirmed' : (res.status === 400 ? 'validation_error' : res.status >= 500 ? 'server_error' : 'not_persisted'),
+                httpStatus: res.status,
+                data: data,
+                leadId: confirmed ? (data.leadId || data.enquiryId || '') : '',
+                deliveryStatus: data && data.deliveryStatus ? data.deliveryStatus : (confirmed ? 'persisted' : 'not_persisted'),
+                persisted: Boolean(data && data.persisted === true),
+                error: confirmed ? '' : ((data && data.error ? data.error + ' ' : 'Could not confirm enquiry delivery automatically. ') + 'Your entered details are preserved in the form — please retry, WhatsApp, or call +91 ${PHONE_DISPLAY}.'),
+              };
+            }
+          }
+
+          if (result && result.confirmed && result.data) {
+            const resolvedId = result.leadId || result.data.leadId || result.data.enquiryId || mmtLastLeadId || '';
+            refBadge.textContent = resolvedId ? 'Ref: ' + resolvedId : '';
+            if (statusHeadingEl) statusHeadingEl.textContent = '✓ Trip Enquiry Saved & Confirmed';
+            statusDisclaimer.textContent = result.data.disclaimer || result.data.disclosure || ('Your trip enquiry has been saved securely (Ref: ' + resolvedId + '). Our dispatch desk will reach out shortly, or call +91 ${PHONE_DISPLAY}.');
+            statusWaLink.href = result.data.whatsappUrl || buildFallbackWa(resolvedId);
+            statusBanner.classList.remove('hidden');
+
+            mmtLastLeadKey = fpInput;
+            mmtLastLeadId = resolvedId;
+            if (window.GTKTracking && typeof window.GTKTracking.trackFormLead === 'function') {
+              window.GTKTracking.trackFormLead({
+                formId: 'mmt-planner-form',
+                formType: 'trip_planner_enquiry',
+                tripType: typeEl.value,
+                vehicleType: vehEl.value,
+                leadId: resolvedId,
+                httpStatus: result.httpStatus,
+                status: result.data.status,
+                persisted: result.persisted === true,
+                deliveryConfirmed: true,
+                deliveryStatus: result.deliveryStatus || 'persisted',
+                deliveryProvider: result.deliveryProvider || '',
+                deliveryReference: result.deliveryReference || '',
+                submissionMode: result.deliveryStatus === 'accepted' ? 'external_service_accepted' : 'backend_persisted',
+                fingerprintInput: fpInput
+              });
+            }
+          } else {
+            // Unconfirmed / failed / 400 / 404 / 405 / 500 / 503 / prepared_for_dispatch:
+            // Do NOT fire generate_lead, show retry notice, preserve entered details, keep WhatsApp/call handoff.
+            errorAlert.textContent = (result && result.error) || 'Unable to confirm enquiry delivery automatically right now. Your entered trip details are preserved in the form — please retry, send the prepared WhatsApp message below, or call +91 ${PHONE_DISPLAY}.';
+            errorAlert.classList.remove('hidden');
+            if (!result || result.reason !== 'validation_error') {
+              const fallbackId = mmtLastLeadKey === fpInput && mmtLastLeadId ? mmtLastLeadId : '';
+              refBadge.textContent = fallbackId ? 'Ref: ' + fallbackId : 'Not saved yet';
+              if (statusHeadingEl) statusHeadingEl.textContent = 'Action Required — Not Yet Saved';
+              statusDisclaimer.textContent = 'IMPORTANT: Your enquiry was NOT saved on our server or dispatched automatically. Your entered details remain in the form for retry. Click below to open WhatsApp and press Send, or call +91 ${PHONE_DISPLAY}.';
+              statusWaLink.href = (result && result.data && result.data.whatsappUrl) || buildFallbackWa(fallbackId);
+              statusBanner.classList.remove('hidden');
+            }
+          }
+        } catch (_err) {
+          errorAlert.textContent = 'Unable to save your enquiry right now. Your entered trip details are preserved in the form — please retry, send the prepared WhatsApp message below, or call +91 ${PHONE_DISPLAY}.';
+          errorAlert.classList.remove('hidden');
+          refBadge.textContent = 'Not saved yet';
+          if (statusHeadingEl) statusHeadingEl.textContent = 'Action Required — Not Yet Saved';
+          statusDisclaimer.textContent = 'IMPORTANT: Your enquiry was NOT saved on our server or dispatched automatically. Please click the WhatsApp button below and press Send, or call +91 ${PHONE_DISPLAY}.';
+          statusWaLink.href = buildFallbackWa('');
           statusBanner.classList.remove('hidden');
+        } finally {
+          setTimeout(function() {
+            mmtSubmitting = false;
+            if (submitBtn) submitBtn.disabled = false;
+          }, 800);
         }
       });
 

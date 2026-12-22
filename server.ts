@@ -29,6 +29,13 @@ import {
   type ClickLogEntry,
 } from "./src/data/fraudRadar.ts";
 
+import {
+  createFirestoreEnquiryRepository,
+  listEnquiriesForAdmin,
+  persistEnquiry,
+  updateEnquiryStatusByAdmin,
+} from "./src/server/enquiriesService.ts";
+
 function safeEqual(a: string, b: string): boolean {
   const aHash = Buffer.from(a);
   const bHash = Buffer.from(b);
@@ -106,6 +113,37 @@ function sanitizeField(val: unknown, maxLen = 240): string {
   return val.replace(/[\r\n<>]/g, " ").trim().slice(0, maxLen);
 }
 
+function sanitizeAttribution(raw: unknown): Record<string, string> | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  const src = raw as Record<string, unknown>;
+  const out: Record<string, string> = {};
+
+  const looksLikePii = (value: string) => {
+    if (value.includes("@")) return true;
+    const digits = value.replace(/\D/g, "");
+    return digits.length >= 10 && digits.length <= 15 && /^[+\d\s\-().]+$/.test(value);
+  };
+
+  for (const key of ["gclid", "gbraid", "wbraid"]) {
+    const val = typeof src[key] === "string" ? src[key].trim().slice(0, 150) : "";
+    if (val && /^[a-zA-Z0-9._-]+$/.test(val)) out[key] = val;
+  }
+  for (const key of ["utm_source", "utm_medium", "utm_campaign"]) {
+    const val = sanitizeField(src[key], key === "utm_campaign" ? 120 : 100);
+    if (val && !looksLikePii(val)) out[key] = val;
+  }
+  if (typeof src.landing_page === "string") {
+    const cleanPath = sanitizeField(src.landing_page, 200).split(/[?#]/, 1)[0];
+    if (cleanPath.startsWith("/") && !looksLikePii(cleanPath)) out.landing_page = cleanPath;
+  }
+  if (typeof src.original_enquiry_timestamp === "string") {
+    const ts = src.original_enquiry_timestamp.trim().slice(0, 40);
+    if (/^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(ts)) out.original_enquiry_timestamp = ts;
+  }
+
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
 async function startServer() {
   const app = express();
   app.disable("x-powered-by");
@@ -113,9 +151,10 @@ async function startServer() {
   const firestore = new Firestore({ ignoreUndefinedProperties: true });
   const clickLogsCollection = firestore.collection("clickLogs");
   const pendingUpdatesCollection = firestore.collection("pendingClickUpdates");
+  const enquiryRepository = createFirestoreEnquiryRepository(firestore);
   const defaultSecurityOrigins = process.env.NODE_ENV === "production"
     ? "https://gettaxikovai.in,https://www.gettaxikovai.in"
-    : "http://localhost:3000,http://localhost:5173";
+    : "http://localhost:3000,http://localhost:5173,http://localhost:8080";
   const allowedOrigins = new Set(
     (process.env.SECURITY_ALLOWED_ORIGINS || defaultSecurityOrigins)
       .split(",")
@@ -123,7 +162,7 @@ async function startServer() {
       .filter(Boolean),
   );
 
-  app.use("/api/security", (req: express.Request, res: express.Response, next: express.NextFunction) => {
+  const corsAllowlistMiddleware = (req: express.Request, res: express.Response, next: express.NextFunction) => {
     const origin = req.get("origin");
     if (origin && !allowedOrigins.has(origin) && !isSameOriginRequest(req)) {
       return res.status(403).json({ ok: false, error: "Origin not allowed" });
@@ -131,15 +170,41 @@ async function startServer() {
     if (origin) {
       res.setHeader("Access-Control-Allow-Origin", origin);
       res.setHeader("Vary", "Origin");
-      res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+      res.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
       res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
       res.setHeader("Access-Control-Max-Age", "600");
     }
     if (req.method === "OPTIONS") return res.sendStatus(204);
     next();
-  });
+  };
+
+  app.use("/api/security", corsAllowlistMiddleware);
+  app.use("/api/enquiries", corsAllowlistMiddleware);
   app.use(express.json({ limit: "16kb" }));
   app.use(express.text({ type: ["text/plain", "application/x-www-form-urlencoded"], limit: "16kb" }));
+
+  // Lightweight per-IP sliding-window limiter for public enquiry persistence writes
+  const enquiryRateWindowMs = 10 * 60 * 1000;
+  const enquiryRateMax = 20;
+  const enquiryRateHits = new Map<string, number[]>();
+  const allowEnquiryWrite = (ip: string): boolean => {
+    const now = Date.now();
+    if (enquiryRateHits.size > 5000) {
+      for (const [k, ts] of enquiryRateHits.entries()) {
+        const fresh = ts.filter((t) => now - t < enquiryRateWindowMs);
+        if (fresh.length === 0) enquiryRateHits.delete(k);
+        else enquiryRateHits.set(k, fresh);
+      }
+    }
+    const existing = (enquiryRateHits.get(ip) || []).filter((t) => now - t < enquiryRateWindowMs);
+    if (existing.length >= enquiryRateMax) {
+      enquiryRateHits.set(ip, existing);
+      return false;
+    }
+    existing.push(now);
+    enquiryRateHits.set(ip, existing);
+    return true;
+  };
 
   // Directory Health & Metadata Status Endpoint
   app.get("/api/directory/status", (_req: express.Request, res: express.Response) => {
@@ -162,7 +227,48 @@ async function startServer() {
     });
   });
 
-  // Server-Side Validated Trip & Directory Enquiry Endpoint
+  // Persistent Customer Enquiry Endpoint (Cloud Firestore transactional write with idempotency)
+  // Returns persisted:true / deliveryConfirmed:true ONLY after Firestore transaction commits.
+  app.post("/api/enquiries", async (req: express.Request, res: express.Response) => {
+    res.setHeader("Cache-Control", "no-store");
+    const clientIp = extractClientIp(req);
+    if (!allowEnquiryWrite(clientIp)) {
+      return res.status(429).json({
+        ok: false,
+        status: "rate_limited",
+        persisted: false,
+        deliveryConfirmed: false,
+        deliveryStatus: "not_persisted",
+        error: `Too many enquiry attempts. Please wait a few minutes or call ${CALL_PHONE_DISPLAY}.`,
+      });
+    }
+    const result = await persistEnquiry(enquiryRepository, req.body);
+    return res.status(result.statusCode).json(result.body);
+  });
+
+  // Admin-Authenticated Enquiry Management Endpoints (reuses existing Basic Auth requireAdmin)
+  app.get("/api/admin/enquiries", requireAdmin, async (req: express.Request, res: express.Response) => {
+    const status = typeof req.query.status === "string" ? req.query.status : undefined;
+    const limit = typeof req.query.limit === "string" ? Number(req.query.limit) : undefined;
+    const result = await listEnquiriesForAdmin(enquiryRepository, { status, limit });
+    return res.status(result.statusCode).json(result.body);
+  });
+
+  app.patch("/api/admin/enquiries/:leadId/status", requireAdmin, async (req: express.Request, res: express.Response) => {
+    if (!isSameOriginRequest(req)) {
+      return res.status(403).json({ ok: false, error: "Cross-origin request blocked" });
+    }
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const result = await updateEnquiryStatusByAdmin(
+      enquiryRepository,
+      req.params.leadId,
+      body.status,
+      body.note,
+    );
+    return res.status(result.statusCode).json(result.body);
+  });
+
+  // Server-Side Validated Trip & Directory Enquiry Endpoint (legacy non-persisting helper)
   app.post("/api/directory/enquiry", (req: express.Request, res: express.Response) => {
     try {
       if (!req.body || typeof req.body !== "object") {
@@ -232,9 +338,14 @@ async function startServer() {
       const disclaimer =
         `IMPORTANT: Your enquiry is NOT saved on our server or dispatched automatically. Please click the WhatsApp button below and press Send in WhatsApp to transmit your trip details to our 24/7 dispatch desk (${CALL_PHONE_DISPLAY}), or call us directly.`;
 
+      const attribution = sanitizeAttribution(req.body.attribution);
+
       return res.status(200).json({
         ok: true,
         status: "prepared_for_dispatch",
+        persisted: false,
+        deliveryConfirmed: false,
+        deliveryStatus: "not_persisted",
         enquiryId,
         disclaimer,
         disclosure: disclaimer,
@@ -253,6 +364,7 @@ async function startServer() {
           vehicle,
           phone,
           notes,
+          ...(attribution ? { attribution } : {}),
         },
         whatsappUrl,
         callHref: `tel:+91${PHONE_NUMBER}`,
@@ -443,9 +555,7 @@ async function startServer() {
   const distPath = path.join(rootDir, "dist");
 
   app.get("/admin-security.html", requireAdmin, (_req: express.Request, res: express.Response) => {
-    const adminPagePath = process.env.NODE_ENV === "production"
-      ? path.join(distPath, "admin-security.html")
-      : path.join(rootDir, "public", "admin-security.html");
+    const adminPagePath = path.join(rootDir, "public", "admin-security.html");
     res.setHeader("Cache-Control", "no-store");
     return res.sendFile(adminPagePath);
   });

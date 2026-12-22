@@ -139,6 +139,79 @@
         </div>
       </div>
 
+      <!-- Persistent Customer Enquiries Management (Protected by Basic Auth on Cloud Run) -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
+        <div class="p-5 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-black text-white">Customer Enquiries (Persistent Firestore)</h2>
+            <p class="text-xs text-slate-400">Latest 200 enquiries stored in Cloud Firestore with server-generated Lead IDs, campaign attribution, and status history.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="text-xs text-slate-400 font-semibold" for="enquiry-status-filter">Status:</label>
+            <select id="enquiry-status-filter" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:border-amber-400">
+              <option value="all">All Statuses</option>
+              <option value="received">Received</option>
+              <option value="pending">Pending</option>
+              <option value="contacted">Contacted</option>
+              <option value="converted">Converted</option>
+              <option value="failed">Failed</option>
+            </select>
+            <button id="refresh-enquiries-btn" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer">
+              Refresh Enquiries
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 p-5 border-b border-slate-800 bg-slate-950/40 text-center">
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-3">
+            <span class="text-[10px] font-bold uppercase text-slate-400 block">Total</span>
+            <span id="enq-count-total" class="text-xl font-black text-white">--</span>
+          </div>
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-3">
+            <span class="text-[10px] font-bold uppercase text-sky-400 block">Received</span>
+            <span id="enq-count-received" class="text-xl font-black text-sky-300">--</span>
+          </div>
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-3">
+            <span class="text-[10px] font-bold uppercase text-amber-400 block">Pending</span>
+            <span id="enq-count-pending" class="text-xl font-black text-amber-300">--</span>
+          </div>
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-3">
+            <span class="text-[10px] font-bold uppercase text-indigo-400 block">Contacted</span>
+            <span id="enq-count-contacted" class="text-xl font-black text-indigo-300">--</span>
+          </div>
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-3">
+            <span class="text-[10px] font-bold uppercase text-emerald-400 block">Converted</span>
+            <span id="enq-count-converted" class="text-xl font-black text-emerald-300">--</span>
+          </div>
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-3">
+            <span class="text-[10px] font-bold uppercase text-rose-400 block">Failed</span>
+            <span id="enq-count-failed" class="text-xl font-black text-rose-300">--</span>
+          </div>
+        </div>
+
+        <div id="enquiries-error" class="hidden mx-5 mt-4 rounded-xl bg-rose-950/60 border border-rose-700 p-3 text-xs text-rose-200 font-semibold"></div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-slate-950 text-slate-400 font-bold uppercase tracking-wider text-[11px] border-b border-slate-800">
+              <tr>
+                <th class="p-4">Lead ID / Time</th>
+                <th class="p-4">Customer</th>
+                <th class="p-4">Route & Trip</th>
+                <th class="p-4">Attribution</th>
+                <th class="p-4">Status</th>
+                <th class="p-4">Manage</th>
+              </tr>
+            </thead>
+            <tbody id="enquiries-table-body" class="divide-y divide-slate-800/80 font-medium">
+              <tr>
+                <td colspan="6" class="p-8 text-center text-slate-500">Loading enquiries...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Actionable Google Ads Protection Guide (The 4 Crucial Steps) -->
       <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
         <div class="flex items-center gap-3">
@@ -343,8 +416,145 @@
           });
       });
 
+      let currentEnquiries = [];
+      const ENQUIRY_STATUS_OPTIONS = ['received', 'pending', 'contacted', 'converted', 'failed'];
+
+      function setEnquiryCount(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function fetchEnquiries() {
+        const filterVal = document.getElementById('enquiry-status-filter').value;
+        const errBox = document.getElementById('enquiries-error');
+        errBox.classList.add('hidden');
+        const qs = filterVal && filterVal !== 'all' ? '?status=' + encodeURIComponent(filterVal) : '';
+
+        fetch('/api/admin/enquiries' + qs)
+          .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || (r.status === 401 ? 'Sign in to view enquiries.' : 'Unable to load enquiries.'));
+            return data;
+          })
+          .then(data => {
+            currentEnquiries = data.enquiries || [];
+            const s = data.summary || {};
+            setEnquiryCount('enq-count-total', s.total ?? 0);
+            setEnquiryCount('enq-count-received', s.received ?? 0);
+            setEnquiryCount('enq-count-pending', s.pending ?? 0);
+            setEnquiryCount('enq-count-contacted', s.contacted ?? 0);
+            setEnquiryCount('enq-count-converted', s.converted ?? 0);
+            setEnquiryCount('enq-count-failed', s.failed ?? 0);
+            renderEnquiries();
+          })
+          .catch(err => {
+            errBox.textContent = err.message || 'Unable to load enquiries.';
+            errBox.classList.remove('hidden');
+            document.getElementById('enquiries-table-body').innerHTML =
+              '<tr><td colspan="6" class="p-8 text-center text-slate-500">Enquiries unavailable.</td></tr>';
+          });
+      }
+
+      function renderEnquiries() {
+        const tbody = document.getElementById('enquiries-table-body');
+        if (!currentEnquiries.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-slate-500">No enquiries found for this filter.</td></tr>';
+          return;
+        }
+        const badgeStyles = {
+          received: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+          pending: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+          contacted: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
+          converted: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+          failed: 'bg-rose-500/20 text-rose-300 border-rose-500/30',
+        };
+        tbody.innerHTML = currentEnquiries.map(item => {
+          const attr = item.attribution || {};
+          const attrParts = [];
+          if (attr.gclid) attrParts.push('gclid: ' + attr.gclid);
+          if (attr.gbraid) attrParts.push('gbraid: ' + attr.gbraid);
+          if (attr.wbraid) attrParts.push('wbraid: ' + attr.wbraid);
+          if (attr.utm_source || attr.utm_medium || attr.utm_campaign) {
+            attrParts.push('utm: ' + [attr.utm_source, attr.utm_medium, attr.utm_campaign].filter(Boolean).join(' / '));
+          }
+          if (attr.landing_page) attrParts.push('landing: ' + attr.landing_page);
+          const created = item.createdAt ? new Date(item.createdAt).toLocaleString('en-IN') : '';
+          const statusClass = badgeStyles[item.status] || 'bg-slate-700/40 text-slate-200 border-slate-600';
+          const optionsHtml = ENQUIRY_STATUS_OPTIONS.map(st =>
+            '<option value="' + st + '"' + (item.status === st ? ' selected' : '') + '>' + st + '</option>'
+          ).join('');
+          return `
+            <tr class="hover:bg-slate-800/40 transition align-top">
+              <td class="p-4">
+                <span class="font-mono font-bold text-amber-300 block">${escapeHtml(item.leadId)}</span>
+                <span class="text-[11px] text-slate-400 block">${escapeHtml(created)}</span>
+                <span class="text-[10px] text-slate-500 block">${escapeHtml(item.sourceForm || '')}</span>
+              </td>
+              <td class="p-4">
+                <span class="font-bold text-white block">${escapeHtml(item.customerName || '—')}</span>
+                <span class="font-mono text-slate-300 block">${escapeHtml(item.customerPhone || '—')}</span>
+              </td>
+              <td class="p-4 max-w-xs">
+                <span class="font-bold text-slate-100 block">${escapeHtml(item.pickup)} → ${escapeHtml(item.destination)}</span>
+                <span class="text-[11px] text-slate-400 block">${escapeHtml(item.tripType || '')} · ${escapeHtml(item.vehicle || '')} · ${escapeHtml(item.travelDate || '')}</span>
+                ${item.notes ? `<span class="text-[11px] text-slate-400 block mt-1">Note: ${escapeHtml(item.notes)}</span>` : ''}
+              </td>
+              <td class="p-4 max-w-xs font-mono text-[10px] text-slate-400 break-all">
+                ${attrParts.length ? attrParts.map(p => `<span class="block">${escapeHtml(p)}</span>`).join('') : '<span class="text-slate-600">Direct</span>'}
+              </td>
+              <td class="p-4">
+                <span class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-black uppercase border ${statusClass}">
+                  ${escapeHtml(item.status)}
+                </span>
+              </td>
+              <td class="p-4">
+                <div class="flex items-center gap-2">
+                  <select data-lead-select="${escapeHtml(item.leadId)}" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 rounded-lg px-2 py-1">
+                    ${optionsHtml}
+                  </select>
+                  <button data-update-lead="${escapeHtml(item.leadId)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] cursor-pointer">
+                    Save
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('enquiry-status-filter').addEventListener('change', fetchEnquiries);
+      document.getElementById('refresh-enquiries-btn').addEventListener('click', fetchEnquiries);
+      document.getElementById('enquiries-table-body').addEventListener('click', event => {
+        const btn = event.target.closest('button[data-update-lead]');
+        if (!btn) return;
+        const leadId = btn.dataset.updateLead;
+        const select = btn.parentElement ? btn.parentElement.querySelector('select[data-lead-select]') : null;
+        if (!select) return;
+        const nextStatus = select.value;
+        btn.disabled = true;
+        fetch('/api/admin/enquiries/' + encodeURIComponent(leadId) + '/status', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: nextStatus }),
+        })
+          .then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(data.error || 'Failed to update status.');
+            fetchEnquiries();
+          })
+          .catch(err => {
+            const errBox = document.getElementById('enquiries-error');
+            errBox.textContent = err.message || 'Failed to update status.';
+            errBox.classList.remove('hidden');
+          })
+          .finally(() => {
+            btn.disabled = false;
+          });
+      });
+
       // Initial load
       fetchLogs();
+      fetchEnquiries();
     </script>
   </body>
 </html>

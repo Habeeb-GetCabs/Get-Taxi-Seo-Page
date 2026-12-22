@@ -348,7 +348,7 @@ function generateHomePage() {
               ${rc.attractions.map(att => `<span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-medium">• ${att}</span>`).join('')}
             </div>
           </div>
-          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20would%20like%20to%20book%20a%20cab%20for%20route%20${encodeURIComponent(rc.route)}%20(Fare%20₹${rc.fare})" target="_blank" rel="noopener" class="block w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-center font-black text-xs shadow-md transition font-syne uppercase tracking-wider">
+          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20would%20like%20to%20book%20a%20cab%20for%20route%20${encodeURIComponent(rc.route)}%20(Fare%20₹${rc.fare})" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="fixed_route_card" class="block w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-center font-black text-xs shadow-md transition font-syne uppercase tracking-wider">
             Book Route on WhatsApp
           </a>
         </div>
@@ -439,7 +439,7 @@ function generateHomePage() {
               <div class="flex justify-between"><span class="text-slate-500">Min One-Way Distance:</span> <strong class="text-slate-700 font-semibold">${v.minKmOneWay} KM</strong></div>
             </div>
           </div>
-          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%2C%20I%20want%20to%20book%20a%20${encodeURIComponent(v.name)}" target="_blank" rel="noopener" class="block w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs text-center shadow-md transition font-syne uppercase tracking-wider">
+          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%2C%20I%20want%20to%20book%20a%20${encodeURIComponent(v.name)}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="fleet_card" class="block w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs text-center shadow-md transition font-syne uppercase tracking-wider">
             Book ${v.name}
           </a>
         </div>
@@ -516,7 +516,7 @@ function generateHomePage() {
       </div>
       
       <div class="mt-8 text-center">
-        <a href="https://wa.me/91${PHONE_NUMBER}?text=Hi%2C%20I%20need%20a%20corporate%20cab%20booking%20with%20GST%20invoice." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-md transition">
+        <a href="https://wa.me/91${PHONE_NUMBER}?text=Hi%2C%20I%20need%20a%20corporate%20cab%20booking%20with%20GST%20invoice." target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="corporate_cta" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-md transition">
           <span>Book Corporate Cab with GST Invoice</span>
           <span>&rarr;</span>
         </a>
@@ -849,7 +849,7 @@ function generateHomePage() {
         <a href="${PHONE_HREF}" class="px-8 py-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-base shadow-lg transition">
           📞 Call +91 90437 00334
         </a>
-        <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" class="px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-lg transition">
+        <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="home_bottom_cta" class="px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-lg transition">
           💬 WhatsApp Booking
         </a>
       </div>
@@ -1465,7 +1465,7 @@ function generateTariffsPage() {
           <a href="oneway.html" class="flex-1 py-4 px-6 rounded-xl bg-slate-950 hover:bg-slate-900 text-amber-400 font-extrabold text-sm text-center shadow-lg transition">
             Open One-Way Fare Estimator &rarr;
           </a>
-          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20book%20a%20One-Way%20Drop%20Taxi" target="_blank" rel="noopener" class="py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm text-center shadow-lg transition">
+          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20book%20a%20One-Way%20Drop%20Taxi" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tariffs_hero" class="py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm text-center shadow-lg transition">
             Book on WhatsApp
           </a>
           <a href="${PHONE_HREF}" class="py-4 px-6 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-sm text-center shadow-sm transition">
@@ -1506,7 +1506,7 @@ function generateTariffsPage() {
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>${v.id === 'sedan' ? 'Hourly rental: 1h ₹375 | 2h ₹750 | 4h ₹1,450 | 8h ₹2,850' : 'Custom hourly & tour packages available'}</span></li>
               </ul>
             </div>
-            <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20get%20a%20fare%20quote%20for%20a%20${encodeURIComponent(v.name)}" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs text-center shadow-md transition font-syne uppercase tracking-wider">
+            <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20get%20a%20fare%20quote%20for%20a%20${encodeURIComponent(v.name)}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tariffs_fleet_card" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs text-center shadow-md transition font-syne uppercase tracking-wider">
               Get Instant Quote on WhatsApp
             </a>
           </div>
@@ -1538,7 +1538,7 @@ function generateTariffsPage() {
             <p class="text-xs text-slate-500 font-medium mb-2">Distance: ${rc.distance}</p>
             <p class="text-xs text-slate-600 leading-relaxed mb-3">${rc.description}</p>
           </div>
-          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20book%20the%20${encodeURIComponent(rc.route)}%20cab%20package%20(Fare%20₹${rc.fare})" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-center font-bold text-xs shadow-md transition font-syne uppercase tracking-wider">
+          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20book%20the%20${encodeURIComponent(rc.route)}%20cab%20package%20(Fare%20₹${rc.fare})" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tariffs_route_card" class="block w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-center font-bold text-xs shadow-md transition font-syne uppercase tracking-wider">
             Book Route on WhatsApp
           </a>
         </div>
@@ -1578,7 +1578,7 @@ function generateTariffsPage() {
       <p class="text-sm text-slate-400">Speak directly with our Call Taxi In Coimbatore dispatch desk for instant customized quotes.</p>
       <div class="flex justify-center gap-3 pt-2">
         <a href="${PHONE_HREF}" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">Call +91 90437 00334</a>
-        <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">WhatsApp Us</a>
+        <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tariffs_bottom_cta" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">WhatsApp Us</a>
       </div>
     </div>
   </section>
@@ -1781,7 +1781,7 @@ function generateIshaYogaTourPage() {
           <a href="#choose-tour" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg transition shadow-amber-400/20">
             <span>View & Choose Packages ↓</span>
           </a>
-          <a href="https://wa.me/91${PHONE_NUMBER}?text=I%20would%20like%20to%20enquire%20about%20Isha%20Yoga%20Tour%20Packages%20from%20Coimbatore." target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg transition">
+          <a href="https://wa.me/91${PHONE_NUMBER}?text=I%20would%20like%20to%20enquire%20about%20Isha%20Yoga%20Tour%20Packages%20from%20Coimbatore." target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="isha_hero" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg transition">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
             <span>WhatsApp Us</span>
           </a>
@@ -1939,7 +1939,7 @@ function generateIshaYogaTourPage() {
 
           <!-- CTAs -->
           <div class="space-y-2.5 pt-4 border-t border-slate-100">
-            <a href="https://wa.me/91${PHONE_NUMBER}?text=I%20would%20like%20to%20book%20the%20Spiritual%20%26%20Heritage%20Tour%20%E2%80%93%20%E2%82%B93%2C000%20%2F%2010%20Hours%20%2F%20100%20KM." target="_blank" rel="noopener" class="w-full py-3.5 px-4 rounded-xl bg-slate-950 hover:bg-slate-900 text-amber-400 font-extrabold text-center text-sm flex items-center justify-center gap-2 shadow-md transition">
+            <a href="https://wa.me/91${PHONE_NUMBER}?text=I%20would%20like%20to%20book%20the%20Spiritual%20%26%20Heritage%20Tour%20%E2%80%93%20%E2%82%B93%2C000%20%2F%2010%20Hours%20%2F%20100%20KM." target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="isha_package_option1" class="w-full py-3.5 px-4 rounded-xl bg-slate-950 hover:bg-slate-900 text-amber-400 font-extrabold text-center text-sm flex items-center justify-center gap-2 shadow-md transition">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
               <span>Book Option 1 (₹3,000)</span>
             </a>
@@ -2065,7 +2065,7 @@ function generateIshaYogaTourPage() {
 
           <!-- CTAs -->
           <div class="space-y-2.5 pt-4 border-t border-amber-200">
-            <a href="https://wa.me/91${PHONE_NUMBER}?text=I%20would%20like%20to%20book%20the%20Adiyogi%20%2B%20Light%20Show%20Tour%20%E2%80%93%20%E2%82%B93%2C500%20%2F%2012%20Hours%20%2F%20120%20KM." target="_blank" rel="noopener" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-center text-sm flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition">
+            <a href="https://wa.me/91${PHONE_NUMBER}?text=I%20would%20like%20to%20book%20the%20Adiyogi%20%2B%20Light%20Show%20Tour%20%E2%80%93%20%E2%82%B93%2C500%20%2F%2012%20Hours%20%2F%20120%20KM." target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="isha_package_option2" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-center text-sm flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
               <span>Book Option 2 (₹3,500)</span>
             </a>
@@ -2100,7 +2100,7 @@ function generateIshaYogaTourPage() {
             </div>
             <div class="text-right shrink-0">
               <span class="text-2xl sm:text-3xl font-black text-amber-400 block">₹1,100</span>
-              <a href="https://wa.me/91${PHONE_NUMBER}?text=I%20would%20like%20to%20book%20a%20direct%20Gandhipuram%20to%20Isha%20Yoga%20pickup%20(₹1,100)." target="_blank" rel="noopener" class="inline-block mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">Book ₹1,100 Pickup</a>
+              <a href="https://wa.me/91${PHONE_NUMBER}?text=I%20would%20like%20to%20book%20a%20direct%20Gandhipuram%20to%20Isha%20Yoga%20pickup%20(₹1,100)." target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="isha_direct_gandhipuram" class="inline-block mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">Book ₹1,100 Pickup</a>
             </div>
           </div>
           <div class="bg-slate-950/90 rounded-2xl p-5 border border-slate-800 flex items-center justify-between gap-4">
@@ -2111,7 +2111,7 @@ function generateIshaYogaTourPage() {
             </div>
             <div class="text-right shrink-0">
               <span class="text-2xl sm:text-3xl font-black text-amber-400 block">₹1,400</span>
-              <a href="https://wa.me/91${PHONE_NUMBER}?text=I%20would%20like%20to%20book%20a%20direct%20Coimbatore%20Airport%20to%20Isha%20Yoga%20pickup%20(₹1,400)." target="_blank" rel="noopener" class="inline-block mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">Book ₹1,400 Pickup</a>
+              <a href="https://wa.me/91${PHONE_NUMBER}?text=I%20would%20like%20to%20book%20a%20direct%20Coimbatore%20Airport%20to%20Isha%20Yoga%20pickup%20(₹1,400)." target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="isha_direct_airport" class="inline-block mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">Book ₹1,400 Pickup</a>
             </div>
           </div>
         </div>
@@ -2431,7 +2431,7 @@ function generateIndividualTourPage(tour) {
             <span class="text-[11px] text-slate-400 block">Starting From</span>
             <span class="text-2xl font-black text-amber-400">₹${tour.startingPrice.toLocaleString()}</span>
           </div>
-          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20book%20the%20${encodeURIComponent(tour.title)}" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg transition">
+          <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20book%20the%20${encodeURIComponent(tour.title)}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tour_hero" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg transition">
             <span>Book Tour on WhatsApp</span>
           </a>
           <a href="${PHONE_HREF}" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg transition">
@@ -2534,7 +2534,7 @@ function generateIndividualTourPage(tour) {
             </div>
 
             <div class="space-y-2.5">
-              <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20reserve%20the%20${encodeURIComponent(tour.title)}" target="_blank" rel="noopener" class="block w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-center text-sm shadow-md transition">
+              <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20reserve%20the%20${encodeURIComponent(tour.title)}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tour_sidebar" class="block w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-center text-sm shadow-md transition">
                 Reserve on WhatsApp
               </a>
               <a href="${PHONE_HREF}" class="block w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-center text-sm transition">
@@ -2722,7 +2722,7 @@ function generateIndividualBlogPostPage(post) {
         <p class="text-sm text-slate-300 max-w-xl mx-auto">Get Taxi Kovai provides 24/7 doorstep pickup across Coimbatore with zero surge pricing. Call or WhatsApp +91 90437 00334 now!</p>
         <div class="flex flex-wrap justify-center gap-3 pt-2">
           <a href="${PHONE_HREF}" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">Call +91 90437 00334</a>
-          <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">Book on WhatsApp</a>
+          <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="blog_post_cta" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">Book on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -2871,7 +2871,7 @@ function generateContactPage() {
                 <span class="text-emerald-500 text-lg">💬</span>
                 <div>
                   <strong class="text-slate-900 block">Instant WhatsApp Dispatch:</strong>
-                  <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" class="text-emerald-600 font-bold hover:underline">Click to Chat on WhatsApp</a>
+                  <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="contact_sidebar" class="text-emerald-600 font-bold hover:underline">Click to Chat on WhatsApp</a>
                 </div>
               </div>
 
@@ -2941,16 +2941,18 @@ function generateContactPage() {
                 Prepare Booking Request for WhatsApp
               </button>
 
+              <div id="contact-error-alert" class="hidden rounded-xl bg-rose-50 border border-rose-300 p-3.5 text-xs font-bold text-rose-900" role="alert"></div>
+
               <div id="contact-wa-handoff" class="hidden rounded-2xl bg-emerald-50 border border-emerald-300 p-4 space-y-2.5 text-xs text-emerald-950" role="status" aria-live="polite">
-                <p class="font-extrabold text-emerald-900 text-sm">✓ Booking Details Prepared — Action Required: Send on WhatsApp</p>
-                <p class="text-slate-700 leading-relaxed">
-                  <strong>Important:</strong> This form does not save or dispatch your booking automatically. Please click the button below to open WhatsApp and <strong>press Send</strong> to transmit your request to our 24/7 dispatch desk (+91 ${PHONE_DISPLAY}).
+                <p id="contact-wa-heading" class="font-extrabold text-emerald-900 text-sm">Action Required — Enquiry Not Yet Delivered</p>
+                <p id="contact-wa-message" class="text-slate-700 leading-relaxed">
+                  <strong>Important:</strong> Online delivery could not be confirmed automatically. Your entered details remain in the form so you can retry or edit them anytime. Please click below to open WhatsApp and <strong>press Send</strong>, or call our 24/7 dispatch desk (+91 ${PHONE_DISPLAY}).
                 </p>
                 <div class="flex flex-wrap gap-2 pt-1">
-                  <a id="contact-wa-link" href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">
+                  <a id="contact-wa-link" href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="contact_form_handoff" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">
                     Open WhatsApp & Press Send →
                   </a>
-                  <a href="${PHONE_HREF}" data-conversion-intent="call" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">
+                  <a href="${PHONE_HREF}" data-conversion-intent="call" data-cta-location="contact_form_handoff" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">
                     Or Call +91 ${PHONE_DISPLAY}
                   </a>
                 </div>
@@ -2965,19 +2967,49 @@ function generateContactPage() {
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const form = document.getElementById('contact-booking-form');
+      const errorAlert = document.getElementById('contact-error-alert');
       const handoff = document.getElementById('contact-wa-handoff');
+      const handoffHeading = document.getElementById('contact-wa-heading');
+      const handoffMessage = document.getElementById('contact-wa-message');
       const waLink = document.getElementById('contact-wa-link');
+      let isSubmitting = false;
+      let lastAttemptKey = '';
+      let lastIdempotencyKey = '';
       if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const name = document.getElementById('cust-name').value;
-          const phone = document.getElementById('cust-phone').value;
-          const pickup = document.getElementById('cust-pickup').value;
-          const drop = document.getElementById('cust-drop').value;
+          if (isSubmitting) return;
+          if (errorAlert) errorAlert.classList.add('hidden');
+          if (handoff) handoff.classList.add('hidden');
+
+          const name = (document.getElementById('cust-name').value || '').trim();
+          const phone = (document.getElementById('cust-phone').value || '').trim();
+          const pickup = (document.getElementById('cust-pickup').value || '').trim();
+          const drop = (document.getElementById('cust-drop').value || '').trim();
           const veh = document.getElementById('cust-vehicle').value;
           const trip = document.getElementById('cust-triptype').value;
 
-          const text = encodeURIComponent(
+          if (!name || !phone || !pickup || !drop) {
+            if (errorAlert) {
+              errorAlert.textContent = 'Please fill in your name, phone number, pickup location, and destination. Your entered details remain in the form.';
+              errorAlert.classList.remove('hidden');
+            }
+            return;
+          }
+
+          isSubmitting = true;
+          const submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = true;
+
+          const attemptKey = [name, phone, pickup, drop, veh, trip].join('|');
+          if (lastAttemptKey !== attemptKey || !lastIdempotencyKey) {
+            lastAttemptKey = attemptKey;
+            lastIdempotencyKey = window.GTKTracking && typeof window.GTKTracking.createIdempotencyKey === 'function'
+              ? window.GTKTracking.createIdempotencyKey()
+              : 'idem_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 12);
+          }
+
+          const fallbackText = encodeURIComponent(
             'Hello Get Taxi Kovai, I would like to book a cab:\\n' +
             '• Name: ' + name + '\\n' +
             '• Phone: ' + phone + '\\n' +
@@ -2986,9 +3018,100 @@ function generateContactPage() {
             '• Vehicle: ' + veh + '\\n' +
             '• Trip Type: ' + trip
           );
+          const fallbackWaUrl = 'https://wa.me/919043700334?text=' + fallbackText;
 
-          if (waLink) waLink.href = 'https://wa.me/919043700334?text=' + text;
-          if (handoff) handoff.classList.remove('hidden');
+          try {
+            const payload = {
+              sourceForm: 'contact-booking-form',
+              customerName: name,
+              customerPhone: phone,
+              pickup: pickup,
+              destination: drop,
+              vehicle: veh,
+              tripType: trip,
+              idempotencyKey: lastIdempotencyKey,
+            };
+
+            let result;
+            if (window.GTKTracking && typeof window.GTKTracking.submitEnquiryToBackend === 'function') {
+              result = await window.GTKTracking.submitEnquiryToBackend(payload);
+            } else {
+              const apiBase = String(window.GTK_SECURITY_API_BASE_URL || '').trim().replace(/\\/+$/, '');
+              const res = await fetch((apiBase || '') + '/api/enquiries', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+              });
+              const data = res.status === 404 || res.status === 405 ? null : await res.json().catch(() => null);
+              const okConfirmed = Boolean(res.ok && data && data.ok === true && data.persisted === true && data.deliveryConfirmed === true);
+              result = {
+                confirmed: okConfirmed,
+                httpStatus: res.status,
+                data: data,
+                leadId: okConfirmed ? (data.leadId || data.enquiryId || '') : '',
+                deliveryStatus: okConfirmed ? 'persisted' : 'not_persisted',
+                persisted: okConfirmed,
+                error: okConfirmed ? '' : ((data && data.error) || 'Could not save your enquiry right now. Your details are preserved in the form — please retry, WhatsApp, or call +91 ${PHONE_DISPLAY}.'),
+              };
+            }
+
+            if (result && result.confirmed && result.data) {
+              const leadId = result.leadId || result.data.leadId || result.data.enquiryId || '';
+              if (handoffHeading) handoffHeading.textContent = '✓ Enquiry Saved — Ref: ' + leadId;
+              if (handoffMessage) {
+                handoffMessage.textContent = result.data.disclaimer || ('Your enquiry has been saved securely (Ref: ' + leadId + '). Our dispatch desk will contact you shortly, or you can message us on WhatsApp or call +91 ${PHONE_DISPLAY}.');
+              }
+              if (waLink) waLink.href = result.data.whatsappUrl || fallbackWaUrl;
+              if (handoff) handoff.classList.remove('hidden');
+
+              // Fire generate_lead ONLY after backend confirms persistence. Never pass name/phone.
+              if (window.GTKTracking && typeof window.GTKTracking.trackFormLead === 'function') {
+                window.GTKTracking.trackFormLead({
+                  formId: 'contact-booking-form',
+                  formType: 'contact_booking_enquiry',
+                  tripType: trip,
+                  vehicleType: veh,
+                  leadId: leadId,
+                  httpStatus: result.httpStatus,
+                  status: result.data.status,
+                  persisted: result.persisted === true,
+                  deliveryConfirmed: true,
+                  deliveryStatus: result.deliveryStatus || 'persisted',
+                  deliveryProvider: result.deliveryProvider || '',
+                  deliveryReference: result.deliveryReference || '',
+                  submissionMode: 'backend_persisted',
+                  fingerprintInput: [pickup, drop, veh, trip].join('|')
+                });
+              }
+            } else {
+              // Not persisted: do NOT fire generate_lead, show retry notice, preserve entered values, keep WhatsApp/call.
+              if (errorAlert) {
+                errorAlert.textContent = (result && result.error) || 'Could not save your enquiry right now. Your details are preserved in the form — please retry, WhatsApp, or call +91 ${PHONE_DISPLAY}.';
+                errorAlert.classList.remove('hidden');
+              }
+              if (handoffHeading) handoffHeading.textContent = 'Action Required — Enquiry Not Saved';
+              if (handoffMessage) {
+                handoffMessage.textContent = 'Your enquiry could not be saved automatically. Your entered details remain in the form for retry. You can also click below to open WhatsApp and press Send, or call +91 ${PHONE_DISPLAY}.';
+              }
+              if (waLink) waLink.href = fallbackWaUrl;
+              if (handoff && (!result || result.reason !== 'validation_error')) {
+                handoff.classList.remove('hidden');
+              }
+            }
+          } catch (_err) {
+            if (errorAlert) {
+              errorAlert.textContent = 'Unable to save your enquiry right now. Your details are preserved in the form — please retry, WhatsApp, or call +91 ${PHONE_DISPLAY}.';
+              errorAlert.classList.remove('hidden');
+            }
+            if (handoffHeading) handoffHeading.textContent = 'Action Required — Enquiry Not Saved';
+            if (waLink) waLink.href = fallbackWaUrl;
+            if (handoff) handoff.classList.remove('hidden');
+          } finally {
+            setTimeout(() => {
+              isSubmitting = false;
+              if (submitBtn) submitBtn.disabled = false;
+            }, 800);
+          }
         });
       }
     });

@@ -9,7 +9,7 @@ function getHtmlEntries() {
   
   const files = fs.readdirSync(root);
   for (const file of files) {
-    if (file.endsWith('.html')) {
+    if (file.endsWith('.html') && file !== 'admin-security.html') {
       const name = file.replace(/\.html$/, '');
       entries[name] = path.resolve(root, file);
     }
