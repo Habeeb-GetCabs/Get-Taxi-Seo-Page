@@ -26,7 +26,21 @@ export default defineConfig(() => {
       transformIndexHtml(html) {
         const encodedBaseUrl = JSON.stringify(securityApiBaseUrl).replace(/</g, '\\u003c');
         const config = `<script>window.GTK_SECURITY_API_BASE_URL = ${encodedBaseUrl};</script>`;
-        return html.replace('</head>', `${config}\n</head>`);
+        const consentBootstrap = [
+          "gtag('js', new Date());",
+          "(function(){",
+          "  var defaults = {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted'};",
+          "  try { var saved = JSON.parse(localStorage.getItem('gtk_consent') || 'null');",
+          "    if (saved && saved.consent_version === 2) ['analytics_storage','ad_storage','ad_user_data','ad_personalization'].forEach(function(key){ if(saved[key] === 'granted' || saved[key] === 'denied') defaults[key] = saved[key]; });",
+          "  } catch (_error) {}",
+          "  gtag('consent', 'default', defaults);",
+          "})();"
+        ].join('\\n');
+        const consentReady = html.replace("gtag('js', new Date());", consentBootstrap);
+        const withConsentScript = consentReady.includes('/js/conversion-tracking.js') && !consentReady.includes('/js/consent-manager.js')
+          ? consentReady.replace('</head>', '<script src="/js/consent-manager.js" defer></script>\\n</head>')
+          : consentReady;
+        return withConsentScript.replace('</head>', `${config}\\n</head>`);
       },
     }],
     build: {
