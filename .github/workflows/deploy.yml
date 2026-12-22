@@ -39,6 +39,9 @@ jobs:
       - name: Run enquiry persistence regression tests
         run: npx tsx tests/enquiries-persistence.test.ts
 
+      - name: TypeScript type check
+        run: npm run lint
+
       - name: Build
         env:
           VITE_SECURITY_API_BASE_URL: ${{ vars.GTK_SECURITY_API_BASE_URL }}
