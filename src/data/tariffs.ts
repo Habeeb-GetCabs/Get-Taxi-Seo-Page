@@ -7,7 +7,7 @@ export const INITIAL_REVIEWS: Review[] = [
     location: 'Peelamedu, Coimbatore',
     rating: 5,
     tripTitle: 'Coimbatore to Ooty 2-Day Trip',
-    comment: 'Booked an Innova Crysta for our family trip to Ooty with Get Taxi Kovai. The driver (Ramesh) was extremely professional on the 36 hairpin bends. Car was spotless clean and price was exactly flat ₹15/km + ₹400 driver batta as advertised!',
+    comment: 'Booked an Innova Crysta for our family trip to Ooty with Get Taxi Kovai. The driver (Ramesh) was extremely professional on the 36 hairpin bends. Car was spotless clean and fare was transparent and the driver handled the hill route professionally!',
     date: 'August 18, 2026',
     verified: true,
   },
@@ -27,7 +27,7 @@ export const INITIAL_REVIEWS: Review[] = [
     location: 'Gandhipuram, Coimbatore',
     rating: 5,
     tripTitle: 'One-Way Drop to Chennai',
-    comment: 'Needed an urgent night drop cab to Chennai. Sedan arrived within 15 minutes of WhatsApp booking (+91 90437 00334). Charged exact flat ₹16/km + ₹500 driver batta with zero return km fee. Excellent service!',
+    comment: 'Needed an urgent night drop cab to Chennai. Sedan arrived within 15 minutes of WhatsApp booking (+91 90437 00334). Charged current published one-way fare + driver bata with zero return km fee. Excellent service!',
     date: 'August 04, 2026',
     verified: true,
   },
@@ -187,9 +187,9 @@ export const TARIFF_POLICIES = [
   {
     title: 'One-Way Drop Taxi Rules',
     points: [
-      'One-Way Rates: Sedan ₹16 / KM | SUV ₹20 / KM | Premium SUV / Creta ₹25 / KM.',
-      'Minimum billable distance: 130 KM for all one-way trips.',
-      'Driver Batta: ₹500 flat for each vehicle category.',
+      'One-Way Rates: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata.',
+      'Minimum charged distance: 130 km for one-way outstation trips.',
+      'Driver bata: ₹500 for Sedan and SUV.',
       'Toll charges and applicable permit charges are extra.',
       'Zero return kilometer charges for one-way drops.',
     ],
@@ -197,27 +197,27 @@ export const TARIFF_POLICIES = [
   {
     title: 'Outstation Round Trip Rules',
     points: [
-      'Standard round-trip mileage rate per kilometer (Sedan ₹15 / KM, min 250 KM/day).',
-      'Homepage Outstation Estimator: Base ₹300 + ₹30 / KM + ₹300 Driver Batta.',
+      'Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km.',
+      '',
       'Ghat road & Nilgiri hill station driving charges included.',
       'Tollgate fees, State Permit and parking charges extra if applicable.',
     ],
   },
   {
-    title: 'Hourly Rental Rules (Sedan)',
+    title: 'Hourly Rental Rules',
     points: [
-      '1 Hour Package: ₹375 | 2 Hours Package: ₹750.',
-      'Every additional hour after 2 hours: ₹350 per hour.',
-      '4 Hours: ₹1,450 | 8 Hours: ₹2,850 | 12 Hours: ₹4,250.',
+      '1–2 hours: ₹375 per hour (10 km free per hour).',
+      '3–4 hours: ₹350 per hour.',
+      '5–12 hours: ₹300 per hour. Extra kilometres beyond the free allowance: ₹20/km.',
       'Ideal for city shopping, corporate meetings, and wedding logistics.',
     ],
   },
   {
     title: 'Local City & Airport Rules',
     points: [
-      'Local Sedan Ride: Base fare ₹80 + ₹28 / KM.',
-      'Airport transfers servicing all drops to and from CJB Airport (Base ₹100 + ₹30 / KM).',
-      'Isha Yoga Packages: Full-Day ₹3,000 (10 Hrs / 100 KM) & ₹3,500 (12 Hrs / 120 KM); Direct Point-to-Point Pickup from Gandhipuram ₹1,100 & Airport ₹1,400.',
+      'Local Sedan: ₹80 base + ₹28/km.',
+      'Local SUV: ₹100 base + ₹45/km. For local rides over 25 km, add ₹150 out-of-city charges to the final fare.',
+      'Multi-day tour: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500). No driver bata.',
       '24/7 flight tracking and instant doorstep pickup.',
     ],
   },
@@ -226,15 +226,15 @@ export const TARIFF_POLICIES = [
 export const FAQS = [
   {
     question: 'How is the fare calculated for outstation one-way drop taxis with Get Taxi Kovai?',
-    answer: 'For one-way drops, you pay only for the one-way distance (minimum 130 km billable distance) at Sedan ₹16/km, SUV ₹20/km, or Premium SUV / Creta ₹25/km + ₹500 driver batta. Toll charges and applicable permit charges are extra. There are NO return kilometer fees charged!',
+    answer: 'One-way outstation: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata. Minimum charged distance: 130 km. There are no return-kilometre charges.',
   },
   {
     question: 'What is the fare for outstation round trips?',
-    answer: 'Outstation round trips are charged at ₹15 per km + ₹400 driver batta per day (minimum 250 km/day applies). Hill station driving to Ooty, Coonoor, Kodaikanal, and Valparai is included.',
+    answer: 'Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km.',
   },
   {
     question: 'What are Get Taxi Kovai local ride, hourly rental, and airport transfer rates?',
-    answer: 'Local Sedan rides are priced at Base fare ₹80 + ₹28 per km. Hourly Sedan rentals are ₹375 for 1 hour, ₹750 for 2 hours, and ₹350 for each additional hour (4 hrs: ₹1,450, 8 hrs: ₹2,850, 12 hrs: ₹4,250). Airport transfers to Coimbatore International Airport (CJB) are priced at Base fare ₹100 + ₹30 per km.',
+    answer: 'Local Sedan: ₹80 base + ₹28/km; SUV: ₹100 base + ₹45/km. Add ₹150 out-of-city charges when a local ride exceeds 25 km. Hourly: 1–2 hours ₹375/hour; 3–4 hours ₹350/hour; 5–12 hours ₹300/hour. Includes 10 free km per hour; extra km ₹20/km.',
   },
   {
     question: 'How do I book or call Get Taxi Kovai?',
@@ -242,7 +242,7 @@ export const FAQS = [
   },
   {
     question: 'Are there any hidden hill station charges for Ooty or Valparai?',
-    answer: 'No hidden fees! All hill station travel tariffs follow our transparent rate card: one-way drop from ₹16/km (Sedan, min 130 km + ₹500 driver batta, tolls/permits extra) or round-trip at ₹15/km (+ ₹400 batta/day).',
+    answer: 'Multi-day tours: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500). No driver bata. One-way and round-trip fares follow the tariff schedule above.',
   },
 ];
 
