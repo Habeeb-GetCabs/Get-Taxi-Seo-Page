@@ -215,8 +215,8 @@ export const TARIFF_POLICIES = [
     title: 'Local City & Airport Rules',
     points: [
       'Local Sedan: ₹80 base + ₹28/km.',
-      'Local SUV: ₹100 base + ₹45/km. For local rides over 25 km, add ₹150 out-of-city charges to the final fare.',
-      'Multi-day tour: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500). No driver bata.',
+      'Local SUV: ₹100 base + ₹45/km. For local rides over 25 km, add ₹150 out-of-city charges to the final fare. Examples: 30 km Sedan ≈ ₹1,050–₹1,070; 26 km SUV ≈ ₹1,400–₹1,420.',
+      'Multi-day tour: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500). No driver bata. Example: 3 days = ₹6,000 day rent + running charge + hill charge.',
       '24/7 flight tracking and instant doorstep pickup.',
     ],
   },
@@ -233,7 +233,7 @@ export const FAQS = [
   },
   {
     question: 'What are Get Taxi Kovai local ride, hourly rental, and airport transfer rates?',
-    answer: 'Local Sedan: ₹80 base + ₹28/km; SUV: ₹100 base + ₹45/km. Add ₹150 out-of-city charges when a local ride exceeds 25 km. Hourly: 1–2 hours ₹375/hour; 3–4 hours ₹350/hour; 5–12 hours ₹300/hour. Includes 10 free km per hour; extra km ₹20/km.',
+    answer: 'Local Sedan: ₹80 base + ₹28/km; SUV: ₹100 base + ₹45/km. Add ₹150 out-of-city charges when a local ride exceeds 25 km. Example: 30 km Sedan ≈ ₹1,050–₹1,070; 26 km SUV ≈ ₹1,400–₹1,420. Hourly: 1–2 hours ₹375/hour; 3–4 hours ₹350/hour; 5–12 hours ₹300/hour. Includes 10 free km per hour; extra km ₹20/km.',
   },
   {
     question: 'How do I book or call Get Taxi Kovai?',
