@@ -29,11 +29,18 @@ function createTrackerSandbox({
   url = 'https://gettaxikovai.in/make-my-trip.html?gclid=TESTGCLID1&utm_source=google&utm_medium=cpc&utm_campaign=kovai',
   localStorage = createStorage(),
   sessionStorage = createStorage(),
+  consented = true,
   mockFetch = async () => ({ ok: false, status: 503, json: async () => ({ ok: false, error: 'DB unavailable' }) }),
 } = {}) {
   const parsed = new URL(url);
   const events = [];
   const dataLayer = [];
+  if (consented) {
+    localStorage.setItem('gtk_consent', JSON.stringify({
+      analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted',
+      ad_personalization: 'granted', consent_version: 2,
+    }));
+  }
   const listeners = new Map();
 
   const windowObj = {
@@ -816,7 +823,7 @@ await test('11. Static HTML audit: all 35 form pages use /api/enquiries and zero
 });
 
 await test('12. Optional analytics and advertising consent default to denied until an explicit choice', async () => {
-  const s = createTrackerSandbox();
+  const s = createTrackerSandbox({ consented: false });
   assert.equal(s.GTK.getConsentState().analytics_storage, 'denied');
   assert.equal(s.GTK.getConsentState().ad_storage, 'denied');
   assert.equal(s.GTK.getConsentState().ad_user_data, 'denied');
