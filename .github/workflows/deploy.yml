@@ -39,6 +39,9 @@ jobs:
       - name: Run enquiry persistence regression tests
         run: npx tsx tests/enquiries-persistence.test.ts
 
+      - name: Validate browser JavaScript syntax
+        run: node --check public/js/consent-manager.js && node --check public/js/conversion-tracking.js
+
       - name: TypeScript type check
         run: npm run lint
 
