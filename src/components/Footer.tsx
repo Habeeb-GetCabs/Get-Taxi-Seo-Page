@@ -37,9 +37,9 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
 
             <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-amber-300 font-semibold space-y-1">
-              <p>✓ Round-Trip from ₹13–15/km</p>
-              <p>✓ One-Way Drop from ₹14–26/km</p>
-              <p>✓ Hourly Rentals at ₹350/hr (10 km free/hr)</p>
+              <p>✓ Round Trip: Sedan ₹500 base + ₹15/km • SUV ₹500 base + ₹20/km</p>
+              <p>✓ One Way: Sedan ₹17/km • SUV ₹20/km + ₹500 bata</p>
+              <p>✓ Hourly Rental: See current rate card</p>
             </div>
 
             <div className="space-y-2 text-xs">
@@ -77,7 +77,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onSelectTab('estimator')}
                   className="hover:text-amber-400 transition cursor-pointer text-left"
                 >
-                  🛣️ Outstation One-Way Drop (₹14–26/km)
+                  🛣️ Outstation One-Way Drop (Sedan ₹17/km • SUV ₹20/km)
                 </button>
               </li>
               <li>
@@ -85,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onSelectTab('estimator')}
                   className="hover:text-amber-400 transition cursor-pointer text-left"
                 >
-                  🔄 Outstation Round Trip (₹13–15/km)
+                  🔄 Outstation Round Trip (Sedan ₹15/km • SUV ₹20/km)
                 </button>
               </li>
               <li>
@@ -93,7 +93,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onSelectTab('estimator')}
                   className="hover:text-amber-400 transition cursor-pointer text-left"
                 >
-                  ⏱️ Hourly Rentals (₹350/hr • 10 km Free)
+                  ⏱️ Hourly Rentals (View rate card)
                 </button>
               </li>
               <li>
@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onSelectTab('estimator')}
                   className="hover:text-amber-400 transition cursor-pointer text-left"
                 >
-                  ✈️ Airport Drops (Base ₹100 | ₹30/km)
+                  ✈️ Airport Transfers (Call for quote)
                 </button>
               </li>
               <li>
@@ -133,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a href="tour-isha-yoga.html" className="hover:text-amber-400 transition flex items-center justify-between">
-                  <span>Coimbatore to Isha Yoga Adiyogi</span> <span class="text-amber-400 font-semibold">₹1,100</span>
+                  <span>Coimbatore to Isha Yoga Adiyogi</span> <span class="text-amber-400 font-semibold">Tour Package</span>
                 </a>
               </li>
               <li>
@@ -153,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a href="blog-coimbatore-to-bangalore-bengaluru-one-way-drop-taxi-fares-guide.html" className="hover:text-amber-400 transition flex items-center justify-between">
-                  <span>Coimbatore to Bangalore Drop</span> <span class="text-amber-400 font-semibold">₹15/km</span>
+                  <span>Coimbatore to Bangalore Drop</span> <span class="text-amber-400 font-semibold">₹17/km</span>
                 </a>
               </li>
             </ul>
@@ -215,7 +215,7 @@ export const Footer: React.FC<FooterProps> = ({
               * Fast 10-Min Doorstep Pickup: Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.
             </p>
             <p className="text-slate-400 font-medium leading-relaxed mt-1">
-              Tariff Card: Round-Trip from ₹13–15/km | One-Way Drop from ₹14–26/km | Hourly Rentals at ₹350/hr.
+              Tariff Card: Local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km. One-way Sedan ₹17/km and SUV ₹20/km, plus ₹500 driver bata (130 km minimum). Round trip Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km (250 km/day minimum).
             </p>
           </div>
           <div className="flex flex-wrap items-center md:justify-end gap-3 text-slate-400 font-medium">
@@ -231,7 +231,7 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>© {new Date().getFullYear()} Get Taxi Kovai (gettaxikovai.in). All rights reserved.</p>
           <div className="flex items-center gap-4 text-slate-400">
-            <span>100% Verified Local Drivers</span>
+            <span>Professional Local Drivers</span>
             <span>•</span>
             <span>Fixed Transparent Pricing</span>
           </div>
