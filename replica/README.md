@@ -20,7 +20,7 @@ We are improving an owned taxi-service website, not cloning a competitor. No com
 | 10 | Launch | In progress | Validate landing pages, pricing copy, metadata, consent, conversion tracking, and contact paths. |
 | 11 | Deploy | Not started | Preflight passes, user approves merge, then verify the automatic production deployment. |
 
-## Working artifacts\n\n- `recon.md` — page and journey inventory.\n- `architecture.md` and `backend.md` — application and enquiry persistence map.\n- `design-tokens.json` and `design-audit.md` — palette and contrast.\n- `features.csv` and `diff.md` — requirement coverage.\n- `test-plan.md` — automated and manual verification.\n- `entrepreneur.md` — linked Google review evidence.\n- `brand.md`, `launch.md`, and `deploy-preflight.md` — brand and release gates.\n\n## Confirmed project constraints
+## Working artifacts\n\n- `recon.md` — page and journey inventory.\n- `architecture.md` and `backend.md` — application and enquiry persistence map.\n- `design-tokens.json` and `design-audit.md` — palette and contrast.\n- `features.csv`, `diff.md`, and `bug-report.md` — requirement coverage and tracked findings.\n- `test-plan.md` — automated and manual verification.\n- `entrepreneur.md` — linked Google review evidence.\n- `brand.md`, `launch.md`, and `deploy-preflight.md` — brand and release gates.\n\n## Confirmed project constraints
 
 - Keep all work on `replica-skill-improvements`; do not modify `main` during implementation.
 - Current confirmed tariffs are documented in `src/data/tariffs.ts` and the project notes. Do not invent rates for vehicle categories that are quote-only.
