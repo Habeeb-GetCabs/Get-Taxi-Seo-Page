@@ -47,7 +47,7 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({ onSelectVehicle })
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
                   <span className="absolute top-3 left-3 bg-amber-400 text-slate-950 text-xs font-black px-3 py-1 rounded-full shadow">
-                    One-Way ₹{vehicle.ratePerKmOneWay}/km
+                    {vehicle.id === 'sedan' ? 'One-Way ₹17/km' : vehicle.id === 'suv' ? 'One-Way ₹20/km' : 'One-Way: Call for Quote'}
                   </span>
 
                   <span className="absolute top-3 right-3 bg-white/95 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full border border-emerald-200 shadow-sm">
