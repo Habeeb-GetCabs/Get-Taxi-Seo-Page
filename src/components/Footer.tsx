@@ -33,7 +33,7 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             <p className="text-slate-400 text-xs leading-relaxed">
-              Your top choice call taxi in Coimbatore. Local cabs, one-way drop taxi to Chennai & Bangalore, outstation round trips to Ooty & Kodaikanal, and 24/7 airport transfers with zero hidden fees.
+              Get Taxi Kovai provides call taxi services in Coimbatore. Local cabs, one-way drop taxi to Chennai & Bangalore, outstation round trips to Ooty & Kodaikanal, and 24/7 airport transfers with zero hidden fees.
             </p>
 
             <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-amber-300 font-semibold space-y-1">
@@ -202,7 +202,7 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
               <div className="flex items-center gap-1.5 text-emerald-400">
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                <span>Free Cancellation Anytime</span>
+                <span>Cancellation Terms Shared at Booking</span>
               </div>
             </div>
           </div>
@@ -212,7 +212,7 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="py-6 border-t border-slate-900 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-500">
           <div>
             <p className="text-slate-400 font-medium leading-relaxed">
-              * Fast 10-Min Doorstep Pickup: Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.
+              * Pickup timing is confirmed by dispatch based on location and vehicle availability.
             </p>
             <p className="text-slate-400 font-medium leading-relaxed mt-1">
               Tariff Card: Local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km. One-way Sedan ₹17/km and SUV ₹20/km, plus ₹500 driver bata (130 km minimum). Round trip Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km (250 km/day minimum).
