@@ -1,0 +1,37 @@
+# Stage 6 — Test Plan
+
+## Automated checks
+
+The branch-only workflow is `.github/workflows/branch-validation.yml`. It must remain limited to `replica-skill-improvements` and must not contain deployment steps.
+
+Checks:
+- `npm ci`
+- `npx tsx generate-all-pages.js`
+- `node tests/conversion-tracking.test.mjs`
+- `npx tsx tests/enquiries-persistence.test.ts`
+- browser JavaScript syntax checks
+- `npm run lint`
+- `npx vite build`
+- `node tests/consent-build.test.mjs`
+
+The earlier run `51797691483` passed before the latest review/trust changes. The run for the latest changes must finish successfully before sign-off.
+
+## Manual test matrix — required before DONE
+
+| Flow | Device | Expected result | Status |
+|---|---|---|---|
+| Local Sedan 10 km | Android mobile | ₹80 + 10×₹28 = ₹360 | Pending |
+| Local Sedan 30 km | Android mobile | ₹80 + 30×₹28 + ₹150 = ₹1,070 | Pending |
+| Local SUV 30 km | Android mobile | ₹100 + 30×₹45 + ₹150 = ₹1,600 | Pending |
+| One-way Sedan below 130 km | Android mobile | 130×₹17 + ₹500 = ₹2,710 before tolls/permits | Pending |
+| One-way SUV below 130 km | Android mobile | 130×₹20 + ₹500 = ₹3,100 before tolls/permits | Pending |
+| Round trip Sedan 1 day | Android mobile | ₹500 + 250×₹15 = ₹4,250 before tolls/permits | Pending |
+| Round trip SUV 1 day | Android mobile | ₹500 + 250×₹20 = ₹5,500 before tolls/permits | Pending |
+| Fixed Ooty route | Android mobile | Sedan fixed fare ₹3,500; other vehicles quote-only | Pending |
+| WhatsApp handoff | Android + desktop | Correct customer, route, date, vehicle and fare in message | Pending |
+| Local booking history | Android + desktop | Request saved on this device; no false dispatch confirmation | Pending |
+| Places autocomplete | Android + desktop | Select pickup/drop suggestions and recalculate distance | Pending |
+| Consent reject/accept | Android + desktop | Optional Google tags stay blocked until acceptance | Pending |
+| Keyboard and screen reader | Desktop | Controls have labels, focus states, and usable order | Pending |
+
+Hourly rental cases are blocked until the owner confirms the current rate tiers and extra-kilometre policy. Do not silently choose between the calculator and the public rate card.
