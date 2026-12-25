@@ -30,4 +30,4 @@ Audit the owned Get Taxi Kovai website and customer journeys. No competitor app 
 - The review form previously marked user-entered content as verified and showed local-only submissions as published. It has been replaced on this branch with links to the live Google Business Profile.
 - Existing sample testimonials and unsupported 4.9/5, 1,840-review, and 6,000+ customer claims were present. These are being removed in favour of direct Google review links and dated, verified profile data.
 - Tariff copy had multiple stale rates in the footer, structured data, and generated fleet cards.
-- The hourly calculator and the published hourly rate card still need one confirmed source of truth.
+- The hourly rate card and calculator now publish only the confirmed Sedan 1–2 hour package; 3+ hour rentals are quote-only until the owner approves more tiers.
