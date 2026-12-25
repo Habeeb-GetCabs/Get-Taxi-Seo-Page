@@ -166,7 +166,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
 
     return VEHICLES.map((v) => ({
       ...v,
-      isCustomQuote: false,
+      isCustomQuote: tripType === 'airport' || (v.id !== 'sedan' && v.id !== 'suv'),
     }));
   }, [tripType]);
 
@@ -446,14 +446,14 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
         <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 bg-slate-900/90 border border-slate-700/80 text-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-5 shadow-xl backdrop-blur-md">
             <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>Coimbatore&apos;s Most Trusted Taxi • Doorstep Pickup in 5 Mins</span>
+            <span>Coimbatore Taxi Service • 24/7 Booking</span>
           </div>
 
           {/* Headline with exact uppercase heavy geometric font & multi-color layout */}
           <h1 className="font-['Outfit','Syne',sans-serif] text-4xl sm:text-6xl lg:text-7xl font-[900] tracking-tight text-white uppercase leading-[1.05] mb-5 mx-auto drop-shadow-xl">
             <span className="block text-amber-400">PREMIUM COIMBATORE CALL TAXI</span>
             <span className="block text-white text-2xl sm:text-4xl lg:text-5xl mt-2 tracking-wider font-extrabold text-slate-200">
-              ALWAYS ON TIME • ZERO HIDDEN CHARGES
+              CLEAR FARES • DIRECT BOOKING SUPPORT
             </span>
             <span className="block text-orange-500 text-3xl sm:text-5xl lg:text-6xl mt-1">
               ONE-WAY DROPS &amp; HILL STATION TOURS
@@ -468,8 +468,8 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
             <span className="text-amber-400">Hourly Rental Packages Available</span>
           </p>
           <p className="text-slate-400 text-xs sm:text-sm leading-relaxed font-normal max-w-2xl mx-auto">
-            Experience Kovai&apos;s premier taxi service with transparent per-km billing. Verified drivers, luxury cabs for outstation drops, Ooty tours &amp; 24/7 airport pick up.
-            <span className="block text-[11px] text-slate-500 mt-1">*Fast 10-Min Doorstep Pickup: Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.</span>
+            Experience Kovai&apos;s premier taxi service with transparent per-km billing. Professional local drivers, comfortable cabs for outstation drops, Ooty tours &amp; 24/7 airport pickup.
+            <span className="block text-[11px] text-slate-500 mt-1">*Pickup timing is confirmed by dispatch when your request is accepted.</span>
           </p>
         </div>
 
@@ -698,7 +698,11 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                 let itemTotalDisplay = '';
 
                 if (tripType === 'local-ride') {
-                  if (fareBreakdown.totalFare > 0) {
+                  if (v.id !== 'sedan' && v.id !== 'suv') {
+                    itemTotalDisplay = 'Call for Quote';
+                  } else if (v.id !== selectedVehicleId) {
+                    itemTotalDisplay = 'Select to Calculate';
+                  } else if (fareBreakdown.totalFare > 0) {
                     itemTotalDisplay = `₹${fareBreakdown.totalFare.toLocaleString('en-IN')}`;
                   } else {
                     itemTotalDisplay = 'Enter Locations';
@@ -706,29 +710,32 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                 } else if (tripType === 'local') {
                   if (v.id === 'suv' || v.id === 'crysta') {
                     itemTotalDisplay = 'Call for Best Price';
+                  } else if (v.id !== selectedVehicleId) {
+                    itemTotalDisplay = 'Select to Calculate';
                   } else if (fareBreakdown.totalFare > 0) {
-                    const localFare = calculateLocalPackageFare(localHours);
-                    itemTotalDisplay = `₹${localFare.toLocaleString('en-IN')}`;
+                    itemTotalDisplay = `₹${fareBreakdown.totalFare.toLocaleString('en-IN')}`;
                   } else {
                     itemTotalDisplay = 'Enter Pickup';
                   }
                 } else if (tripType === 'airport') {
-                  itemTotalDisplay = 'Best Rate';
+                  itemTotalDisplay = 'Call for Quote';
                 } else if (tripType === 'one-way') {
-                  if (fareBreakdown.totalFare > 0) {
+                  if (v.id !== 'sedan' && v.id !== 'suv') {
+                    itemTotalDisplay = 'Call for Quote';
+                  } else if (v.id !== selectedVehicleId) {
+                    itemTotalDisplay = 'Select to Calculate';
+                  } else if (fareBreakdown.totalFare > 0) {
                     itemTotalDisplay = `₹${fareBreakdown.totalFare.toLocaleString('en-IN')}`;
                   } else {
                     itemTotalDisplay = 'Enter Locations';
                   }
-                } else {
-                  if (hasSelectedDestination && fareBreakdown.totalFare > 0) {
-                    const minKm = (v as any).minKmRoundTripPerDay || 250;
-                    const rateKm = (v as any).ratePerKmRoundTrip || 15;
-                    const batta = (v as any).driverBataPerDay || 400;
-                    const totalMin = minKm * tripDays;
-                    const totalKm = Math.max(calculatedDistanceKm * 2, totalMin);
-                    const itemTotal = totalKm * rateKm + batta * tripDays + Math.round(calculatedDistanceKm * 2.2);
-                    itemTotalDisplay = `₹${itemTotal.toLocaleString('en-IN')}`;
+                } else if (tripType === 'round-trip') {
+                  if (v.id !== 'sedan' && v.id !== 'suv') {
+                    itemTotalDisplay = 'Call for Quote';
+                  } else if (v.id !== selectedVehicleId) {
+                    itemTotalDisplay = 'Select to Calculate';
+                  } else if (hasSelectedDestination && fareBreakdown.totalFare > 0) {
+                    itemTotalDisplay = `₹${fareBreakdown.totalFare.toLocaleString('en-IN')}`;
                   } else {
                     itemTotalDisplay = 'Enter Locations';
                   }
@@ -797,7 +804,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                         📞 Call Us for Best Price: {selectedVehicleId === 'suv' ? '6-Seater Family SUV' : 'Premium Innova Crysta'}
                       </span>
                       <span className="text-slate-300 text-xs">
-                        Hourly rental for {localHours} Hours. Direct dispatch with driver details in 5 minutes!
+                        Hourly rental for {localHours} Hours. Driver and pickup details are shared after booking confirmation.
                       </span>
                     </div>
                     <a
@@ -896,7 +903,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Fast 10-Min Doorstep Pickup*</span>
+              <span>Pickup timing confirmed by dispatch</span>
             </div>
           </div>
         </div>
