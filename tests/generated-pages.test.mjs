@@ -32,7 +32,9 @@ assert.doesNotMatch(sitemap, /staging|localhost|vercel\.app|pages\.dev/i, "sitem
 const htmlFiles = fs.readdirSync(".").filter((name) => name.endsWith(".html") && name !== "admin-security.html");
 for (const file of htmlFiles) {
   const html = read(file);
-  assert.doesNotMatch(html, /₹16\/km|₹350\/hour|₹300\/hour|₹1,450|₹2,850|₹4,250|50,000\+|4\.9-star|Fast 10-Min Doorstep Pickup|10-to-15 minute doorstep cab pickup|prompt 15-minute doorstep pickups|Free Cancellation Anytime/i, `${file} must not publish stale fares or unsupported claims`);
+  const staleContentPattern = /₹16\/km|₹350\/hour|₹300\/hour|₹1,450|₹2,850|₹4,250|50,000\+|4\.9-star|Fast 10-Min Doorstep Pickup|10-to-15 minute doorstep cab pickup|prompt 15-minute doorstep pickups|Free Cancellation Anytime/i;
+  const staleContentMatch = html.match(staleContentPattern);
+  assert.equal(staleContentMatch, null, `${file} contains stale copy: ${staleContentMatch?.[0] ?? 'unknown match'}`);
   const canonicalTags = [...html.matchAll(/<link[^>]+rel=["']canonical["'][^>]+>/gi)].map((m) => m[0]);
   assert.match(html, /<title>[^<]{5,}<\/title>/i, `${file} should have a descriptive title`);
   assert.match(html, /<meta[^>]+name=["']description["'][^>]+content=["'][^"']{20,}["']/i, `${file} should have a useful meta description`);
