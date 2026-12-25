@@ -35,6 +35,8 @@ jobs:
         run: node tests/generated-pages.test.mjs
       - name: Validate route-distance safeguards
         run: node tests/fare-distance-guards.test.mjs
+      - name: Validate tariff and booking consistency
+        run: node tests/tariff-booking-consistency.test.mjs
 
       - name: Run conversion tracking regression tests
         run: node tests/conversion-tracking.test.mjs
