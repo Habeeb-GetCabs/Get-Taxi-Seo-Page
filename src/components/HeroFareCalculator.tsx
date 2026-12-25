@@ -262,7 +262,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
       }
       if (selectedVehicleId !== 'sedan' && selectedVehicleId !== 'suv') {
         return {
-          chargedKm: Math.max(1, calculatedDistanceKm),
+          chargedKm: calculatedDistanceKm,
           ratePerKm: 0,
           baseFare: 0,
           driverBata: 0,
@@ -390,7 +390,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
         driverBata: 0,
         estimatedTolls: 0,
         totalFare: 0,
-        isCustomQuote: false,
+        isCustomQuote: true,
         notes: 'Coimbatore Airport transfer: call or WhatsApp for a confirmed fare and pickup time.',
       };
     }
@@ -444,7 +444,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
       const isSuv = selectedVehicleId === 'suv';
       if (!isSedan && !isSuv) {
         return {
-          chargedKm: Math.max(calculatedDistanceKm, 130),
+          chargedKm: calculatedDistanceKm > 0 ? Math.max(calculatedDistanceKm, 130) : 0,
           ratePerKm: 0,
           baseFare: 0,
           driverBata: 0,
@@ -490,7 +490,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
     // Only Sedan and SUV round-trip rates are currently published as standard tariffs.
     if (selectedVehicleId !== 'sedan' && selectedVehicleId !== 'suv') {
       return {
-        chargedKm: v.minKmRoundTripPerDay * tripDays,
+        chargedKm: calculatedDistanceKm,
         ratePerKm: 0,
         baseFare: 0,
         driverBata: 0,
