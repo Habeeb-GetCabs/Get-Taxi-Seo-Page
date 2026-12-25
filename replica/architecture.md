@@ -22,7 +22,7 @@
 
 ## Architecture work still required
 
-- Trace every form to its actual endpoint and document whether it persists to Firestore, localStorage, WhatsApp, or nowhere.
+- Form-to-endpoint trace is documented in `backend.md`; browser-level end-to-end tests for the real form and WhatsApp URL construction remain.
 - Verify the admin enquiry workflow and authorization boundaries.
 - Confirm environment variables and production API URLs without exposing secrets.
 - Add browser-level end-to-end tests for the real form and WhatsApp URL construction.
