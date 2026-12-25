@@ -15,6 +15,7 @@ const matrix = read("src/components/DistanceMatrix.tsx");
 const fleet = read("src/components/FleetShowcase.tsx");
 const tariffTable = read("src/components/TariffTable.tsx");
 const blogs = read("src/data/blogs.ts");
+const locationsInput = read("src/components/LocationAutocompleteInput.tsx");
 
 const generators = [homeGenerator, discoveryGenerator, legalGenerator, staticBuilder].join("\n");
 assert.doesNotMatch(generators, /₹16\/km|₹25\/km \+ ₹500|₹350\/hour|₹300\/hour|₹1,450|₹2,850|₹4,250/, "Generated source must not advertise outdated or unapproved tariffs");
@@ -36,6 +37,9 @@ assert.doesNotMatch(booking, /Confirm Cab Booking Now/, "Local-only form must no
 assert.match(tariffTable, /Additional Charges/, "Round-trip table must not label tolls/permits as driver bata");
 assert.match(booking, /not reached dispatch yet/, "Booking modal must disclose that local requests have not reached dispatch");
 assert.match(history, /Request Saved on This Device/, "Booking history must not imply live dispatch status");
+assert.match(history, /type="button"/, "Saved booking history items should be keyboard-operable buttons");
+assert.match(locationsInput, /aria-label=\{label\}/, "Location autocomplete controls should expose accessible labels");
+assert.match(booking, /aria-label="Your full name"/, "Booking form should expose accessible names for its inputs");
 assert.doesNotMatch(app, /distanceFromCbeKm : 100/, "Quick booking must not invent a 100 km fallback");
 assert.match(app, /hasVerifiedDistance/, "Quick booking must require a known distance before calculating an estimate");
 assert.match(matrix, /const isAirportOrigin/, "Distance Matrix must distinguish airport and city-centre origins");
