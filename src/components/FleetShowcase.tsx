@@ -1,7 +1,7 @@
 import React from 'react';
 import { VEHICLES } from '../data/locations';
 import { VehicleCategory } from '../types';
-import { Car, Users, Luggage, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Car, Users, Luggage, ArrowRight } from 'lucide-react';
 
 interface FleetShowcaseProps {
   onSelectVehicle: (vehicle: VehicleCategory) => void;
@@ -15,13 +15,13 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({ onSelectVehicle })
         {/* Title */}
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 bg-amber-400/10 text-amber-400 border border-amber-400/20 px-3.5 py-1.5 rounded-full text-xs font-bold mb-3 shadow-sm">
-            <Car className="w-3.5 h-3.5 text-amber-400" /> Well-Maintained Commercial Fleet
+            <Car className="w-3.5 h-3.5 text-amber-400" /> Vehicle Options
           </div>
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
             Clean, Air-Conditioned Cabs for Every Group Size
           </h2>
           <p className="text-slate-300 text-sm mt-2 font-medium">
-            Regularly sanitized, GPS-enabled vehicles driven by verified professional local drivers with extensive ghat mountain experience.
+            Choose a vehicle for city rides, outstation travel or group journeys. Vehicle availability and driver details are confirmed by dispatch.
           </p>
         </div>
 
@@ -33,26 +33,17 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({ onSelectVehicle })
               className="bg-white text-slate-900 border border-slate-200/90 hover:border-amber-400 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-400/10 flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1"
             >
               <div>
-                <div className="relative h-48 overflow-hidden bg-slate-100">
-                  <img
-                    src={vehicle.image}
-                    alt={vehicle.name}
-                    onError={(e) => {
-                      if (vehicle.fallbackImage) {
-                        (e.target as HTMLImageElement).src = vehicle.fallbackImage;
-                      }
-                    }}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
+                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 flex items-center justify-center">
+                  <div className="absolute -right-8 -top-12 h-48 w-48 rounded-full border border-amber-300/15" />
+                  <div className="absolute -left-10 -bottom-20 h-48 w-48 rounded-full border border-white/10" />
+                  <Car className="w-24 h-24 text-amber-300/90 drop-shadow-lg" aria-hidden="true" />
                   <span className="absolute top-3 left-3 bg-amber-400 text-slate-950 text-xs font-black px-3 py-1 rounded-full shadow">
                     {vehicle.id === 'sedan' ? 'One-Way ₹17/km' : vehicle.id === 'suv' ? 'One-Way ₹20/km' : 'One-Way: Call for Quote'}
                   </span>
-
                   <span className="absolute top-3 right-3 bg-white/95 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full border border-emerald-200 shadow-sm">
-                    100% AC Fleet
+                    Air-Conditioned
                   </span>
+                  <span className="absolute bottom-3 left-4 text-xs font-bold uppercase tracking-widest text-white/70">{vehicle.name}</span>
                 </div>
 
                 <div className="p-6 space-y-4">
