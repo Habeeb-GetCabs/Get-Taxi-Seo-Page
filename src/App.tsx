@@ -108,16 +108,19 @@ export default function App() {
   };
 
   const handleSelectVehicleFromFleet = (vehicle: VehicleCategory) => {
+    const chargedKm = Math.max(86, vehicle.minKmOneWay);
+    const baseFare = chargedKm * vehicle.ratePerKmOneWay;
+    const driverBata = vehicle.driverBataPerDay;
     setSelectedBookingData({
       tripType: 'one-way',
       pickupLocation: '',
       dropLocation: 'Ooty (Udhagamandalam)',
-      distanceKm: 86,
+      distanceKm: chargedKm,
       vehicle,
-      totalFare: 86 * vehicle.ratePerKmOneWay + vehicle.driverBataPerDay + 150,
-      baseFare: 86 * vehicle.ratePerKmOneWay,
-      driverBata: vehicle.driverBataPerDay,
-      estimatedTolls: 150,
+      totalFare: baseFare + driverBata,
+      baseFare,
+      driverBata,
+      estimatedTolls: 0,
       daysCount: 1,
     });
     setBookingModalOpen(true);
@@ -145,17 +148,17 @@ export default function App() {
     const dist = dropObj ? dropObj.distanceFromCbeKm : 100;
     const vehicle = VEHICLES[1]; // Sedan
 
-    const chargedKm = Math.max(dist, 130);
+    const chargedKm = Math.max(dist, vehicle.minKmOneWay);
     const baseFare = chargedKm * vehicle.ratePerKmOneWay;
     const driverBata = vehicle.driverBataPerDay;
-    const estimatedTolls = Math.round(dist * 1.2);
-    const totalFare = baseFare + driverBata + estimatedTolls;
+    const estimatedTolls = 0;
+    const totalFare = baseFare + driverBata;
 
     setSelectedBookingData({
       tripType: 'one-way',
       pickupLocation: '',
       dropLocation: dropName,
-      distanceKm: dist,
+      distanceKm: chargedKm,
       vehicle,
       totalFare,
       baseFare,
