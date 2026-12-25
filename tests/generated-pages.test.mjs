@@ -33,6 +33,9 @@ const htmlFiles = fs.readdirSync(".").filter((name) => name.endsWith(".html") &&
 for (const file of htmlFiles) {
   const html = read(file);
   const canonicalTags = [...html.matchAll(/<link[^>]+rel=["']canonical["'][^>]+>/gi)].map((m) => m[0]);
+  assert.match(html, /<title>[^<]{5,}<\/title>/i, `${file} should have a descriptive title`);
+  assert.match(html, /<meta[^>]+name=["']description["'][^>]+content=["'][^"']{20,}["']/i, `${file} should have a useful meta description`);
+  assert.ok(canonicalTags.length > 0, `${file} should contain a canonical link`);
   for (const tag of canonicalTags) {
     assert.match(tag, /https:\/\/gettaxikovai\.in\//i, `${file} canonical must use the production domain`);
     assert.doesNotMatch(tag, /staging|localhost|vercel\.app|pages\.dev/i, `${file} canonical must not use a preview host`);
