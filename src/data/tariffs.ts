@@ -143,11 +143,19 @@ export const FIXED_ROUTE_CARDS: RouteCard[] = [
   },
   {
     id: 'r12',
-    route: 'Perundurai / Gobi / Kotagiri / Coonoor',
-    distance: '70 - 83 KM',
+    route: 'Perundurai / Gobi',
+    distance: '70 KM',
     fare: 3000,
-    description: 'SIPCOT industrial park, green Gobi countryside, and serene tea estates of Nilgiri hills.',
-    attractions: ['Sims Park Coonoor', 'Catherine Falls Kotagiri', 'Gobi Paddy Fields', 'Perundurai SIPCOT'],
+    description: 'SIPCOT industrial park and green Gobi countryside around the Coimbatore region.',
+    attractions: ['Gobi Paddy Fields', 'Perundurai SIPCOT'],
+  },
+  {
+    id: 'r17',
+    route: 'Kotagiri / Coonoor',
+    distance: '70 - 83 KM',
+    fare: 2900,
+    description: 'Serene tea estates and scenic hill-station drives in the Nilgiri hills.',
+    attractions: ['Sims Park Coonoor', 'Catherine Falls Kotagiri'],
   },
   {
     id: 'r13',
