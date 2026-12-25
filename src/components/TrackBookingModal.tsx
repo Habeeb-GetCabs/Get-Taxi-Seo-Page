@@ -59,6 +59,7 @@ export const TrackBookingModal: React.FC<TrackBookingModalProps> = ({
             <input
               type="text"
               required
+              aria-label="Booking reference or mobile number"
               placeholder="Enter your booking reference or mobile number"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -80,13 +81,15 @@ export const TrackBookingModal: React.FC<TrackBookingModalProps> = ({
               </span>
               <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
                 {savedBookings.map((b) => (
-                  <div
+                  <button
+                    type="button"
                     key={b.id}
+                    aria-label={`View saved request ${b.id} from ${b.pickupLocation} to ${b.dropLocation}`}
                     onClick={() => {
                       setSearchedResult(b);
                       setHasSearched(true);
                     }}
-                    className="bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-2xl p-3.5 cursor-pointer transition flex justify-between items-center text-xs shadow-sm hover:shadow-md"
+                    className="w-full text-left bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-2xl p-3.5 cursor-pointer transition flex justify-between items-center text-xs shadow-sm hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500"
                   >
                     <div>
                       <span className="font-mono font-black text-slate-950 block">{b.id}</span>
@@ -98,7 +101,7 @@ export const TrackBookingModal: React.FC<TrackBookingModalProps> = ({
                       <span className="font-black text-slate-950 block">₹{b.totalFare.toLocaleString('en-IN')}</span>
                       <span className="text-[10px] text-slate-500 font-medium">{b.pickupDate}</span>
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
