@@ -8,28 +8,41 @@ We are improving an owned taxi-service website, not cloning a competitor. No com
 
 | Stage | Replica Skill phase | Current status | Exit condition |
 |---|---|---|---|
-| 1 | Recon | Code audit complete; visual/device checks pending | Complete page/flow inventory and confirm important journeys on real devices. |
-| 2 | Architect | Documented; production configuration checks pending | Verify the actual frontend, static-page, enquiry API, data, and deployment boundaries. |
-| 3 | Design | Palette and contrast audited; visual review pending | Verify responsive states, accessibility, and brand-safe imagery. |
-| 4 | Build | In progress | Finish fare, booking, trust, SEO, and responsive fixes on this branch. |
-| 5 | Backend | Code audit and service tests reviewed; live configuration pending | Verify enquiry persistence, admin workflow, failure states, and privacy boundaries; do not imply local requests reached dispatch. |
-| 6 | Test | Automated checks passed on code commit 7cce (run 51801117789); manual tests pending | Automated checks pass and manual mobile/desktop booking tests are recorded. |
-| 7 | Diff / parity | Adapted and documented | No reference competitor app was supplied; measure coverage against Get Taxi's own agreed requirements instead. |
-| 8 | Entrepreneur | Initial evidence review completed; sample remains small | Use real, linked customer feedback only; sample is currently too small for broad conclusions. |
-| 9 | Brand | Text and palette rules documented; image licensing pending | Keep Get Taxi Kovai identity distinct and use only owned/licensed/brand-safe assets. |
-| 10 | Launch | In progress | Validate landing pages, pricing copy, metadata, consent, conversion tracking, and contact paths. |
-| 11 | Deploy | Not started | Preflight passes, user approves merge, then verify the automatic production deployment. |
+| 1 | Recon | Code audit complete; real-device checks pending | Complete page/flow inventory and confirm important journeys on real devices. |
+| 2 | Architect | Documented; live production configuration checks pending | Verify frontend, static-page generation, enquiry API, data, and deployment boundaries. |
+| 3 | Design | Palette/contrast audited; visual and responsive review pending | Verify mobile/desktop states, accessibility, and brand-safe imagery. |
+| 4 | Build | Core fare, booking-copy, route and trust fixes implemented; regression validation running | Resolve remaining source issues and keep all tariff displays consistent. |
+| 5 | Backend | Code audit and service tests reviewed; live configuration pending | Verify enquiry persistence, admin workflow, failure states, and privacy boundaries. |
+| 6 | Test | Automated branch validation running; manual tests pending | All automated checks pass on current branch and manual mobile/desktop tests are recorded. |
+| 7 | Diff / parity | Adapted and documented | No competitor app was supplied; measure coverage against Get Taxi's own requirements. |
+| 8 | Entrepreneur | Initial evidence review completed; review sample remains small | Use real, linked customer feedback only; do not extrapolate from a small sample. |
+| 9 | Brand | Competitor text sweep completed; outdated fleet-card graphics removed from display; destination image licensing pending | Keep Get Taxi Kovai distinct and verify all remaining image rights and crops. |
+| 10 | Launch | In progress | Validate generated landing pages, pricing, metadata, consent, conversion tracking, and contact paths. |
+| 11 | Deploy | Not started | Preflight passes, user separately approves merge, then verify the automatic production deployment. |
 
-## Working artifacts\n\n- `recon.md` — page and journey inventory.\n- `architecture.md` and `backend.md` — application and enquiry persistence map.\n- `design-tokens.json` and `design-audit.md` — palette and contrast.\n- `features.csv`, `diff.md`, and `bug-report.md` — requirement coverage and tracked findings.\n- `test-plan.md` — automated and manual verification.\n- `entrepreneur.md` — linked Google review evidence.\n- `brand.md`, `launch.md`, and `deploy-preflight.md` — brand and release gates.\n\n## Confirmed project constraints
+## Working artifacts
+
+- `recon.md` — page and journey inventory.
+- `architecture.md` and `backend.md` — application and enquiry persistence map.
+- `design-tokens.json` and `design-audit.md` — palette and contrast.
+- `features.csv`, `diff.md`, and `bug-report.md` — requirement coverage and tracked findings.
+- `test-plan.md` — automated and manual verification.
+- `entrepreneur.md` — linked Google review evidence.
+- `brand.md`, `launch.md`, and `deploy-preflight.md` — brand and release gates.
+
+## Confirmed project constraints
 
 - Keep all work on `replica-skill-improvements`; do not modify `main` during implementation.
 - Current confirmed tariffs are documented in `src/data/tariffs.ts` and the project notes. Do not invent rates for vehicle categories that are quote-only.
+- Hourly Sedan pricing is confirmed only for 1–2 hours: ₹375/hour, 10 km included per hour, and ₹20/km for additional distance. Rentals longer than 2 hours require a confirmed quote until further rates are approved.
 - Booking requests saved in browser storage are not dispatch-confirmed bookings.
 - Do not publish invented testimonials, ratings, customer counts, vehicle counts, or driver-verification claims.
 - The production Pages workflow runs on pushes to `main`; merging is therefore a live-deployment action.
 
-## Known open decisions
+## Remaining release gates
 
-1. Confirm the hourly-rental tiers and extra-kilometre rule. The calculator and the published rate card currently differ for longer rentals.
-2. Confirm which existing customer testimonials, customer counts, pickup-time promises, and driver-verification claims have evidence before restoring any of them.
-3. Perform real browser/device tests; CI alone cannot prove the WhatsApp handoff or Google Places interactions work on a phone.
+1. Complete real browser/device testing for fare calculation, route selection, WhatsApp handoff, booking history, consent, keyboard and screen-reader operation.
+2. Verify the live Firestore/API configuration and end-to-end enquiry delivery in a safe staging environment.
+3. Complete destination/blog image licensing and mobile-crop review.
+4. Review remaining legal, tour-package and payment statements against the business's actual operating policy.
+5. Complete the launch preflight and receive separate user approval before any merge or deployment.
