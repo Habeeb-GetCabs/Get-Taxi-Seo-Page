@@ -13,7 +13,7 @@ We are improving an owned taxi-service website, not cloning a competitor. No com
 | 3 | Design | Palette and contrast audited; visual review pending | Verify responsive states, accessibility, and brand-safe imagery. |
 | 4 | Build | In progress | Finish fare, booking, trust, SEO, and responsive fixes on this branch. |
 | 5 | Backend | Code audit and service tests reviewed; live configuration pending | Verify enquiry persistence, admin workflow, failure states, and privacy boundaries; do not imply local requests reached dispatch. |
-| 6 | Test | Automated checks passed on commit 38e; later copy/test changes awaiting latest CI; manual tests pending | Automated checks pass and manual mobile/desktop booking tests are recorded. |
+| 6 | Test | Automated checks passed on code commit 7cce (run 51801117789); manual tests pending | Automated checks pass and manual mobile/desktop booking tests are recorded. |
 | 7 | Diff / parity | Adapted and documented | No reference competitor app was supplied; measure coverage against Get Taxi's own agreed requirements instead. |
 | 8 | Entrepreneur | Initial evidence review completed; sample remains small | Use real, linked customer feedback only; sample is currently too small for broad conclusions. |
 | 9 | Brand | Text and palette rules documented; image licensing pending | Keep Get Taxi Kovai identity distinct and use only owned/licensed/brand-safe assets. |
