@@ -44,7 +44,7 @@ function getHeader(activePage = '') {
         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[11px] font-semibold">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 24/7 Live Cab Dispatch
         </span>
-        <span class="hidden sm:inline text-slate-400">Trusted Call Taxi In Coimbatore • Punctual 24/7 Pickup</span>
+        <span class="hidden sm:inline text-slate-400">Coimbatore Taxi Service • 24/7 Booking Desk</span>
       </div>
       <div class="flex items-center gap-4 text-xs">
         <a href="${PHONE_HREF}" data-conversion-intent="call" data-cta-location="top_bar" class="flex items-center gap-1.5 text-amber-400 font-bold hover:text-amber-300 transition">
