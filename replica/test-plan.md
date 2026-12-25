@@ -12,12 +12,12 @@ Checks:
 - `node tests/tariff-booking-consistency.test.mjs`
 - `node tests/conversion-tracking.test.mjs`
 - `npx tsx tests/enquiries-persistence.test.ts`
-- browser JavaScript syntax checks
+- Browser JavaScript syntax checks
 - `npm run lint`
 - `npx vite build`
 - `node tests/consent-build.test.mjs`
 
-Latest branch-only validation must pass after the tariff, generated-page, route, and booking changes. The run is non-deploying and is limited to `replica-skill-improvements`.
+A fresh successful run on the current branch head is required before sign-off. This workflow only validates the development branch and has no deployment steps.
 
 ## Manual test matrix — required before DONE
 
@@ -31,10 +31,16 @@ Latest branch-only validation must pass after the tariff, generated-page, route,
 | Round trip Sedan 1 day | Android mobile | ₹500 + 250×₹15 = ₹4,250 before tolls/permits | Pending |
 | Round trip SUV 1 day | Android mobile | ₹500 + 250×₹20 = ₹5,500 before tolls/permits | Pending |
 | Fixed Ooty route | Android mobile | Sedan fixed fare ₹3,500; other vehicles quote-only | Pending |
-| WhatsApp handoff | Android + desktop | Correct customer, route, date, vehicle and fare in message | Pending |\n| Hero local route distance | Android + desktop | Google driving distance is used after both Places selections; no generic fallback fare | Pending |\n| Google Maps unavailable | Android + desktop | Manual KM entry is required; no invented 12/50/130 km default | Pending |\n| Airport pickup fallback | Android + desktop | Airport-to-destination route never uses city-centre fallback distance | Pending |\n| Unknown route in Distance Matrix | Android + desktop | No fare is displayed when route distance cannot be verified | Pending |
+| Hourly Sedan 1–2 hours | Android mobile | ₹375/hour; 10 km included per hour; extra distance ₹20/km | Pending |
+| Hourly Sedan 3+ hours | Android mobile | Call for Quote; no unapproved total shown | Pending |
+| WhatsApp handoff | Android + desktop | Correct customer, route, date, vehicle and fare in message | Pending |
+| Hero local route distance | Android + desktop | Google driving distance is used after both Places selections; no generic fallback fare | Pending |
+| Google Maps unavailable | Android + desktop | Manual KM entry is required; no invented 12/50/130 km default | Pending |
+| Airport pickup fallback | Android + desktop | Airport-to-destination route never uses city-centre fallback distance | Pending |
+| Unknown route in Distance Matrix | Android + desktop | No fare is displayed when route distance cannot be verified | Pending |
 | Local booking history | Android + desktop | Request saved on this device; no false dispatch confirmation | Pending |
 | Places autocomplete | Android + desktop | Select pickup/drop suggestions and recalculate distance | Pending |
 | Consent reject/accept | Android + desktop | Optional Google tags stay blocked until acceptance | Pending |
 | Keyboard and screen reader | Desktop | Controls have labels, focus states, and usable order | Pending |
 
-Hourly rental manual checks: verify 1–2 hour Sedan calculations (₹375/hour), 10 km included per hour, and ₹20/km for additional distance. Rentals longer than 2 hours must show Call for Quote.
+Manual checks must be performed against a branch preview or local build, not by changing production. Do not mark manual checks complete based only on CI.
