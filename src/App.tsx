@@ -52,7 +52,16 @@ export default function App() {
       const stored = localStorage.getItem('covai_taxi_bookings');
       if (stored) {
         const parsed = JSON.parse(stored);
-        return Array.isArray(parsed) ? parsed.filter((booking) => booking?.id !== 'GTK-90437') : [];
+        return Array.isArray(parsed) ? parsed.filter((booking) =>
+          booking &&
+          typeof booking.id === 'string' &&
+          typeof booking.passengerName === 'string' &&
+          typeof booking.passengerPhone === 'string' &&
+          typeof booking.pickupDate === 'string' &&
+          typeof booking.pickupTime === 'string' &&
+          typeof booking.totalFare === 'number' &&
+          booking.id !== 'GTK-90437'
+        ) : [];
       }
     } catch {
       // fallback
@@ -151,10 +160,11 @@ export default function App() {
       return;
     }
 
-    const dist = dropObj ? dropObj.distanceFromCbeKm : 100;
-    const chargedKm = Math.max(dist, vehicle.minKmOneWay);
+    const dist = dropObj?.distanceFromCbeKm ?? 0;
+    const hasVerifiedDistance = Number.isFinite(dist) && dist > 0;
+    const chargedKm = hasVerifiedDistance ? Math.max(dist, vehicle.minKmOneWay) : 0;
     const baseFare = chargedKm * 17;
-    const driverBata = 500;
+    const driverBata = hasVerifiedDistance ? 500 : 0;
     setSelectedBookingData({
       tripType: 'one-way',
       pickupLocation: 'Coimbatore',
