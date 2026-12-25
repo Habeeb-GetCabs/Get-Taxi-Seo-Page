@@ -99,7 +99,7 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
     const o = origin.toLowerCase();
     const d = destination.toLowerCase();
     const isAirportOrigin = o.includes('airport') || o.includes('cjb');
-    const isCityOrigin = o.includes('coimbatore') && !isAirportOrigin;
+    const isCityOrigin = (o.includes('coimbatore') || o.includes('cbe')) && !isAirportOrigin;
     if (!isCityOrigin && !isAirportOrigin) return null;
 
     return FIXED_ROUTE_CARDS.find((card) => {
