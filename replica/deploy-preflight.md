@@ -13,9 +13,10 @@
 - [ ] All 11 adaptation stages reviewed and their evidence/artifacts recorded.
 - [x] Publish only the confirmed hourly Sedan 1–2 hour rate; longer packages remain quote-only until approved.
 - [ ] Customer trust claims and remaining operational promises are substantiated or removed.
-- [x] Automated branch validation passed on code commit `1a0f82734efbfa11d22ebbadced67f750ed69a4a` (run `51802986422`); later commits changed audit documentation only.
+- [x] Automated branch validation passed on code commit `2f9f1fd24a851d71b92f64a68f4a751f1ed3ca1f` (run `51822802276`).
 - [ ] Manual mobile and desktop booking/WhatsApp checks pass.
-- [ ] SEO, consent, conversion tracking, and generated-page checks pass.
+- [x] Automated SEO metadata, generated-page, consent-gating, and conversion-tracking regression checks pass (run `51822802276`).
+- [ ] Manually verify actual tag requests, page speed, structured data, and production-domain links.
 - [ ] Final diff against `main` reviewed.
 - [ ] User explicitly approves merge and the resulting live deployment.
 
