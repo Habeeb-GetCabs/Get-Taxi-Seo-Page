@@ -1,0 +1,19 @@
+id,feature,priority,status,evidence_or_gap
+F01,Responsive navigation and mobile call/WhatsApp CTAs,must,implemented-needs-device-test,Header/footer and sticky mobile actions exist
+F02,Local Sedan fare calculation,must,implemented-needs-regression-test,₹80 base + ₹28/km and ₹150 when distance exceeds 25 km
+F03,Local SUV fare calculation,must,implemented-needs-regression-test,₹100 base + ₹45/km and ₹150 when distance exceeds 25 km
+F04,One-way Sedan/SUV fare calculation,must,implemented-needs-regression-test,₹17/₹20 per km with 130 km minimum and ₹500 driver bata
+F05,Round-trip Sedan/SUV fare calculation,must,implemented-needs-regression-test,₹500 base + ₹15/₹20 per km with 250 km/day minimum
+F06,Fixed Coimbatore route cards,must,implemented-needs-regression-test,Preserve approved fixed prices and do not reapply per-km pricing
+F07,Other vehicle categories show quote-only,must,partially-implemented,Review every static and React output for stale numeric rates
+F08,Hourly rental calculator and rate card,must,blocked-on-tariff-confirmation,Calculator and public tier copy currently disagree
+F09,Booking request form,must,implemented-needs-browser-test,Locally saved request; dispatch confirmation is a separate WhatsApp action
+F10,Booking history and tracking,must,partial,Local device history only; live dispatch status is not connected
+F11,WhatsApp request handoff,must,implemented-needs-browser-test,Verify encoded route and passenger details on Android and desktop
+F12,Server-side enquiry persistence,must,partial,Separate Firestore enquiry service; trace all form submissions
+F13,Google Places autocomplete,should,partial,Requires real API key and browser/device validation
+F14,Consent-gated analytics and conversion tracking,must,implemented-needs-browser-test,Unit/regression tests exist; verify actual tag firing after consent
+F15,SEO metadata/canonical/schema/sitemap,must,partial,Audit generated pages after regeneration and validate structured data
+F16,Customer review trust section,must,updated-needs-browser-test,Now links to live Google reviews; fabricated/local-only testimonials removed
+F17,Admin enquiry workflow,should,partial,Verify access control and production API wiring
+F18,Accessible form labels and keyboard navigation,should,partial,Run manual keyboard and screen-reader spot checks
