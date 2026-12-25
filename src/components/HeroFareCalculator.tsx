@@ -23,8 +23,8 @@ interface HeroFareCalculatorProps {
   onExploreTours: () => void;
 }
 
-// Helper function for local package pricing rule:
-// ₹350/hr with 10 km free per hour
+// Helper function for the displayed hourly package tiers:
+// ₹375/hr for the first two hours, then ₹350/hr
 export const calculateLocalPackageFare = (hours: number): number => {
   return hours <= 2 ? hours * 375 : 750 + (hours - 2) * 350;
 };
@@ -306,7 +306,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
       const dropLower = (useCustomKm ? `Custom Location (${customKm} km)` : dropAddress).toLowerCase();
 
       const pickupLower = pickupAddress.toLowerCase();
-      const fixedRoute = selectedVehicleId === 'sedan'
+      const fixedRoute = selectedVehicleId === 'sedan' && (pickupLower.includes('coimbatore') || pickupLower.includes('cbe'))
         ? FIXED_ROUTE_CARDS.find((card) => {
             if (card.id === 'r2') return false;
             const route = card.route.toLowerCase();
