@@ -42,7 +42,7 @@ export const TrackBookingModal: React.FC<TrackBookingModalProps> = ({
         <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
           <div className="flex items-center gap-2">
             <Search className="w-5 h-5 text-amber-600" />
-            <h3 className="font-black text-lg text-slate-950">Track Your Cab Booking Status</h3>
+            <h3 className="font-black text-lg text-slate-950">Check Your Saved Booking Request</h3>
           </div>
           <button
             onClick={onClose}
@@ -54,6 +54,7 @@ export const TrackBookingModal: React.FC<TrackBookingModalProps> = ({
 
         {/* Content */}
         <div className="p-6 sm:p-8 space-y-6">
+          <p className="text-xs text-slate-600 leading-relaxed">Requests are stored in this browser only. Live dispatch status is not connected here yet; call the dispatch desk to confirm your booking.</p>
           <form onSubmit={handleSearch} className="flex gap-2">
             <input
               type="text"
