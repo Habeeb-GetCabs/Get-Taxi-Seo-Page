@@ -16,7 +16,7 @@ if (!process.env.VITE_GOOGLE_MAPS_API_KEY) {
 
 import { TOUR_PACKAGES } from './src/data/tours.ts';
 import { BLOG_POSTS } from './src/data/blogs.ts';
-import { FIXED_ROUTE_CARDS, TARIFF_POLICIES, FAQS, INITIAL_REVIEWS } from './src/data/tariffs.ts';
+import { FIXED_ROUTE_CARDS, TARIFF_POLICIES, FAQS } from './src/data/tariffs.ts';
 import { POPULAR_LOCATIONS, VEHICLES } from './src/data/locations.ts';
 import { SITE_URL, PHONE_NUMBER, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_URL, generateHtmlPage } from './build-static-site.js';
 import { writeLegalPages } from './create-legal-pages.js';
@@ -96,7 +96,7 @@ function generateHomePage() {
           </h1>
 
           <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-            Experience reliable, transparent taxi travel with Coimbatore’s premier call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Rentals (from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs)). 6,000+ satisfied customers, verified drivers, and zero hidden charges.
+            Experience reliable, transparent taxi travel with Coimbatore’s premier call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Rentals (from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs)). local and outstation travellers, verified drivers, and zero hidden charges.
             <span class="block text-xs text-slate-400 mt-1">*Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.</span>
           </p>
 
@@ -418,7 +418,7 @@ function generateHomePage() {
           🚗 Clean Commercial AC Fleet
         </div>
         <h2 class="text-3xl font-extrabold text-white tracking-tight">Our Well-Maintained Fleet</h2>
-        <p class="text-base text-slate-300 mt-2">100% Air-conditioned, sanitized vehicles driven by polite, verified local drivers with ghat road experience.</p>
+        <p class="text-base text-slate-300 mt-2">Air-conditioned, well-maintained vehicles supported by professional local drivers with local route knowledge.</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -434,9 +434,9 @@ function generateHomePage() {
             </div>
             <p class="text-xs text-slate-600 mb-4">${v.popularFor}</p>
             <div class="bg-slate-50 rounded-xl p-3.5 space-y-1.5 text-xs border border-slate-200/80 mb-5">
-              <div class="flex justify-between"><span class="text-slate-500">One-Way Drop:</span> <strong class="text-slate-950 font-bold">${v.id === 'sedan' ? '₹17 / KM + ₹500 bata' : (v.id === 'suv' || v.id === 'crysta' ? '₹20 / KM + ₹500 bata' : 'Quote by vehicle')}</strong></div>
-              <div class="flex justify-between"><span class="text-slate-500">Round Trip:</span> <strong class="text-slate-950 font-bold">₹${v.ratePerKmRoundTrip} / KM</strong></div>
-              <div class="flex justify-between"><span class="text-slate-500">Min One-Way Distance:</span> <strong class="text-slate-700 font-semibold">${v.minKmOneWay} KM</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">One-Way Drop:</span> <strong class="text-slate-950 font-bold">${v.id === 'sedan' ? '₹17 / KM + ₹500 bata' : (v.id === 'suv' ? '₹20 / KM + ₹500 bata' : 'Call for confirmed quote')}</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">Round Trip:</span> <strong class="text-slate-950 font-bold">${v.id === 'sedan' ? '₹500 base + ₹15 / KM' : (v.id === 'suv' ? '₹500 base + ₹20 / KM' : 'Call for confirmed quote')}</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">Min One-Way Distance:</span> <strong class="text-slate-700 font-semibold">${v.id === 'sedan' || v.id === 'suv' ? '130 KM' : 'Confirm with dispatch'}</strong></div>
             </div>
           </div>
           <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%2C%20I%20want%20to%20book%20a%20${encodeURIComponent(v.name)}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="fleet_card" class="block w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs text-center shadow-md transition font-syne uppercase tracking-wider">
@@ -495,7 +495,7 @@ function generateHomePage() {
               <td class="py-3.5 px-4">8 Hours Package</td>
               <td class="py-3.5 px-4 font-extrabold text-amber-400">₹2,400</td>
               <td class="py-3.5 px-4">₹20 / km</td>
-              <td class="py-3.5 px-4">₹300 / hr</td>
+              <td class="py-3.5 px-4">Call for Quote</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-white">Airport Executive Transfer</td>
@@ -508,7 +508,7 @@ function generateHomePage() {
               <td class="py-3.5 px-4 font-bold text-white">Tiruppur / Erode Business Day</td>
               <td class="py-3.5 px-4">12 Hours / 150 Kms</td>
               <td class="py-3.5 px-4 font-extrabold text-amber-400">₹3,200</td>
-              <td class="py-3.5 px-4">₹14 / km</td>
+              <td class="py-3.5 px-4">Call for Quote</td>
               <td class="py-3.5 px-4">₹150 / hr</td>
             </tr>
           </tbody>
@@ -524,31 +524,16 @@ function generateHomePage() {
     </div>
   </section>
 
-  <!-- Customer Reviews / Social Proof -->
-  <section class="py-16 bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-1 text-amber-500 text-sm font-bold mb-2">
-          ⭐⭐⭐⭐⭐ 4.9 / 5.0 Star Rating
-        </div>
-        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Trusted by 6,000+ Satisfied Customers</h2>
-        <p class="text-base text-slate-600 mt-2">See why Coimbatore chooses Get Taxi Kovai for prompt doorstep pickups, transparent fares, and professional chauffeurs.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        ${INITIAL_REVIEWS.map(r => `
-        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
-          <div>
-            <div class="text-amber-400 text-sm mb-2">★★★★★</div>
-            <h4 class="font-bold text-sm text-slate-900 mb-1">${r.tripTitle}</h4>
-            <p class="text-xs text-slate-600 leading-relaxed mb-4">"${r.comment}"</p>
-          </div>
-          <div class="pt-3 border-t border-slate-200">
-            <p class="text-xs font-bold text-slate-900">${r.name}</p>
-            <p class="text-[11px] text-slate-500">${r.location}</p>
-          </div>
-        </div>
-        `).join('')}
+  <!-- Customer Reviews: direct link to the live Google Business Profile -->
+  <section class="py-16 bg-white border-b border-slate-200" id="customer-reviews">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <div class="inline-flex items-center gap-1 text-amber-600 text-sm font-bold mb-2">Google Customer Reviews</div>
+      <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Read Feedback Directly from Our Customers</h2>
+      <p class="text-base text-slate-600 mt-2">Google currently reports a 4.6 out of 5 rating from 9 reviews. Visit our live Google listing to read original feedback and check the latest rating.</p>
+      <p class="text-xs text-slate-500 mt-2">Rating snapshot checked 25 December 2026.</p>
+      <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+        <a href="https://maps.google.com/maps?cid=13348914906472782557" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-slate-900 text-white font-bold px-6 py-3 text-sm">Read Google Reviews</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJUaAl2pz8lG0R3Ro6wWHfQLk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-amber-400 text-slate-950 font-bold px-6 py-3 text-sm">Write a Google Review</a>
       </div>
     </div>
   </section>
@@ -1406,7 +1391,7 @@ function generateTariffsPage() {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">100% Transparent Billing</span>
       <h1 class="text-4xl sm:text-5xl font-black tracking-tight mt-3 text-white">Call Taxi In Coimbatore - Tariff Details</h1>
-      <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mt-3">Upfront transparent pricing, fast doorstep pickup across Coimbatore, and 6,000+ satisfied customers.</p>
+      <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mt-3">Upfront transparent pricing, fast doorstep pickup across Coimbatore, and local and outstation travellers.</p>
     </div>
   </section>
 
@@ -2735,7 +2720,7 @@ function generateAboutPage() {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": "About Get Taxi Kovai",
-    "description": "About Get Taxi Kovai - Coimbatore's premier 24/7 call taxi service founded on transparent pricing, verified drivers, and rapid 15-minute doorstep dispatch.",
+    "description": "About Get Taxi Kovai - Coimbatore's premier 24/7 call taxi service founded on transparent pricing, verified drivers, and prompt doorstep pickup.",
     "url": `${SITE_URL}/about.html`
   };
 
@@ -2760,7 +2745,7 @@ function generateAboutPage() {
             We introduced transparent rates (<strong class="text-slate-900">local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km</strong>, <strong class="text-slate-900">One-Way Drop: Sedan ₹17/km, SUV ₹20/km + ₹500 driver bata</strong>, and <strong class="text-slate-900">Sedan round trip ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km</strong>) with a simple policy: what you are quoted is what you pay.
           </p>
           <p>
-            Today, our network covers over 500+ verified vehicles ranging from compact hatchbacks to executive sedans, spacious Ertigas, luxury Innova Crystas, and 14-seater Tempo Travellers.
+            Our fleet includes compact hatchbacks, executive sedans, spacious SUVs, premium MPVs, and 14-seater Tempo Travellers.
           </p>
         </div>
 
@@ -2785,7 +2770,7 @@ function generateAboutPage() {
               <div class="flex items-start gap-3">
                 <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold flex-shrink-0">3</span>
                 <div>
-                  <h4 class="font-bold text-slate-900">15-Minute Doorstep Dispatch</h4>
+                  <h4 class="font-bold text-slate-900">Prompt Doorstep Pickup</h4>
                   <p class="text-xs text-slate-500">Dedicated dispatch desks across Gandhipuram, Peelamedu, RS Puram, and Saravanampatti.</p>
                 </div>
               </div>
