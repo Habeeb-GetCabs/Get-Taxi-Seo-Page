@@ -208,7 +208,7 @@ export const FAQS = [
   },
   {
     question: 'Are there any hidden hill station charges for Ooty or Valparai?',
-    answer: 'Multi-day tours: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500). No driver bata. One-way and round-trip fares follow the tariff schedule above.',
+    answer: 'Multi-day tours: ₹2,000/day + ₹12/km + hill charge (Sedan ₹400 / SUV ₹500). No driver bata. One-way and round-trip fares follow the tariff schedule above.',
   },
 ];
 
