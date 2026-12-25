@@ -183,6 +183,7 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
       {mode === 'dropdown' ? (
         /* Dropdown Mode */
         <select
+          aria-label={label}
           value={value}
           onChange={(e) => {
             onChange(e.target.value);
@@ -231,6 +232,7 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
             <input
               ref={inputRef}
               type="text"
+              aria-label={label}
               value={inputVal}
               onChange={handleInputChange}
               placeholder={placeholder}
