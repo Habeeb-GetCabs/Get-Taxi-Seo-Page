@@ -93,7 +93,8 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
     });
 
     if (matchedCard) {
-      return matchedCard.distance;
+      // Route card distances can be ranges or include package details; use the first numeric distance.
+      return parseFloat(matchedCard.distance.replace(/,/g, '')) || 50;
     }
 
     return tripType === 'local-ride' ? 12 : 50;
