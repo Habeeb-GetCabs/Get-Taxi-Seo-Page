@@ -162,7 +162,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             </div>
             <div>
               <h3 className="font-black text-lg text-slate-950">
-                {confirmedBooking ? 'Booking Request Saved' : 'Complete Your Cab Booking'}
+                {confirmedBooking ? 'Booking Request Saved' : 'Complete Your Booking Request'}
               </h3>
               <p className="text-xs text-slate-500 font-medium">
                 {confirmedBooking ? `Booking Reference: ${confirmedBooking.id}` : 'Your request will be sent to dispatch for confirmation'}
@@ -211,7 +211,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {/* Trip Details Summary Ticket */}
             <div id="printable-receipt" className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
               <div className="flex justify-between items-center border-b border-slate-200 pb-2">
-                <span className="text-xs font-black text-amber-800 uppercase tracking-wider">GET TAXI KOVAI TRIP TICKET</span>
+                <span className="text-xs font-black text-amber-800 uppercase tracking-wider">GET TAXI KOVAI REQUEST SUMMARY</span>
                 <span className="text-xs font-mono text-slate-500">{confirmedBooking.createdAt}</span>
               </div>
 
@@ -229,7 +229,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <span className="font-black text-slate-950">{confirmedBooking.pickupDate} at {confirmedBooking.pickupTime}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">Vehicle Reserved</span>
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">Requested Vehicle</span>
                   <span className="font-black text-amber-700">{confirmedBooking.vehicleName}</span>
                 </div>
               </div>
