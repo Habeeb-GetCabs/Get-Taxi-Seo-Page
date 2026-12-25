@@ -87,7 +87,7 @@ function generateHomePage() {
         <!-- Hero Text & USPs -->
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold tracking-wide uppercase">
-            <span>✨ Trusted Call Taxi In Coimbatore • 24/7 Service</span>
+            <span>✨ Get Taxi Kovai • 24/7 Booking Desk</span>
           </div>
           
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
