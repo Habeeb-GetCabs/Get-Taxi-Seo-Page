@@ -127,7 +127,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     ],
     inclusions: [
       'Running distance is billed at ₹12/km.',
-      'No driver bata. Hill charge: Sedan ₹300 / SUV ₹500.',
+      'No driver bata. Hill charge: Sedan ₹400 / SUV ₹500.',
       'Clean AC vehicle (AC turned off in hill sections as standard)',
     ],
     exclusions: [
@@ -203,7 +203,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     ],
     inclusions: [
       'Day rent: ₹2,000 per day.',
-      'No driver bata. Hill charge: Sedan ₹300 / SUV ₹500.',
+      'No driver bata. Hill charge: Sedan ₹400 / SUV ₹500.',
       'Door-to-door pickup & drop',
     ],
     exclusions: [
@@ -271,7 +271,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       { vehicleId: 'tempo', vehicleName: '14-Seater Tempo Traveller', totalPrice: 0 },
     ],
     inclusions: [
-      'No driver bata. Hill charge: Sedan ₹300 / SUV ₹500.',
+      'No driver bata. Hill charge: Sedan ₹400 / SUV ₹500.',
       'Hill driver expert for 40 hairpin bends',
     ],
     exclusions: [
@@ -345,7 +345,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     ],
     inclusions: [
       'Day rent: ₹2,000 per day.',
-      'No driver bata. Hill charge: Sedan ₹300 / SUV ₹500.',
+      'No driver bata. Hill charge: Sedan ₹400 / SUV ₹500.',
     ],
     exclusions: [
       'Eravikulam safari ticket',
