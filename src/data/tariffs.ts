@@ -197,7 +197,7 @@ export const TARIFF_POLICIES = [
   {
     title: 'Outstation Round Trip Rules',
     points: [
-      'Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km.',
+      'Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Minimum coverage: 250 km per day. Tolls and applicable permits are extra.',
       'Ghat road & Nilgiri hill station driving charges included.',
       'Tollgate fees, State Permit and parking charges extra if applicable.',
     ],
@@ -214,8 +214,8 @@ export const TARIFF_POLICIES = [
   {
     title: 'Local City & Airport Rules',
     points: [
-      'Local Sedan: ₹80 base + ₹28/km.',
-      'Local SUV: ₹100 base + ₹45/km. For local rides over 25 km, add ₹150 out-of-city charges to the final fare. Examples: 30 km Sedan ≈ ₹1,050–₹1,070; 26 km SUV ≈ ₹1,400–₹1,420.',
+      'Local Sedan: ₹80 base + ₹28/km; add ₹150 when the ride distance exceeds 25 km.',
+      'Local SUV: ₹100 base + ₹45/km. For local rides over 25 km, add ₹150 out-of-city charges to the final fare. Example: 30 km Sedan = ₹1,070.',
       'Multi-day tour: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500). No driver bata. Example: 3 days = ₹6,000 day rent + running charge + hill charge.',
       '24/7 flight tracking and instant doorstep pickup.',
     ],
@@ -225,7 +225,7 @@ export const TARIFF_POLICIES = [
 export const FAQS = [
   {
     question: 'How is the fare calculated for outstation one-way drop taxis with Get Taxi Kovai?',
-    answer: 'One-way outstation: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata. Minimum charged distance: 130 km. There are no return-kilometre charges.',
+    answer: 'One-way outstation: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata. Minimum charged distance: 130 km. Tolls and applicable permits are extra; there are no return-kilometre charges.',
   },
   {
     question: 'What is the fare for outstation round trips?',
@@ -233,7 +233,7 @@ export const FAQS = [
   },
   {
     question: 'What are Get Taxi Kovai local ride, hourly rental, and airport transfer rates?',
-    answer: 'Local Sedan: ₹80 base + ₹28/km; SUV: ₹100 base + ₹45/km. Add ₹150 out-of-city charges when a local ride exceeds 25 km. Example: 30 km Sedan ≈ ₹1,050–₹1,070; 26 km SUV ≈ ₹1,400–₹1,420. Hourly: 1–2 hours ₹375/hour; 3–4 hours ₹350/hour; 5–12 hours ₹300/hour. Includes 10 free km per hour; extra km ₹20/km.',
+    answer: 'Local Sedan: ₹80 base + ₹28/km; SUV: ₹100 base + ₹45/km. Add ₹150 when a local ride exceeds 25 km. Example: 30 km Sedan = ₹1,070. Hourly rental rates are shown separately; please confirm the current hourly package before booking.',
   },
   {
     question: 'How do I book or call Get Taxi Kovai?',
