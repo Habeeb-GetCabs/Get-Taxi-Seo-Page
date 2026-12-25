@@ -605,7 +605,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
             <span className="text-amber-400">Hourly Sedan ₹375/hr (1–2 hrs)</span>
           </p>
           <p className="text-slate-400 text-xs sm:text-sm leading-relaxed font-normal max-w-2xl mx-auto">
-            Experience Kovai&apos;s premier taxi service with transparent per-km billing. Professional local drivers, comfortable cabs for outstation drops, Ooty tours &amp; 24/7 airport pickup.
+            Experience taxi travel across Coimbatore and South India, with clear per-kilometre fares, comfortable cabs, outstation drops and airport transfers.
             <span className="block text-[11px] text-slate-500 mt-1">*Pickup timing is confirmed by dispatch when your request is accepted.</span>
           </p>
         </div>
@@ -963,7 +963,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                 ) : (
                   <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 flex items-center justify-between">
                     <div>
-                      <span className="text-slate-400 block text-[10px] uppercase font-bold">Estimated All-Inclusive Fare</span>
+                      <span className="text-slate-400 block text-[10px] uppercase font-bold">Estimated Fare (tolls / permits extra)</span>
                       <span className="text-lg font-black text-amber-400">
                         {fareBreakdown.totalFare > 0
                           ? `₹${fareBreakdown.totalFare.toLocaleString('en-IN')}`
@@ -1005,7 +1005,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                     onClick={handleBookingSubmit}
                     className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-8 py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 transition cursor-pointer"
                   >
-                    <span>Book {tripType === 'local' && selectedVehicleId === 'sedan' ? 'Hatchback / Sedan' : selectedVehicle.name} Now</span>
+                    <span>{fareBreakdown.isCustomQuote || fareBreakdown.totalFare <= 0 ? 'Request a Quote' : 'Create Booking Request'}</span>
                     <ArrowRight className="w-5 h-5" />
                   </button>
 
@@ -1073,8 +1073,10 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                 onClick={() => {
                   if (!pickupAddress) {
                     setPickupAddress(hub.address);
+                    setPickupIsSelected(true);
                   } else {
                     setDropAddress(hub.address);
+                    setDropIsSelected(true);
                   }
                 }}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-amber-400 hover:text-slate-950 text-slate-300 border border-slate-700/80 hover:border-amber-400 text-xs font-semibold transition-all duration-200 shadow-sm cursor-pointer group"
