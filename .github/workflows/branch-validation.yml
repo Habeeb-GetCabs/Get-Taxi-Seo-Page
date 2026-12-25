@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - replica-skill-improvements
+  workflow_dispatch:
 
 permissions:
   contents: read
