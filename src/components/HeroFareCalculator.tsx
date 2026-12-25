@@ -23,10 +23,10 @@ interface HeroFareCalculatorProps {
   onExploreTours: () => void;
 }
 
-// Helper function for the displayed hourly package tiers:
-// ₹375/hr for the first two hours, then ₹350/hr
+// Confirmed hourly package price is published for 1–2 hours only.
+// Longer rentals require a dispatch quote until the owner approves longer tiers.
 export const calculateLocalPackageFare = (hours: number): number => {
-  return hours <= 2 ? hours * 375 : 750 + (hours - 2) * 350;
+  return hours >= 1 && hours <= 2 ? hours * 375 : 0;
 };
 
 export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
@@ -39,7 +39,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
   const [customKm, setCustomKm] = useState<string>('');
   const [useCustomKm, setUseCustomKm] = useState<boolean>(false);
   const [tripDays, setTripDays] = useState<number>(2);
-  const [localHours, setLocalHours] = useState<number>(4);
+  const [localHours, setLocalHours] = useState<number>(2);
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>('sedan');
   const [googleDistanceKm, setGoogleDistanceKm] = useState<number | null>(null);
   const [pickupIsSelected, setPickupIsSelected] = useState(false);
@@ -111,7 +111,13 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
 
   // Calculate distance in KM
   const calculatedDistanceKm = useMemo(() => {
-    if (tripType === 'local') return localHours * 10;
+    if (tripType === 'local') {
+      if (useCustomKm) {
+        const parsed = parseFloat(customKm);
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+      }
+      return localHours * 10;
+    }
 
     if (useCustomKm) {
       const parsed = parseFloat(customKm);
@@ -171,7 +177,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
   }, [selectedVehicleId]);
 
   const hasSelectedDestination = useMemo(() => {
-    if (tripType === 'local') return !!pickupAddress.trim();
+    if (tripType === 'local') return !!pickupAddress.trim() && (!useCustomKm || Number(customKm) > 0);
     if (tripType === 'local-ride') {
       return !!pickupAddress.trim() && (useCustomKm ? Number(customKm) > 0 : !!dropAddress.trim());
     }
@@ -300,47 +306,66 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
 
     if (tripType === 'local') {
       const isSuvOrCrysta = selectedVehicleId === 'suv' || selectedVehicleId === 'crysta';
-      const hours = localHours || 4;
-      const distanceCap = hours * 10;
+      const hours = localHours || 2;
+      const includedKm = hours * 10;
 
       if (!pickupAddress.trim()) {
         return {
-          chargedKm: distanceCap,
+          chargedKm: includedKm,
           ratePerKm: 0,
           baseFare: 0,
           driverBata: 0,
           estimatedTolls: 0,
           totalFare: 0,
-          isCustomQuote: isSuvOrCrysta,
-          notes: `Enter your pickup location in Coimbatore for ${hours}-Hour Rental package.`,
+          isCustomQuote: isSuvOrCrysta || hours > 2,
+          notes: `Enter your pickup location in Coimbatore for the ${hours}-hour rental.`,
           packageHours: hours,
         };
       }
 
-      if (isSuvOrCrysta) {
+      if (isSuvOrCrysta || hours > 2) {
         return {
-          chargedKm: distanceCap,
+          chargedKm: includedKm,
           ratePerKm: 0,
           baseFare: 0,
           driverBata: 0,
           estimatedTolls: 0,
           totalFare: 0,
           isCustomQuote: true,
-          notes: `Hourly Rental for ${selectedVehicleId === 'suv' ? '6-Seater Family SUV' : 'Premium Innova Crysta'} (${hours} Hours): Exclusive package rate. Call us at ${CALL_PHONE_DISPLAY} for instant confirmation!`,
+          notes: isSuvOrCrysta
+            ? `Hourly rental for ${selectedVehicleId === 'suv' ? '6-Seater Family SUV' : 'Premium Innova Crysta'} requires a confirmed quote. Call ${CALL_PHONE_DISPLAY}.`
+            : 'Hourly rates are published for 1–2 hours only. Call dispatch for a confirmed quote for 3+ hours.',
           packageHours: hours,
         };
       }
 
-      const totalLocalFare = calculateLocalPackageFare(hours);
+      if (useCustomKm && calculatedDistanceKm <= 0) {
+        return {
+          chargedKm: includedKm,
+          ratePerKm: 20,
+          baseFare: hours * 375,
+          driverBata: 0,
+          estimatedTolls: 0,
+          totalFare: 0,
+          isCustomQuote: false,
+          notes: 'Enter the estimated total kilometres to calculate any distance beyond the included allowance.',
+          packageHours: hours,
+        };
+      }
+
+      const actualKm = useCustomKm ? calculatedDistanceKm : includedKm;
+      const extraKm = Math.max(0, actualKm - includedKm);
+      const baseFare = hours * 375;
+      const extraFare = extraKm * 20;
       return {
-        chargedKm: distanceCap,
-        ratePerKm: 0,
-        baseFare: totalLocalFare,
+        chargedKm: actualKm,
+        ratePerKm: extraKm > 0 ? 20 : 0,
+        baseFare,
         driverBata: 0,
         estimatedTolls: 0,
-        totalFare: totalLocalFare,
+        totalFare: baseFare + extraFare,
         isCustomQuote: false,
-        notes: `Hourly Rental Package (${hours} Hours): All-inclusive package rate with professional chauffeur.`,
+        notes: `Hourly Sedan rental: ₹375/hour, ${includedKm} km included. ${extraKm > 0 ? extraKm + ' extra km × ₹20/km.' : 'Additional distance, if any, is ₹20/km.'}`,
         packageHours: hours,
       };
     }
@@ -511,10 +536,10 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
 
   const handleBookingSubmit = () => {
     const pickupName = pickupAddress || 'Coimbatore Doorstep Pickup';
-    const dropName = useCustomKm
+    const dropName = tripType === 'local'
+      ? `Hourly Rental (${localHours} Hrs${useCustomKm && customKm ? `, ${customKm} km total` : ''})`
+      : useCustomKm
       ? `Custom Location (${customKm} km)`
-      : tripType === 'local'
-      ? `Hourly Rental (${localHours} Hrs)`
       : tripType === 'local-ride'
       ? dropAddress || 'Coimbatore Local Drop'
       : dropAddress || 'Outstation Destination';
@@ -678,11 +703,11 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                     <Clock className="w-3.5 h-3.5 text-amber-400" /> Hourly Rental Package
                   </span>
                   <span className="text-[11px] text-amber-400 font-semibold">
-                    ₹350/hr (10 KM free / hr)
+                    ₹375/hr (1–2 hrs; 10 KM included/hr)
                   </span>
                 </label>
                 <div className="grid grid-cols-4 gap-1.5">
-                  {[2, 4, 8, 12].map((h) => (
+                  {[1, 2, 4, 8, 12].map((h) => (
                     <button
                       key={h}
                       type="button"
@@ -693,9 +718,15 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                           : 'bg-slate-900/80 text-slate-300 border-slate-700 hover:border-amber-400/50'
                       }`}
                     >
-                      {h} Hrs ({h * 10}km)
+                      {h} Hrs ({h <= 2 ? h * 10 + 'km' : 'Quote'})
                     </button>
                   ))}
+                </div>
+                <div className="flex items-center gap-2 mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2">
+                  <button type="button" onClick={() => setUseCustomKm(!useCustomKm)} className="text-[11px] text-amber-400 font-bold hover:underline">
+                    {useCustomKm ? 'Use included KM' : 'Enter total KM'}
+                  </button>
+                  {useCustomKm && <input type="number" min="1" placeholder="Total KM" value={customKm} onChange={(e) => setCustomKm(e.target.value)} className="w-20 bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-xs text-white text-center font-bold" />}
                 </div>
                 <div className="flex items-center gap-2 mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2">
                   <span className="text-xs text-slate-400 font-medium pl-1">Custom Hours:</span>
@@ -708,7 +739,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                     className="w-16 bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-xs text-white text-center font-bold"
                   />
                   <span className="text-xs text-amber-400 font-extrabold">
-                    = ₹{calculateLocalPackageFare(localHours).toLocaleString('en-IN')}
+                    = {localHours <= 2 ? '₹' + calculateLocalPackageFare(localHours).toLocaleString('en-IN') : 'Call for Quote'}
                   </span>
                 </div>
               </div>
@@ -820,14 +851,14 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                     itemTotalDisplay = distanceLookupStatus === 'loading' ? 'Calculating Distance' : 'Enter Custom KM';
                   }
                 } else if (tripType === 'local') {
-                  if (v.id === 'suv' || v.id === 'crysta') {
-                    itemTotalDisplay = 'Call for Best Price';
+                  if (v.id === 'suv' || v.id === 'crysta' || localHours > 2) {
+                    itemTotalDisplay = 'Call for Quote';
                   } else if (v.id !== selectedVehicleId) {
                     itemTotalDisplay = 'Select to Calculate';
                   } else if (fareBreakdown.totalFare > 0) {
                     itemTotalDisplay = `₹${fareBreakdown.totalFare.toLocaleString('en-IN')}`;
                   } else {
-                    itemTotalDisplay = 'Enter Pickup';
+                    itemTotalDisplay = useCustomKm ? 'Enter Total KM' : 'Enter Pickup';
                   }
                 } else if (tripType === 'airport') {
                   itemTotalDisplay = 'Call for Quote';
