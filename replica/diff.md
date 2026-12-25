@@ -10,11 +10,11 @@ This file compares the current Get Taxi Kovai implementation against the busines
 
 | Requirement group | Current coverage | Remaining gap |
 |---|---|---|
-| Local Sedan/SUV pricing | Implemented in calculator and tariff table | Regression tests and manual device checks |
-| One-way Sedan/SUV pricing | Implemented with 130 km minimum and ₹500 bata | Confirm every generated/static surface |
+| Local Sedan/SUV pricing | Implemented in calculator and tariff table | Regression tests pass; manual device checks remain |
+| One-way Sedan/SUV pricing | Implemented with 130 km minimum and ₹500 bata | Generated-page regression tests pass; manual device checks remain |
 | Round-trip Sedan/SUV pricing | Implemented with base fare and 250 km/day minimum | Confirm duration/day calculation on device |
 | Fixed destination fares | Implemented for approved route cards | Validate all aliases and origin matching |
-| Other vehicle classes | Quote-only in React and static fleet cards | Scan every tour and landing page |
+| Other vehicle classes | Quote-only in the React fleet and tariff cards | Scan tour and destination copy for any remaining unapproved numeric rates |
 | Booking request | Locally saved and accurately described as pending | Dispatch API is not connected to this flow |
 | WhatsApp handoff | CTA exists | Manual Android/desktop message verification |
 | Tracking | Local-device history only | Live dispatch tracking is not integrated |
