@@ -283,17 +283,17 @@ export const TariffTable: React.FC = () => {
 
                         {activeTab === 'one-way' && (
                           <>
-                            <td className="p-4 font-bold text-slate-950">Fixed Distance Rate</td>
-                            <td className="p-4 font-medium text-slate-700">{v.minKmOneWay} KM</td>
-                            <td className="p-4 font-medium text-slate-600">Included in Quote</td>
+                            <td className="p-4 font-bold text-slate-950">₹{v.ratePerKmOneWay}/km + ₹500 bata</td>
+                            <td className="p-4 font-medium text-slate-700">130 KM minimum</td>
+                            <td className="p-4 font-medium text-slate-600">₹500</td>
                           </>
                         )}
 
                         {activeTab === 'round-trip' && (
                           <>
-                            <td className="p-4 font-bold text-slate-950">Standard Mileage Rate</td>
-                            <td className="p-4 font-medium text-slate-700">{v.minKmRoundTripPerDay} KM/day</td>
-                            <td className="p-4 font-medium text-slate-600">Included in Quote</td>
+                            <td className="p-4 font-bold text-slate-950">₹500 base + ₹{v.ratePerKmRoundTrip}/km</td>
+                            <td className="p-4 font-medium text-slate-700">250 KM/day minimum</td>
+                            <td className="p-4 font-medium text-slate-600">Tolls / permits extra</td>
                           </>
                         )}
 
