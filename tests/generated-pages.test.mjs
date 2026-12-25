@@ -4,6 +4,7 @@ import fs from "node:fs";
 const read = (path) => fs.readFileSync(path, "utf8");
 const home = read("index.html");
 const oneWay = read("oneway.html");
+const contact = read("contact.html");
 const sitemap = read("sitemap.xml");
 const robots = read("robots.txt");
 
