@@ -127,10 +127,10 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/coimbatore-airport-cjb-terminal.webp',
     fallbackImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Coimbatore_Airport_Terminal_Building.jpg/800px-Coimbatore_Airport_Terminal_Building.jpg',
     tags: ['Coimbatore Airport Cab', 'CJB Airport Taxi', 'Airport Transfer ₹100 Base', 'Get Taxi Kovai'],
-    excerpt: 'Avoid airport surge pricing. Book Get Taxi Kovai for 24/7 doorstep pickup and airport drops with transparent pricing: local Sedan ₹80 base + ₹28/km or SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km.',
+    excerpt: 'Request a Coimbatore airport pickup or drop at any hour; dispatch confirms vehicle availability and pickup timing. Local Sedan fares are ₹80 base + ₹28/km and SUV fares ₹100 base + ₹45/km, with ₹150 added when a local ride exceeds 25 km.',
     content: [
       'Coimbatore International Airport (CJB) located in Peelamedu is the primary gateway for business travelers, tourists heading to Nilgiris, and pilgrims visiting Isha Foundation.',
-      'Get Taxi Kovai offers dedicated 24/7 airport taxi transfers with zero surge pricing during peak flight arrivals or late-night departures.',
+      'Get Taxi Kovai accepts airport transfer requests at all hours. Dispatch confirms vehicle availability, fare and pickup arrangements for each request.',
       'Our Airport Rates: local Sedan ₹80 base + ₹28/km or SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km (airport toll charges extra as applicable).',
       'Share your flight number and scheduled arrival time when requesting an airport pickup. Dispatch will confirm the pickup arrangement; do not assume live flight tracking.',
       'Book your airport cab in seconds by calling +91 90437 00334!'
