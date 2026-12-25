@@ -72,7 +72,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Located 30 kilometers west of Coimbatore city at the foothills of the Velliangiri Mountains, the Isha Yoga Center is one of the world’s foremost spiritual and wellness destinations.',
       'The center features the awe-inspiring 112-foot Adiyogi Shiva statue, recognized by the Guinness World Records as the world’s largest bust sculpture. Visitors can also experience the consecrated Dhyanalinga, Suryakund, Nadiyakar, and Linga Bhairavi temples.',
       'How to reach Isha Yoga Center: The road trip from Coimbatore Junction Railway Station or Gandhipuram takes approximately 45–60 minutes via Thondamuthur. From Coimbatore International Airport (CJB), the distance is roughly 42 km.',
-      'Get Taxi Kovai Fare Breakdown: Local cab base fare starts at ₹80 with ₹28/km, or book a hassle-free round-trip/drop package. Our drivers wait patiently during your evening Divya Darshanam laser light show at Adiyogi!',
+      'Get Taxi Kovai Fare Breakdown: Local cab base fare starts at ₹80 with ₹28/km, or book a hassle-free round-trip/drop package. Share your expected visit and waiting time with dispatch so they can confirm the return-pickup arrangement.',
       'Call or WhatsApp +91 90437 00334 to reserve your clean AC Sedan or SUV for your Isha Yoga visit.'
     ]
   },
@@ -132,7 +132,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Coimbatore International Airport (CJB) located in Peelamedu is the primary gateway for business travelers, tourists heading to Nilgiris, and pilgrims visiting Isha Foundation.',
       'Get Taxi Kovai offers dedicated 24/7 airport taxi transfers with zero surge pricing during peak flight arrivals or late-night departures.',
       'Our Airport Rates: local Sedan ₹80 base + ₹28/km or SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km (airport toll charges extra as applicable).',
-      'We track flight arrival times live to ensure your driver is waiting at the arrival terminal gate with a name badge, ready to assist with luggage.',
+      'Share your flight number and scheduled arrival time when requesting an airport pickup. Dispatch will confirm the pickup arrangement; do not assume live flight tracking.',
       'Book your airport cab in seconds by calling +91 90437 00334!'
     ]
   },
@@ -211,7 +211,7 @@ export const BLOG_POSTS: BlogPost[] = [
     content: [
       'Whether you are shopping for silk sarees in Gandhipuram, exploring textile showrooms in Cross Cut Road, dining in RS Puram, or commuting to Saravanampatti IT Parks, local travel in Coimbatore demands reliable transit.',
       'Get Taxi Kovai offers unbeatable local city fares: Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km.',
-      'We also provide flexible hourly rental packages (4 Hours/40 KM, 8 Hours/80 KM, 12 Hours/120 KM) allowing you to retain the same cab and driver for multiple meetings or shopping stops.',
+      'Sedan hourly rentals are ₹375/hour for 1–2 hours, with 10 km included per hour and ₹20/km for additional distance. Rentals longer than 2 hours require a confirmed quote.',
       'Request an air-conditioned vehicle and confirm the pickup timing with dispatch.',
       'For immediate local cab bookings, call +91 90437 00334!'
     ]
@@ -231,8 +231,8 @@ export const BLOG_POSTS: BlogPost[] = [
     content: [
       'Tiruppur, world-renowned as India’s Dollar City and knitwear capital, is located just 55 km east of Coimbatore. Thousands of international buyers, textile exporters, and factory executives commute daily between Coimbatore International Airport (CJB) and Tiruppur.',
       'Key destinations in Tiruppur include Texvalley International Textile Market at Gangapuram, Netaji Apparel Park, Avinashi Road industrial units, and Tiruppur Junction Railway Station.',
-      'Why Choose Get Taxi Kovai for Tiruppur Commutes? We offer dedicated AC Executive Sedans (Dzire, Etios) and 6-Seater SUVs with punctual drivers familiar with all industrial bypasses.',
-      'Pricing & Tariff: Travel one-way drop from ₹17/km for Sedan (minimum 130 km billable distance + ₹500 driver bata) with ZERO return kilometer charges, or choose an outstation trip at One-way Sedan ₹17/km or SUV ₹20/km + ₹500 driver bata (minimum 130 km charged) (₹2,100 from Gandhipuram to Tiruppur).',
+      'For Tiruppur commutes, request an air-conditioned Sedan or SUV and confirm vehicle availability and pickup timing with dispatch.',
+      'Pricing & Tariff: One-way outstation rates are Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata and a 130 km minimum. Tolls and permits are extra. For short Coimbatore-area routes, check the current fixed-route card or request a confirmed quote.',
       'Reserve your executive business cab by calling or messaging +91 90437 00334.'
     ]
   },
@@ -250,7 +250,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'Catch the early morning UNESCO Nilgiri Mountain Railway Toy Train at Mettupalayam with scheduled taxi pickups from Coimbatore, with timing confirmed by dispatch.',
     content: [
       'Mettupalayam is the gateway town situated at the foot of the Nilgiri hills, 35 km north of Coimbatore. It is famous for being the starting point of the UNESCO World Heritage Nilgiri Mountain Railway (NMR) Toy Train that departs daily at 7:10 AM for Ooty.',
-      'Because the NMR train departs early in the morning, travelers arriving at Coimbatore Junction Railway Station or Airport need a bulletproof, 100% reliable 5:30 AM taxi pickup to ensure they never miss their train.',
+      'Because the NMR train departs early in the morning, request your taxi in advance and have dispatch confirm the pickup time and vehicle availability.',
       'Additionally, Mettupalayam houses popular attractions like Black Thunder Water Theme Park and the scenic Vanabhadrakali Amman Temple along the Bhavani River.',
       'Get Taxi Kovai Fare Transparency: Point-to-point transfers from Kovai to Mettupalayam take under 50 minutes (Fixed Route Fare ₹1,400, or One-Way Drop from ₹17/km Sedan with 130 km minimum billable distance + ₹500 batta).',
       'Request an early-morning Mettupalayam cab by calling +91 90437 00334 and confirm the pickup time with dispatch.'
@@ -349,9 +349,9 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ['Night Taxi Coimbatore', '24/7 Cab Service', 'Midnight Airport Drop', 'Zero Surge', 'Get Taxi Kovai'],
     excerpt: 'Arriving in Kovai late at night? Contact Get Taxi Kovai to check taxi availability for your pickup area and travel time. Dispatch confirms each request.',
     content: [
-      'Finding a safe and fairly priced cab at 2 AM or 4 AM in Coimbatore can be stressful. App-based aggregators often slap 2x to 3x surge multipliers or leave passengers stranded with sudden driver cancellations.',
-      'Get Taxi Kovai provides 24/7 365-day midnight taxi availability across Coimbatore Junction, Peelamedu Airport, Singanallur, Ukkadam, and Gandhipuram.',
-      'Zero Surge Pricing: Unlike ride-hailing apps, Get Taxi Kovai charges fixed, transparent rates regardless of weather, flight delays, or peak midnight hours.',
+      'Finding a cab late at night can be stressful. Contact dispatch to check vehicle availability and confirm the fare and pickup time before travelling.',
+      'Get Taxi Kovai accepts taxi requests at all hours. Pickup availability for each area and time is confirmed by dispatch.',
+      'Fare Transparency: Ask dispatch for the current fare before accepting a trip. Applicable tolls, permits and special charges are disclosed in the quote.',
       'Before the trip, confirm the driver and vehicle details with dispatch and share your travel plan with someone you trust.',
       'Save our 24/7 emergency hotline on your phone: +91 90437 00334!'
     ]
@@ -391,7 +391,7 @@ export const BLOG_POSTS: BlogPost[] = [
     content: [
       'The 360 km journey from Coimbatore to Bengaluru via Salem, Dharmapuri, and Hosur along the NH44 expressway is one of South India’s smoothest highway routes (~6 to 7 hours drive time).',
       'Whether heading to Kempegowda International Airport (BLR), Electronic City, Whitefield, or Koramangala, private taxi drops eliminate bus transfer hassles.',
-      'Cost Advantage: Traditional taxis charge for 720 km (round trip). With Get Taxi Kovai One-Way Drop Taxi, you pay strictly for the 360 km traveled at Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata (toll and permit charges extra).',
+      'One-Way Fare: The published one-way tariff is calculated on the drop distance, with a 130 km minimum and ₹500 driver bata. Compare the confirmed quote with any round-trip option before booking; tolls and permits are extra.',
       'Vehicle categories may include Hatchbacks, Sedans, 6-Seater SUVs and 7-Seater Innova Crysta, subject to availability. Ask dispatch to confirm the suitable vehicle for your route.',
       'Book your Bangalore drop taxi by calling +91 90437 00334!'
     ]
@@ -431,7 +431,7 @@ export const BLOG_POSTS: BlogPost[] = [
     content: [
       'As Coimbatore expands, suburban townships like Kovaipudur (Little Ooty of Kovai), Eachanari, Sundarapuram, Malumichampatti, and Kinathukadavu have grown exponentially with residential enclaves and colleges.',
       'Residents often struggle with auto-rickshaws refusing rides or overcharging for suburban trips.',
-      'Get Taxi Kovai extends full 24/7 suburban coverage with zero extra pickup location fees.',
+      'Get Taxi Kovai accepts suburban pickup requests; dispatch confirms availability and any applicable additional charges before the trip.',
       'Whether visiting the famous 6-foot Eachanari Vinayagar Temple or catching a train from Podanur Junction, enjoy transparent base fare ₹80 + ₹28/km rides.',
       'Call +91 90437 00334 to request a suburban pickup. Dispatch will confirm the available pickup time.'
     ]
@@ -492,7 +492,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Coimbatore is a premier destination for grand Tamil weddings, corporate summits at CODISSIA Trade Fair Complex, and industrial expos.',
       'Managing guest logistics between Coimbatore Airport, Railway Station, marriage halls, and luxury hotels requires a coordinated fleet.',
       'Get Taxi Kovai Event Solutions: Dedicated fleet of Toyota Innova Crysta (7-seater), Maruti Ertiga (6-seater), Swift Dzire, and 14-Seater Tempo Travellers.',
-      'Uniformed drivers, clean pristine vehicles, floral decoration options for bridal cars, and dedicated event transport managers.',
+      'For event bookings, ask dispatch about available vehicle options, driver arrangements, floral decoration requests and event coordination.',
       'Call +91 90437 00334 to discuss your wedding or event fleet requirements!'
     ]
   },
