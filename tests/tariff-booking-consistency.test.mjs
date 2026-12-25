@@ -7,6 +7,8 @@ const discoveryGenerator = read("generate-discovery-pages.js");
 const legalGenerator = read("create-legal-pages.js");
 const staticBuilder = read("build-static-site.js");
 const tariffs = read("src/data/tariffs.ts");
+const tours = read("src/data/tours.ts");
+const staticBuilder = read("build-static-site.js");
 const hero = read("src/components/HeroFareCalculator.tsx");
 const booking = read("src/components/BookingModal.tsx");
 const history = read("src/components/TrackBookingModal.tsx");
@@ -22,6 +24,10 @@ assert.doesNotMatch(generators, /₹16\/km|₹25\/km \+ ₹500|₹350\/hour|₹3
 assert.doesNotMatch(generators, /Fast 10-Min Doorstep Pickup|10-to-15 minute doorstep cab pickup|prompt 15-minute doorstep pickups|Free Cancellation Anytime/, "Generated source must not promise unverified pickup SLAs or unlimited cancellation");
 assert.match(tariffs, /1–2 hours: ₹375 per hour, with 10 km included per hour/i, "Tariff policy should show the approved 1–2 hour package");
 assert.match(tariffs, /Rentals longer than 2 hours: call for a confirmed quote/i, "Longer hourly packages should be quote-only until approved");
+assert.match(tariffs, /hill charge \(Sedan ₹400 \/ SUV ₹500\)/, "Multi-day hill surcharge should use the approved Sedan/SUV values");
+assert.match(tours, /Hill charge: Sedan ₹400 \/ SUV ₹500\./, "Tour pages should use the approved hill surcharge");
+assert.match(staticBuilder, /hill charge \(Sedan ₹400 \/ SUV ₹500\)/, "Shared static footer should use the approved hill surcharge");
+assert.doesNotMatch(tariffs, /24\/7 flight tracking|instant doorstep pickup/i, "Tariff FAQ must not promise unsupported flight tracking or instant pickup");
 
 assert.match(hero, /const calculateLocalPackageFare = \(hours: number\): number => \{\s*return hours >= 1 && hours <= 2 \? hours \* 375 : 0;/, "Calculator must not calculate unapproved 3+ hour package prices");
 assert.match(hero, /const extraKm = Math\.max\(0, actualKm - includedKm\);/, "Hourly calculator should charge only distance above the included allowance");
@@ -45,6 +51,6 @@ assert.match(app, /hasVerifiedDistance/, "Quick booking must require a known dis
 assert.match(matrix, /const isAirportOrigin/, "Distance Matrix must distinguish airport and city-centre origins");
 assert.doesNotMatch(fleet, /vehicle\.image|vehicle\.fallbackImage|GPS-enabled|verified professional local drivers/, "Fleet cards must not render outdated vehicle artwork or unsupported driver claims");
 assert.match(legalGenerator, /Last Updated: December 25, 2026/, "Legal pages should show the current review date");
-assert.doesNotMatch(blogs, /₹350\/hour|₹300\/hour|₹16\/km|₹25\/km|50,000\+|4\.9-star|5-15 Minutes|verified local drivers|GPS tracking|background checks|automated flight monitoring|up to 50%/, "Blog content must not contain stale tariffs or unsupported trust and pickup claims");
+assert.doesNotMatch(blogs, /₹350\/hour|₹300\/hour|₹16\/km|₹25\/km|hill charge \(Sedan ₹300 \/ SUV ₹500\)|50,000\+|4\.9-star|5-15 Minutes|verified local drivers|GPS tracking|background checks|automated flight monitoring|up to 50%/, "Blog content must not contain stale tariffs or unsupported trust and pickup claims");
 
 console.log("PASS: tariff consistency, booking truthfulness, and route-origin safeguards");
