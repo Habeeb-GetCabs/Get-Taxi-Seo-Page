@@ -98,16 +98,17 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
   const findFixedRoute = (origin: string, destination: string) => {
     const o = origin.toLowerCase();
     const d = destination.toLowerCase();
-    const isCoimbatoreOrigin = o.includes('coimbatore') || o.includes('cjb');
-    if (!isCoimbatoreOrigin) return null;
+    const isAirportOrigin = o.includes('airport') || o.includes('cjb');
+    const isCityOrigin = o.includes('coimbatore') && !isAirportOrigin;
+    if (!isCityOrigin && !isAirportOrigin) return null;
 
     return FIXED_ROUTE_CARDS.find((card) => {
       if (card.id === 'r2') return false; // Isha is a full-day package, not a point-to-point transfer.
       const route = card.route.toLowerCase();
       if (route.startsWith('airport to ')) {
-        return (o.includes('airport') || o.includes('cjb')) && d.includes(route.replace('airport to ', ''));
+        return isAirportOrigin && d.includes(route.replace('airport to ', ''));
       }
-      if (route.includes('airport')) return false;
+      if (route.includes('airport') || !isCityOrigin) return false;
       const destinations = route.split(/[\/,]/).map((part) => part.trim()).filter(Boolean);
       return destinations.some((part) => d.includes(part) || (part.includes('ooty') && d.includes('ooty')));
     }) || null;
