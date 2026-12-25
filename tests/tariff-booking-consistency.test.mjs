@@ -8,7 +8,6 @@ const legalGenerator = read("create-legal-pages.js");
 const staticBuilder = read("build-static-site.js");
 const tariffs = read("src/data/tariffs.ts");
 const tours = read("src/data/tours.ts");
-const staticBuilder = read("build-static-site.js");
 const hero = read("src/components/HeroFareCalculator.tsx");
 const booking = read("src/components/BookingModal.tsx");
 const history = read("src/components/TrackBookingModal.tsx");
