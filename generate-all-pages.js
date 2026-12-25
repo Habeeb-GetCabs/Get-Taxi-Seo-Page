@@ -418,7 +418,7 @@ function generateHomePage() {
           🚗 Clean Commercial AC Fleet
         </div>
         <h2 class="text-3xl font-extrabold text-white tracking-tight">Our Well-Maintained Fleet</h2>
-        <p class="text-base text-slate-300 mt-2">Air-conditioned, well-maintained vehicles supported by professional local drivers with local route knowledge.</p>
+        <p class="text-base text-slate-300 mt-2">Air-conditioned vehicle options for local and outstation travel, with driver and pickup details confirmed by dispatch.</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -456,7 +456,7 @@ function generateHomePage() {
           🏢 Business Class Mobility
         </div>
         <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Corporate & Executive Travel Solutions</h2>
-        <p class="text-base text-slate-300 mt-3">Punctual airport transfers, factory and client visits across Coimbatore, Tiruppur, and Erode with 100% transparent pricing and GST invoicing.</p>
+        <p class="text-base text-slate-300 mt-3">Scheduled airport transfers, factory and client visits across Coimbatore, Tiruppur, and Erode, with pickup timing confirmed by dispatch and GST invoicing.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
