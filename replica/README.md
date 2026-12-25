@@ -11,9 +11,9 @@ We are improving an owned taxi-service website, not cloning a competitor. No com
 | 1 | Recon | Code audit complete; real-device checks pending | Complete page/flow inventory and confirm important journeys on real devices. |
 | 2 | Architect | Documented; live production configuration checks pending | Verify frontend, static-page generation, enquiry API, data, and deployment boundaries. |
 | 3 | Design | Palette/contrast audited; visual and responsive review pending | Verify mobile/desktop states, accessibility, and brand-safe imagery. |
-| 4 | Build | Core fare, booking-copy, route and trust fixes implemented; regression validation passed | Resolve remaining source issues and keep all tariff displays consistent. |
+| 4 | Build | Core fare, booking-copy, route and trust fixes implemented; automated regression validation passed | Resolve remaining source issues and keep all tariff displays consistent. |
 | 5 | Backend | Code audit and service tests reviewed; live configuration pending | Verify enquiry persistence, admin workflow, failure states, and privacy boundaries. |
-| 6 | Test | Automated branch validation passed on code commit 1a0f (run 51802986422); manual tests pending | All automated checks pass on current branch and manual mobile/desktop tests are recorded. |
+| 6 | Test | Automated branch validation passed on code commit 2f9f1fd (run 51822802276); manual tests pending | All automated checks pass on current branch and manual mobile/desktop tests are recorded. |
 | 7 | Diff / parity | Adapted and documented | No competitor app was supplied; measure coverage against Get Taxi's own requirements. |
 | 8 | Entrepreneur | Initial evidence review completed; review sample remains small | Use real, linked customer feedback only; do not extrapolate from a small sample. |
 | 9 | Brand | Competitor text sweep completed; outdated fleet-card graphics removed from display; destination image licensing pending | Keep Get Taxi Kovai distinct and verify all remaining image rights and crops. |
