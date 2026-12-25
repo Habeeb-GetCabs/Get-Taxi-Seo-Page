@@ -59,6 +59,7 @@ export default function App() {
     }
 
     // Start with an empty history; only real customer-entered requests are stored.
+    return [];
   });
 
   useEffect(() => {
