@@ -16,6 +16,6 @@
 - Do not claim a rating, customer count, fleet count, driver verification rate, or pickup SLA without evidence.
 - Do not use competitor brand identity as a shortcut for trust or conversion.
 
-## Open verification
+## Sweep results and open verification\n\n- GitHub text search of the default branch for the competitor terms Uber, Ola, Rapido, RedTaxi, and Fast Track returned no matches. The reviewed branch copy also avoids competitor references.\n- This is not a visual asset audit: inspect every vehicle/destination image for visible competitor logos or identifiable third-party branding before launch.\n- Confirm that all existing fleet and destination imagery is owned, licensed, or otherwise permitted for commercial use. Check image alt text and mobile crops before launch.\n\n## Open verification
 
 Confirm that all existing fleet and destination imagery is owned, licensed, or otherwise permitted for commercial use. Check image alt text and mobile crops before launch.
