@@ -165,7 +165,7 @@ export const TARIFF_POLICIES = [
     title: 'Outstation Round Trip Rules',
     points: [
       'Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Minimum coverage: 250 km per day. Tolls and applicable permits are extra.',
-      'Ghat road & Nilgiri hill station driving charges included.',
+      'For multi-day hill tours, the applicable hill surcharge is listed separately in the multi-day tour policy.',
       'Tollgate fees, State Permit and parking charges extra if applicable.',
     ],
   },
@@ -183,8 +183,8 @@ export const TARIFF_POLICIES = [
     points: [
       'Local Sedan: ₹80 base + ₹28/km; add ₹150 when the ride distance exceeds 25 km.',
       'Local SUV: ₹100 base + ₹45/km. For local rides over 25 km, add ₹150 out-of-city charges to the final fare. Example: 30 km Sedan = ₹1,070.',
-      'Multi-day tour: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500). No driver bata. Example: 3 days = ₹6,000 day rent + running charge + hill charge.',
-      '24/7 flight tracking and instant doorstep pickup.',
+      'Multi-day tour: ₹2,000/day + ₹12/km + hill charge (Sedan ₹400 / SUV ₹500). No driver bata. Example: 3 days = ₹6,000 day rent + running charge + hill charge.',
+      'Airport pickup timing is confirmed by dispatch; share flight details when requesting.',
     ],
   },
 ];
