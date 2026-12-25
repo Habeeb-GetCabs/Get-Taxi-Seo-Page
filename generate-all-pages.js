@@ -417,7 +417,7 @@ function generateHomePage() {
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 text-xs font-bold mb-2">
           🚗 Clean Commercial AC Fleet
         </div>
-        <h2 class="text-3xl font-extrabold text-white tracking-tight">Our Well-Maintained Fleet</h2>
+        <h2 class="text-3xl font-extrabold text-white tracking-tight">Our Vehicle Options</h2>
         <p class="text-base text-slate-300 mt-2">Air-conditioned vehicle options for local and outstation travel, with driver and pickup details confirmed by dispatch.</p>
       </div>
 
@@ -1455,7 +1455,7 @@ function generateTariffsPage() {
           🚗 Clean Commercial AC Fleet
         </div>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Fleet & Service Options</h2>
-        <p class="text-sm text-slate-300 mt-1">Book clean, air-conditioned vehicles with professional chauffeurs. Request a quote on WhatsApp.</p>
+        <p class="text-sm text-slate-300 mt-1">Choose an air-conditioned vehicle category for your journey. Request a quote on WhatsApp.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -2720,7 +2720,7 @@ function generateAboutPage() {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": "About Get Taxi Kovai",
-    "description": "About Get Taxi Kovai - Coimbatore's premier 24/7 call taxi service founded on transparent pricing, professional local drivers, and pickup timing confirmed by dispatch.",
+    "description": "About Get Taxi Kovai, a Coimbatore call taxi service with published fare rules and dispatch-confirmed pickup timing.",
     "url": `${SITE_URL}/about.html`
   };
 
