@@ -803,7 +803,7 @@ export function generateExploreCoimbatorePage() {
             <p class="text-xs text-slate-600 mt-2 leading-relaxed">
               Gedee Car Museum (Avinashi Rd) → Gass Forest Museum & Sree Annapoorna Lunch (RS Puram) → Oppanakara Street / Brookefields Mall → Race Course Evening Walk.
             </p>
-            <p class="text-xs font-bold text-slate-900 mt-3">Hourly Rental: 4 Hrs ₹1,450 · 8 Hrs ₹2,850 (1 Hr ₹375, 2 Hrs ₹750)</p>
+            <p class="text-xs font-bold text-slate-900 mt-3">Hourly Sedan: 1 Hr ₹375 · 2 Hrs ₹750; 3+ hours by confirmed quote</p>
           </div>
           <a href="make-my-trip.html" class="mt-4 py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-bold text-xs text-center block">Customize in Get Taxi Trip Planner →</a>
         </div>
@@ -1013,7 +1013,7 @@ export function generateNeighbourhoodPage(nb) {
         </div>
         <div class="lg:col-span-4 bg-slate-900 rounded-2xl p-6 border border-slate-800 space-y-3">
           <h2 class="text-base font-extrabold text-white">Need a Taxi in ${nb.name}?</h2>
-          <p class="text-xs text-slate-300">Fast 10-to-15 minute doorstep cab pickup across ${nb.name} for local city drops, CJB Airport transfers, railway station pickups, and outstation trips.</p>
+          <p class="text-xs text-slate-300">Pickup timing for ${nb.name} is confirmed by dispatch based on traffic and vehicle availability.</p>
           <div class="flex flex-col gap-2 pt-1">
             <a href="https://wa.me/91${PHONE_NUMBER}?text=${waPickupMsg}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center transition">WhatsApp Pickup in ${nb.name}</a>
             <a href="${PHONE_HREF}" data-conversion-intent="call" class="py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs text-center transition">Call +91 ${PHONE_DISPLAY}</a>
@@ -1050,7 +1050,7 @@ export function generateNeighbourhoodPage(nb) {
           </div>
           <div class="flex flex-wrap gap-2 text-xs">
             <a href="hourly-rental.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold transition">Hourly Rental (from ₹375) →</a>
-            <a href="oneway.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-400 font-bold transition">One-Way Drop (from ₹16/km) →</a>
+            <a href="oneway.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-400 font-bold transition">One-Way Drop (from ₹17/km) →</a>
             <a href="make-my-trip.html" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold transition">Get Taxi Trip Planner →</a>
           </div>
         </div>
@@ -1705,10 +1705,9 @@ export function generateDestinationDetailPage(dest) {
   // Compute approved fare estimates from Coimbatore using ONLY the approved formulas
   const distKm = Number(dest.distanceFromCoimbatoreKm) || 0;
   const billableOneWayKm = Math.max(distKm, 130);
-  const oneWaySedanEst = billableOneWayKm * 16 + 500;
+  const oneWaySedanEst = billableOneWayKm * 17 + 500;
   const oneWaySuvEst = billableOneWayKm * 20 + 500;
-  const oneWayCretaEst = billableOneWayKm * 25 + 500;
-  const outstationSedanEst = 300 + distKm * 30 + 300;
+  const outstationSedanEst = 500 + Math.max(distKm * 2, 250) * 15;
   const matchingTourLink = DEST_TOUR_LINK_MAP[dest.slug] || null;
 
   const isCrossStateKerala = Boolean(dest.isCrossState || dest.slug.includes('munnar'));
@@ -1719,11 +1718,10 @@ export function generateDestinationDetailPage(dest) {
       <div class="bg-slate-950/90 rounded-2xl p-4 border border-slate-800 space-y-2 text-xs">
         <p class="font-extrabold text-amber-400">Approved Local & Hourly Reference Rates (Coimbatore Hub):</p>
         <div class="flex justify-between text-slate-300"><span>1 Hr / 2 Hrs Sedan:</span><strong class="text-white">₹375 / ₹750</strong></div>
-        <div class="flex justify-between text-slate-300"><span>4 Hrs / 8 Hrs Sedan:</span><strong class="text-white">₹1,450 / ₹2,850</strong></div>
-        <div class="flex justify-between text-slate-300"><span>12 Hrs Full-Day Sedan:</span><strong class="text-white">₹4,250</strong></div>
+        <div class="flex justify-between text-slate-300"><span>3+ Hour Sedan Rentals:</span><strong class="text-white">Call for Quote</strong></div>
         <div class="flex justify-between text-slate-300"><span>Isha Yoga Full-Day Tours:</span><strong class="text-emerald-400">₹3,000 / ₹3,500</strong></div>
         <p class="text-[11px] text-slate-400 pt-1 leading-normal">
-          *Indicative local rental rates. Includes fuel and chauffeur allowance. Extra km ₹16, extra hr ₹150. Parking and toll charges extra at actuals.
+          *Indicative local rental rates. Includes 10 km per hour. Additional distance ₹20/km. Longer packages require a confirmed quote.
         </p>
       </div>`
       : `
@@ -1732,12 +1730,11 @@ export function generateDestinationDetailPage(dest) {
           <span class="font-extrabold text-amber-400">Indicative Fare Reference (~${distKm} KM Corridor)</span>
           <a href="oneway.html" class="text-[11px] text-amber-300 hover:underline">Rate Card →</a>
         </div>
-        <div class="flex justify-between text-slate-300"><span>One-Way Drop Taxi (Sedan · ₹16/km + ₹500 batta):</span><strong class="text-white">₹${oneWaySedanEst.toLocaleString('en-IN')}*</strong></div>
+        <div class="flex justify-between text-slate-300"><span>One-Way Drop Taxi (Sedan · ₹17/km + ₹500 bata):</span><strong class="text-white">₹${oneWaySedanEst.toLocaleString('en-IN')}*</strong></div>
         <div class="flex justify-between text-slate-300"><span>One-Way Drop Taxi (SUV · ₹20/km + ₹500 batta):</span><strong class="text-white">₹${oneWaySuvEst.toLocaleString('en-IN')}*</strong></div>
-        <div class="flex justify-between text-slate-300"><span>One-Way Drop Taxi (Creta/Prem. · ₹25/km + ₹500):</span><strong class="text-white">₹${oneWayCretaEst.toLocaleString('en-IN')}*</strong></div>
         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-slate-300"><span>Outstation Round-Trip Transfer Est.:</span><strong class="text-emerald-400">₹${outstationSedanEst.toLocaleString('en-IN')}*</strong></div>
         <p class="text-[11px] text-slate-400 leading-normal pt-1">
-          *Indicative reference estimate only, not a final confirmed quotation. One-way drop calculated using ${billableOneWayKm} km billable distance (130 km minimum threshold) + ₹500 driver batta. Actual driving distance, highway toll gate fees, hill checkpost / parking charges, and applicable interstate permits ${isCrossStateKerala ? '(Kerala state road tax & entry permit strictly extra at actuals)' : '(if applicable)'} can affect final quotation.
+          *Indicative reference estimate only, not a final confirmed quotation. One-way drop Sedan estimate uses ${billableOneWayKm} km billable distance (130 km minimum) × ₹17/km + ₹500 driver bata. SUV rate is ₹20/km + ₹500 driver bata; other vehicle categories require a quote. Actual driving distance, highway toll gate fees, hill checkpost / parking charges, and applicable interstate permits ${isCrossStateKerala ? '(Kerala state road tax & entry permit strictly extra at actuals)' : '(if applicable)'} can affect final quotation.
         </p>
       </div>`;
 
