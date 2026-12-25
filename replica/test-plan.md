@@ -14,7 +14,7 @@ Checks:
 - `npx vite build`
 - `node tests/consent-build.test.mjs`
 
-The earlier run `51797691483` passed before the latest review/trust changes. The run for the latest changes must finish successfully before sign-off.
+Run `51798945836` completed successfully on commit `c0f255c8189a3c9100f40ef3dd86737f73147a8b`. Later commits added the project-stage documents and further footer/corporate copy updates; those later commits have not yet been covered by a confirmed CI run. A fresh successful validation of the current branch head is required before sign-off.
 
 ## Manual test matrix — required before DONE
 
