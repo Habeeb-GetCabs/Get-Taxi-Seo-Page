@@ -96,7 +96,7 @@ function generateHomePage() {
           </h1>
 
           <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-            Experience reliable, transparent taxi travel with Coimbatore call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Rentals (from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs)). local and outstation travellers, professional drivers, and clear fare rules.
+            Experience reliable, transparent taxi travel with Coimbatore call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Sedan rentals from ₹375/hour for 1–2 hours; longer rentals by confirmed quote. local and outstation travellers, professional drivers, and clear fare rules.
             <span class="block text-xs text-slate-400 mt-1">*Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.</span>
           </p>
 
@@ -123,8 +123,8 @@ function generateHomePage() {
               <p class="text-xs text-slate-400">Cash / UPI</p>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
-              <p class="text-amber-400 font-extrabold text-sm">Free Cancel</p>
-              <p class="text-xs text-slate-400">Anytime</p>
+              <p class="text-amber-400 font-extrabold text-sm">Cancellation</p>
+              <p class="text-xs text-slate-400">Terms apply</p>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
               <p class="text-amber-400 font-extrabold text-sm">24/7</p>
@@ -266,10 +266,10 @@ function generateHomePage() {
             ⏱️
           </div>
           <h3 class="text-lg font-bold text-slate-900 mb-1">Hourly Rentals</h3>
-          <p class="text-xs text-slate-500 mb-4">1–2 Hrs ₹375/hour • 3–4 Hrs ₹350/hour • 5–12 Hrs ₹300/hour</p>
+          <p class="text-xs text-slate-500 mb-4">Sedan: 1–2 hours at ₹375/hour; longer rentals by quote</p>
           <div class="space-y-2 text-sm border-t border-amber-200 pt-3">
             <div class="flex justify-between"><span class="text-slate-600">1 Hr / 2 Hrs:</span> <strong class="text-slate-900">₹375 / ₹750</strong></div>
-            <div class="flex justify-between"><span class="text-slate-600">3–4 Hrs / 5–12 Hrs:</span> <strong class="text-emerald-700 font-bold">₹350/hour / ₹300/hour</strong></div>
+            <div class="flex justify-between"><span class="text-slate-600">3+ hour rentals:</span> <strong class="text-emerald-700 font-bold">Call for Quote</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">10 km free per hour; extra km:</span> <strong class="text-slate-900">₹20/km</strong></div>
           </div>
           <div class="mt-4 pt-3 border-t border-amber-200">
@@ -1474,7 +1474,7 @@ function generateTariffsPage() {
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Capacity: <strong class="text-slate-900">${v.passengers} Passengers + ${v.luggage} Bags</strong></span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>One-Way Drop: <strong class="text-slate-900">${v.id === 'sedan' ? '₹17/km (+₹500 driver bata)' : (v.id === 'suv' ? '₹20/km (+₹500 driver bata)' : 'Custom Quote')}</strong></span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Zero surge pricing policy</span></li>
-                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>'Hourly: ₹375/hour (1–2h), ₹350/hour (3–4h), ₹300/hour (5–12h)'</span></li>
+                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>'Hourly Sedan: ₹375/hour for 1–2 hours; 3+ hour rentals by quote'</span></li>
               </ul>
             </div>
             <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20get%20a%20fare%20quote%20for%20a%20${encodeURIComponent(v.name)}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tariffs_fleet_card" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs text-center shadow-md transition font-syne uppercase tracking-wider">
