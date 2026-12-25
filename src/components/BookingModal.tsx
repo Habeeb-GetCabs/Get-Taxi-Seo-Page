@@ -350,6 +350,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <User className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                     <input
                       type="text"
+                      aria-label="Your full name"
                       placeholder="e.g. Senthil Kumar"
                       value={passengerName}
                       onChange={(e) => {
@@ -386,6 +387,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                     <input
                       type="tel"
+                      aria-label="Mobile phone number"
                       placeholder={`e.g. ${OFFICIAL_PHONE_RAW}`}
                       value={passengerPhone}
                       onChange={(e) => {
@@ -417,6 +419,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                     <input
                       type="date"
+                      aria-label="Pickup date"
                       required
                       value={pickupDate}
                       onChange={(e) => setPickupDate(e.target.value)}
@@ -433,6 +436,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <Clock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                     <input
                       type="time"
+                      aria-label="Pickup time"
                       required
                       value={pickupTime}
                       onChange={(e) => setPickupTime(e.target.value)}
@@ -457,6 +461,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                   <textarea
                     rows={2}
+                    aria-label="Full doorstep pickup address in Coimbatore"
                     placeholder="Door No, Street Name, Landmark (e.g. Near PSG Tech, Peelamedu)"
                     value={pickupAddress}
                     onChange={(e) => {
@@ -484,6 +489,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </label>
                 <input
                   type="text"
+                  aria-label="Special instructions or flight details (optional)"
                   placeholder="e.g. Flight 6E-241 arrival at 10:15 AM, luggage carrier needed"
                   value={specialNotes}
                   onChange={(e) => setSpecialNotes(e.target.value)}
