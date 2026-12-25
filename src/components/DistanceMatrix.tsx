@@ -39,8 +39,10 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
             const place = pickupAutocomplete.getPlace();
             if (place && place.formatted_address) {
               setPickupLocation(place.formatted_address);
+              setEstimatedFare(null);
             } else if (place && place.name) {
               setPickupLocation(place.name);
+              setEstimatedFare(null);
             }
           });
         }
@@ -54,8 +56,10 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
             const place = dropAutocomplete.getPlace();
             if (place && place.formatted_address) {
               setDropLocation(place.formatted_address);
+              setEstimatedFare(null);
             } else if (place && place.name) {
               setDropLocation(place.name);
+              setEstimatedFare(null);
             }
           });
         }
@@ -69,6 +73,11 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
   const getFallbackDistance = (origin: string, destination: string): number => {
     const o = origin.toLowerCase();
     const d = destination.toLowerCase();
+    const fixedRoute = findFixedRoute(origin, destination);
+    if (fixedRoute) {
+      const routeKm = parseFloat(fixedRoute.distance.replace(/,/g, ''));
+      if (Number.isFinite(routeKm) && routeKm > 0) return routeKm;
+    }
 
     if ((o.includes('coimbatore') && d.includes('ooty')) || (o.includes('ooty') && d.includes('coimbatore'))) return 86;
     if ((o.includes('coimbatore') && d.includes('coonoor')) || (o.includes('coonoor') && d.includes('coimbatore'))) return 68;
