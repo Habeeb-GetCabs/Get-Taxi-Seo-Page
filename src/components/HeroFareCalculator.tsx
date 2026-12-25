@@ -41,6 +41,8 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
   const [tripDays, setTripDays] = useState<number>(2);
   const [localHours, setLocalHours] = useState<number>(4);
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>('sedan');
+  const [googleDistanceKm, setGoogleDistanceKm] = useState<number | null>(null);
+  const [distanceLookupStatus, setDistanceLookupStatus] = useState<'idle' | 'loading' | 'ready' | 'unavailable' | 'error'>('idle');
 
   // Ensure valid vehicle selected when switching to hourly rentals
   useEffect(() => {
@@ -51,24 +53,74 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
     }
   }, [tripType, selectedVehicleId]);
 
+  // Use Google Maps driving distance when available. For known Coimbatore-origin outstation routes,
+  // use the maintained route distance as a fallback. Never invent a generic 12/50 km distance.
+  useEffect(() => {
+    if (tripType === 'local' || useCustomKm || !pickupAddress.trim() || !dropAddress.trim()) {
+      setGoogleDistanceKm(null);
+      setDistanceLookupStatus('idle');
+      return;
+    }
+
+    const maps = (window as any).google?.maps;
+    if (!maps?.DistanceMatrixService) {
+      setGoogleDistanceKm(null);
+      setDistanceLookupStatus('unavailable');
+      return;
+    }
+
+    let cancelled = false;
+    const timeout = window.setTimeout(() => {
+      setDistanceLookupStatus('loading');
+      try {
+        const service = new maps.DistanceMatrixService();
+        service.getDistanceMatrix(
+          {
+            origins: [pickupAddress],
+            destinations: [dropAddress],
+            travelMode: maps.TravelMode.DRIVING,
+            unitSystem: maps.UnitSystem.METRIC,
+          },
+          (response: any, status: string) => {
+            if (cancelled) return;
+            const element = response?.rows?.[0]?.elements?.[0];
+            if (status === 'OK' && element?.status === 'OK' && Number(element?.distance?.value) > 0) {
+              setGoogleDistanceKm(Math.max(1, Math.round(Number(element.distance.value) / 1000)));
+              setDistanceLookupStatus('ready');
+            } else {
+              setGoogleDistanceKm(null);
+              setDistanceLookupStatus('error');
+            }
+          }
+        );
+      } catch (error) {
+        if (!cancelled) {
+          setGoogleDistanceKm(null);
+          setDistanceLookupStatus('error');
+        }
+      }
+    }, 350);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+    };
+  }, [pickupAddress, dropAddress, tripType, useCustomKm]);
+
   // Calculate distance in KM
   const calculatedDistanceKm = useMemo(() => {
+    if (tripType === 'local') return localHours * 10;
+
     if (useCustomKm) {
       const parsed = parseFloat(customKm);
-      return isNaN(parsed) || parsed <= 0 ? 50 : parsed;
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
     }
 
-    if (tripType === 'local') {
-      return localHours * 10;
-    }
+    if (googleDistanceKm !== null) return googleDistanceKm;
+    if (tripType === 'local-ride') return 0;
 
-    if (tripType === 'local-ride') {
-      if (!pickupAddress && !dropAddress) return 10;
-    }
-
-    // Attempt to match pickup/drop strings to known locations or fixed cards
-    const pickupLower = (pickupAddress || '').toLowerCase();
-    const dropLower = (dropAddress || '').toLowerCase();
+    const pickupLower = pickupAddress.toLowerCase();
+    const dropLower = dropAddress.toLowerCase();
 
     const pickupLoc = POPULAR_LOCATIONS.find(
       (l) => pickupLower.includes(l.name.toLowerCase()) || pickupLower.includes(l.id)
@@ -77,15 +129,20 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
       (l) => dropLower.includes(l.name.toLowerCase()) || dropLower.includes(l.id)
     );
 
+    const isCoimbatoreOrigin =
+      pickupLower.includes('coimbatore') ||
+      pickupLower.includes('cbe') ||
+      pickupLower.includes('cjb') ||
+      pickupLower.includes('airport') ||
+      pickupLoc?.category === 'coimbatore' ||
+      pickupLoc?.category === 'airport';
+
+    if (!isCoimbatoreOrigin) return 0;
+
     if (dropLoc && dropLoc.distanceFromCbeKm > 0) {
       return dropLoc.distanceFromCbeKm;
     }
 
-    if (pickupLoc && pickupLoc.distanceFromCbeKm > 0) {
-      return pickupLoc.distanceFromCbeKm;
-    }
-
-    // Match fixed route cards
     const matchedCard = FIXED_ROUTE_CARDS.find((card) => {
       const routeLower = card.route.toLowerCase();
       const parts = routeLower.split(/[/,]/).map((p) => p.trim());
@@ -93,12 +150,11 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
     });
 
     if (matchedCard) {
-      // Route card distances can be ranges or include package details; use the first numeric distance.
-      return parseFloat(matchedCard.distance.replace(/,/g, '')) || 50;
+      return parseFloat(matchedCard.distance.replace(/,/g, '')) || 0;
     }
 
-    return tripType === 'local-ride' ? 12 : 50;
-  }, [pickupAddress, dropAddress, useCustomKm, customKm, tripType, localHours]);
+    return 0;
+  }, [pickupAddress, dropAddress, useCustomKm, customKm, tripType, localHours, googleDistanceKm]);
 
   // Selected vehicle object
   const selectedVehicle = useMemo(() => {
@@ -107,8 +163,10 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
 
   const hasSelectedDestination = useMemo(() => {
     if (tripType === 'local') return !!pickupAddress.trim();
-    if (tripType === 'local-ride') return !!pickupAddress.trim() && !!dropAddress.trim();
-    if (useCustomKm) return !!customKm && parseFloat(customKm) > 0;
+    if (tripType === 'local-ride') {
+      return !!pickupAddress.trim() && (useCustomKm ? Number(customKm) > 0 : !!dropAddress.trim());
+    }
+    if (useCustomKm) return !!customKm && Number(customKm) > 0;
     return !!dropAddress.trim() && !!pickupAddress.trim();
   }, [tripType, useCustomKm, customKm, dropAddress, pickupAddress]);
 
@@ -175,7 +233,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
     const v = selectedVehicle;
 
     if (tripType === 'local-ride') {
-      if (!dropAddress.trim() || !pickupAddress.trim()) {
+      if (!pickupAddress.trim() || (!useCustomKm && !dropAddress.trim())) {
         return {
           chargedKm: 0,
           ratePerKm: 0,
@@ -197,6 +255,20 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
           totalFare: 0,
           isCustomQuote: true,
           notes: 'Please call us for the confirmed local fare for this vehicle category.',
+        };
+      }
+      if (calculatedDistanceKm <= 0) {
+        return {
+          chargedKm: 0,
+          ratePerKm: 0,
+          baseFare: 0,
+          driverBata: 0,
+          estimatedTolls: 0,
+          totalFare: 0,
+          isCustomQuote: false,
+          notes: distanceLookupStatus === 'loading'
+            ? 'Calculating driving distance with Google Maps.'
+            : 'A verified local driving distance is unavailable. Enter Custom KM to calculate the fare.',
         };
       }
       const dist = Math.max(1, calculatedDistanceKm);
@@ -347,6 +419,20 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
         };
       }
 
+      if (calculatedDistanceKm <= 0) {
+        return {
+          chargedKm: 0,
+          ratePerKm: 0,
+          baseFare: 0,
+          driverBata: 0,
+          estimatedTolls: 0,
+          totalFare: 0,
+          isCustomQuote: false,
+          notes: distanceLookupStatus === 'loading'
+            ? 'Calculating driving distance with Google Maps.'
+            : 'A verified route distance is unavailable. Enter Custom KM or call for a confirmed quote.',
+        };
+      }
       const chargedKm = Math.max(calculatedDistanceKm, 130);
       const ratePerKm = isSuv ? 20 : 17;
       const baseFare = chargedKm * ratePerKm;
@@ -379,6 +465,21 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
       };
     }
 
+    if (calculatedDistanceKm <= 0) {
+      return {
+        chargedKm: 0,
+        ratePerKm: 0,
+        baseFare: 0,
+        driverBata: 0,
+        estimatedTolls: 0,
+        totalFare: 0,
+        isCustomQuote: false,
+        notes: distanceLookupStatus === 'loading'
+          ? 'Calculating driving distance with Google Maps.'
+          : 'A verified route distance is unavailable. Enter Custom KM or call for a confirmed quote.',
+      };
+    }
+
     // Round-trip outstation: minimum coverage applies per day.
     const totalMinKm = v.minKmRoundTripPerDay * tripDays;
     const actualTotalKm = Math.max(calculatedDistanceKm * 2, totalMinKm);
@@ -397,7 +498,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
       isCustomQuote: false,
       notes: `Round-trip outstation estimate: ₹500 base + ₹${ratePerKm}/km. Minimum coverage is ${v.minKmRoundTripPerDay} km per day; tolls and applicable permits are extra.`,
     };
-  }, [calculatedDistanceKm, customKm, dropAddress, hasSelectedDestination, localHours, pickupAddress, selectedVehicle, selectedVehicleId, tripDays, tripType, useCustomKm]);
+  }, [calculatedDistanceKm, customKm, distanceLookupStatus, dropAddress, hasSelectedDestination, localHours, pickupAddress, selectedVehicle, selectedVehicleId, tripDays, tripType, useCustomKm]);
 
   const handleBookingSubmit = () => {
     const pickupName = pickupAddress || 'Coimbatore Doorstep Pickup';
@@ -604,7 +705,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
             ) : (
               <div className="md:col-span-5 space-y-1.5">
                 <div className="flex justify-between items-center mb-1">
-                  {tripType !== 'local-ride' && (
+                  {tripType !== 'local' && tripType !== 'airport' && (
                     <button
                       type="button"
                       onClick={() => setUseCustomKm(!useCustomKm)}
@@ -705,7 +806,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                   } else if (fareBreakdown.totalFare > 0) {
                     itemTotalDisplay = `₹${fareBreakdown.totalFare.toLocaleString('en-IN')}`;
                   } else {
-                    itemTotalDisplay = 'Enter Locations';
+                    itemTotalDisplay = distanceLookupStatus === 'loading' ? 'Calculating Distance' : 'Enter Custom KM';
                   }
                 } else if (tripType === 'local') {
                   if (v.id === 'suv' || v.id === 'crysta') {
@@ -727,7 +828,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                   } else if (fareBreakdown.totalFare > 0) {
                     itemTotalDisplay = `₹${fareBreakdown.totalFare.toLocaleString('en-IN')}`;
                   } else {
-                    itemTotalDisplay = 'Enter Locations';
+                    itemTotalDisplay = distanceLookupStatus === 'loading' ? 'Calculating Distance' : 'Enter Custom KM';
                   }
                 } else if (tripType === 'round-trip') {
                   if (v.id !== 'sedan' && v.id !== 'suv') {
