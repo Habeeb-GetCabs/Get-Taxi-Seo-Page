@@ -838,7 +838,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                   } else if (hasSelectedDestination && fareBreakdown.totalFare > 0) {
                     itemTotalDisplay = `₹${fareBreakdown.totalFare.toLocaleString('en-IN')}`;
                   } else {
-                    itemTotalDisplay = 'Enter Locations';
+                    itemTotalDisplay = distanceLookupStatus === 'loading' ? 'Calculating Distance' : 'Enter Custom KM';
                   }
                 }
 
