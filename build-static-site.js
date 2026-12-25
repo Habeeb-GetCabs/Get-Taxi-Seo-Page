@@ -42,7 +42,7 @@ function getHeader(activePage = '') {
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
       <div class="flex items-center gap-3">
         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[11px] font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 24/7 Live Cab Dispatch
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 24/7 Booking Desk
         </span>
         <span class="hidden sm:inline text-slate-400">Coimbatore Taxi Service • 24/7 Booking Desk</span>
       </div>
@@ -245,7 +245,7 @@ function getFooter() {
             <li><a href="tour-isha-yoga.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>Coimbatore to Isha Yoga Adiyogi</span> <span class="text-amber-400 font-semibold">₹3,000</span></a></li>
             <li><a href="tour-valparai.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>Coimbatore to Valparai 40 Bends</span> <span class="text-amber-400 font-semibold">Tour Package</span></a></li>
             <li><a href="tour-kodaikanal.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>Coimbatore to Kodaikanal</span> <span class="text-amber-400 font-semibold">Tour Package</span></a></li>
-            <li><a href="blog-coimbatore-airport-cjb-taxi-transfer-guide.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>CJB Airport Transfers</span> <span class="text-amber-400 font-semibold">24/7 Pickup</span></a></li>
+            <li><a href="blog-coimbatore-airport-cjb-taxi-transfer-guide.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>CJB Airport Transfers</span> <span class="text-amber-400 font-semibold">Airport Transfers</span></a></li>
             <li><a href="blog-coimbatore-to-bangalore-bengaluru-one-way-drop-taxi-fares-guide.html" class="hover:text-amber-400 transition flex items-center justify-between"><span>Coimbatore to Bangalore Drop</span> <span class="text-amber-400 font-semibold">₹17/km</span></a></li>
           </ul>
         </div>
