@@ -58,7 +58,7 @@ export const TrackBookingModal: React.FC<TrackBookingModalProps> = ({
             <input
               type="text"
               required
-              placeholder="Enter Ref ID (e.g. GTK-90437) or Mobile No..."
+              placeholder="Enter your booking reference or mobile number"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-amber-400 focus:bg-white transition"
@@ -75,7 +75,7 @@ export const TrackBookingModal: React.FC<TrackBookingModalProps> = ({
           {!hasSearched && savedBookings.length > 0 && (
             <div className="space-y-3">
               <span className="text-xs font-black text-slate-900 block uppercase tracking-wider">
-                Your Recent Local Sessions ({savedBookings.length})
+                Requests Saved on This Device ({savedBookings.length})
               </span>
               <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
                 {savedBookings.map((b) => (
@@ -115,8 +115,15 @@ export const TrackBookingModal: React.FC<TrackBookingModalProps> = ({
                         {searchedResult.id}
                       </span>
                     </div>
-                    <span className="bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Confirmed
+                    <span className={`text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 border shadow-sm ${
+                      searchedResult.status === 'pending'
+                        ? 'bg-amber-100 text-amber-900 border-amber-300'
+                        : searchedResult.status === 'completed'
+                        ? 'bg-slate-100 text-slate-800 border-slate-300'
+                        : 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                    }`}>
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      {searchedResult.status === 'pending' ? 'Awaiting Dispatch Confirmation' : searchedResult.status === 'completed' ? 'Completed' : 'Confirmed'}
                     </span>
                   </div>
 
