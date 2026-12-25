@@ -197,11 +197,11 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
           passengers: 4,
           luggage: 3,
           ac: true,
-          ratePerKmOneWay: 26,
+          ratePerKmOneWay: 17,
           ratePerKmRoundTrip: 15,
           minKmOneWay: 130,
           minKmRoundTripPerDay: 250,
-          driverBataPerDay: 300,
+          driverBataPerDay: 500,
           isCustomQuote: false,
         },
         {
@@ -212,11 +212,11 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
           passengers: 6,
           luggage: 4,
           ac: true,
-          ratePerKmOneWay: 28,
-          ratePerKmRoundTrip: 18,
+          ratePerKmOneWay: 20,
+          ratePerKmRoundTrip: 20,
           minKmOneWay: 130,
           minKmRoundTripPerDay: 250,
-          driverBataPerDay: 400,
+          driverBataPerDay: 500,
           isCustomQuote: true,
         },
         {
@@ -227,11 +227,11 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
           passengers: 7,
           luggage: 5,
           ac: true,
-          ratePerKmOneWay: 32,
-          ratePerKmRoundTrip: 20,
+          ratePerKmOneWay: 0,
+          ratePerKmRoundTrip: 0,
           minKmOneWay: 130,
           minKmRoundTripPerDay: 250,
-          driverBataPerDay: 400,
+          driverBataPerDay: 0,
           isCustomQuote: true,
         },
       ];
@@ -257,7 +257,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
           estimatedTolls: 0,
           totalFare: 0,
           isCustomQuote: false,
-          notes: 'Enter both pickup and drop locations to get your instant fare calculation.',
+          notes: 'Enter pickup and drop locations. A fare is shown only when a reliable driving distance is available.',
         };
       }
       if (selectedVehicleId !== 'sedan' && selectedVehicleId !== 'suv') {
@@ -384,14 +384,14 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
         };
       }
       return {
-        chargedKm: calculatedDistanceKm || 20,
+        chargedKm: calculatedDistanceKm,
         ratePerKm: 0,
         baseFare: 0,
         driverBata: 0,
         estimatedTolls: 0,
         totalFare: 0,
         isCustomQuote: false,
-        notes: `Coimbatore Airport Transfer — Prompt Doorstep Pickup across Coimbatore.`,
+        notes: 'Coimbatore Airport transfer: call or WhatsApp for a confirmed fare and pickup time.',
       };
     }
 
