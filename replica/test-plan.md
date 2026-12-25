@@ -9,6 +9,7 @@ Checks:
 - `npx tsx generate-all-pages.js`
 - `node tests/generated-pages.test.mjs`
 - `node tests/fare-distance-guards.test.mjs`
+- `node tests/tariff-booking-consistency.test.mjs`
 - `node tests/conversion-tracking.test.mjs`
 - `npx tsx tests/enquiries-persistence.test.ts`
 - browser JavaScript syntax checks
@@ -16,7 +17,7 @@ Checks:
 - `npx vite build`
 - `node tests/consent-build.test.mjs`
 
-Run `51798945836` completed successfully on commit `c0f255c8189a3c9100f40ef3dd86737f73147a8b`. Later commits added the project-stage documents and further footer/corporate copy updates; those later commits have not yet been covered by a confirmed CI run. A fresh successful validation of the current branch head is required before sign-off.
+Latest branch-only validation must pass after the tariff, generated-page, route, and booking changes. The run is non-deploying and is limited to `replica-skill-improvements`.
 
 ## Manual test matrix — required before DONE
 
@@ -36,4 +37,4 @@ Run `51798945836` completed successfully on commit `c0f255c8189a3c9100f40ef3dd86
 | Consent reject/accept | Android + desktop | Optional Google tags stay blocked until acceptance | Pending |
 | Keyboard and screen reader | Desktop | Controls have labels, focus states, and usable order | Pending |
 
-Hourly rental cases are blocked until the owner confirms the current rate tiers and extra-kilometre policy. Do not silently choose between the calculator and the public rate card.
+Hourly rental manual checks: verify 1–2 hour Sedan calculations (₹375/hour), 10 km included per hour, and ₹20/km for additional distance. Rentals longer than 2 hours must show Call for Quote.
