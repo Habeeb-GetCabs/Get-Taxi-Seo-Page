@@ -106,12 +106,12 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Get Taxi Kovai Tariff Desk',
     image: '/images/blog/one-way-drop-taxi-savings.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80',
-    tags: ['One Way Drop Taxi', 'Coimbatore Taxi Rates', 'Save 50%', 'Get Taxi Kovai'],
+    tags: ['One Way Drop Taxi', 'Coimbatore Taxi Rates', 'Outstation Fare Guide', 'Get Taxi Kovai'],
     excerpt: 'Understand how one-way drop taxi billing works with Get Taxi Kovai. Compare the Sedan and SUV rates, 130 km minimum, ₹500 driver bata, and toll/permit exclusions with round-trip pricing.'
     content: [
       'Traditionally, outstation taxi operators charged passengers double distance fees—forcing travelers to pay for the return journey even if they only needed a one-way drop.',
       'Get Taxi Kovai offers one-way outstation quotes at Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata. A minimum 130 km is billable; tolls and applicable permits are extra.',
-      'Example Savings Calculation: If you travel one-way from Coimbatore to Chennai (approx 500 km), traditional taxis charge for 1,000 km (round trip). With Get Taxi Kovai, you pay strictly for the one-way distance traveled, saving up to 50% of your total travel expense!',
+      'Example Savings Calculation: If you travel one-way from Coimbatore to Chennai (approx 500 km), traditional taxis charge for 1,000 km (round trip). With Get Taxi Kovai, you pay strictly for the one-way distance traveled, avoiding a return-distance charge under the one-way tariff. The final saving depends on the route and vehicle.',
       'Whether heading to Bangalore, Salem, Madurai, or Trichy, Get Taxi Kovai offers zero return kilometer charges.',
       'Call or WhatsApp +91 90437 00334 to request a one-way quote. Dispatch will confirm the fare and vehicle availability.'
     ]
@@ -272,8 +272,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'The NH544 six-lane highway connects Coimbatore to Erode (Yellow City/Turmeric City) and Salem (Steel City). This corridor handles immense daily business traffic for textiles, steel works, agriculture, and educational institutions.',
       'Distance & Travel Time: Coimbatore to Erode is ~100 km (2 hours drive via Avinashi & Perundurai), while Salem is ~165 km (3 hours drive).',
       'One-Way Drop vs. Bus Commute: Taking a private Get Taxi Kovai cab offers luggage space, doorstep pickup from your hotel or home in Kovai, direct drop at Erode Railway Station or Salem Steel Plant, and zero stress.',
-      'Transparent Fare Breakdown: One-way drop at Sedan ₹17/km, SUV ₹20/km, or SUV ₹20/km + ₹500 driver bata (minimum 130 km billable distance; tolls & permits extra). Round trip at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km.',
-      'Call +91 90437 00334 for instant 24/7 Erode and Salem cab reservations.'
+      'Transparent Fare Breakdown: One-way drop at Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata (minimum 130 km billable distance; tolls & permits extra). Round trip at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km.',
+      'Call +91 90437 00334 to request an Erode or Salem cab. Dispatch will confirm availability and pickup timing.'
     ]
   },
   {
@@ -387,11 +387,11 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/coimbatore-to-bangalore-highway.webp',
     fallbackImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Vidhana_Soudha_Bangalore.jpg/800px-Vidhana_Soudha_Bangalore.jpg',
     tags: ['Coimbatore to Bangalore Taxi', 'Bengaluru Drop Cab', 'NH44 Highway Taxi', 'Zero Return Fare', 'Get Taxi Kovai'],
-    excerpt: 'Travel comfortably from Coimbatore to Bangalore (360 km) via Salem & Hosur with Sedan ₹17/km, SUV ₹20/km, or SUV ₹20/km one-way drop taxis and zero return charges.',
+    excerpt: 'Travel comfortably from Coimbatore to Bangalore (360 km) via Salem & Hosur with Sedan ₹17/km or SUV ₹20/km one-way drop taxis, plus ₹500 driver bata and no return-distance charge.',
     content: [
       'The 360 km journey from Coimbatore to Bengaluru via Salem, Dharmapuri, and Hosur along the NH44 expressway is one of South India’s smoothest highway routes (~6 to 7 hours drive time).',
       'Whether heading to Kempegowda International Airport (BLR), Electronic City, Whitefield, or Koramangala, private taxi drops eliminate bus transfer hassles.',
-      'Cost Advantage: Traditional taxis charge for 720 km (round trip). With Get Taxi Kovai One-Way Drop Taxi, you pay strictly for the 360 km traveled at Sedan ₹17/km, SUV ₹20/km, or SUV ₹20/km + ₹500 driver bata (toll and permit charges extra).',
+      'Cost Advantage: Traditional taxis charge for 720 km (round trip). With Get Taxi Kovai One-Way Drop Taxi, you pay strictly for the 360 km traveled at Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata (toll and permit charges extra).',
       'Vehicle categories may include Hatchbacks, Sedans, 6-Seater SUVs and 7-Seater Innova Crysta, subject to availability. Ask dispatch to confirm the suitable vehicle for your route.',
       'Book your Bangalore drop taxi by calling +91 90437 00334!'
     ]
@@ -446,12 +446,12 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Get Taxi Kovai Tariff Desk',
     image: '/images/blog/chennai-central-highway-drop.webp',
     fallbackImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Chennai_Central_Railway_Station_building.jpg/800px-Chennai_Central_Railway_Station_building.jpg',
-    tags: ['Coimbatore to Chennai Taxi', 'Chennai One Way Drop', 'Save 50% Fare', 'Get Taxi Kovai'],
+    tags: ['Coimbatore to Chennai Taxi', 'Chennai One Way Drop', 'One-Way Fare Guide', 'Get Taxi Kovai'],
     excerpt: 'Detailed cost breakdown for traveling from Coimbatore to Chennai (500 km) via Salem and Ulundurpet with Get Taxi Kovai One-Way Drops.',
     content: [
       'Traveling the 500 km distance between Coimbatore and Chennai takes approximately 8 to 9 hours along the smooth NH544 and NH38 National Highways.',
       'Why Choose a One-Way Taxi over Flights or Trains? When traveling with family or heavy luggage, last-minute flight tickets can cost over ₹15,000. Trains are frequently sold out weeks in advance.',
-      'Get Taxi Kovai One-Way Drop Rates: Sedan ₹17/km, SUV ₹20/km, and SUV ₹20/km + ₹500 driver bata (minimum 130 km billable distance; toll and permit charges extra) for the ENTIRE vehicle.',
+      'Get Taxi Kovai One-Way Drop Rates: Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata (minimum 130 km billable distance; toll and permit charges extra).',
       'Doorstep pickup from your home in Kovai directly to Chennai Central, Airport, OMR, or ECR without changing transport.',
       'Book your Chennai highway cab by calling +91 90437 00334!'
     ]
@@ -539,7 +539,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Architectural Wonders of Tanjore Big Temple: The temple features a towering 216-foot Vimana tower capped by a massive 80-ton single stone granite Kumbam, a colossal 20-ton monolithic Nandi bull statue carved from a single rock, and vibrant Chola fresco paintings.',
       'Other Tanjore Attractions: Combine your temple visit with the Thanjavur Maratha Palace, Saraswathi Mahal Library (one of Asia’s oldest manuscript libraries), and the Tanjore Art Gallery featuring ancient Chola bronze sculptures.',
       'Distance & Route: The drive from Coimbatore to Thanjavur takes ~4.5 hours via Karur and Trichy. You can also visit Srirangam Ranganathaswamy Temple en-route near Trichy.',
-      'Get Taxi Kovai Taxi Tariff: Travel in supreme comfort with one-way drop at Sedan ₹17/km or SUV ₹20/km + ₹500 batta (min 130 km) or round-trip at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km with courteous drivers who wait until your darshan is complete.',
+      'Get Taxi Kovai Taxi Tariff: Travel in supreme comfort with one-way drop at Sedan ₹17/km or SUV ₹20/km + ₹500 batta (min 130 km) or round-trip at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km and coordinate any waiting arrangements with dispatch in advance.',
       'Book your Tanjore Big Temple cab today by calling +91 90437 00334!'
     ]
   }
