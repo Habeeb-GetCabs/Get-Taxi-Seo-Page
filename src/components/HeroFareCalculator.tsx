@@ -145,6 +145,11 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
 
     const matchedCard = FIXED_ROUTE_CARDS.find((card) => {
       const routeLower = card.route.toLowerCase();
+      if (routeLower.startsWith('airport to ')) {
+        return (pickupLower.includes('airport') || pickupLower.includes('cjb')) &&
+          dropLower.includes(routeLower.replace('airport to ', ''));
+      }
+      if (routeLower.includes('airport')) return false;
       const parts = routeLower.split(/[/,]/).map((p) => p.trim());
       return parts.some((p) => p.length > 2 && dropLower.includes(p));
     });
