@@ -283,16 +283,16 @@ export const TariffTable: React.FC = () => {
 
                         {activeTab === 'one-way' && (
                           <>
-                            <td className="p-4 font-bold text-slate-950">₹{v.ratePerKmOneWay}/km + ₹500 bata</td>
-                            <td className="p-4 font-medium text-slate-700">{v.minKmOneWay} KM minimum</td>
-                            <td className="p-4 font-medium text-slate-600">₹{v.driverBataPerDay}</td>
+                            <td className="p-4 font-bold text-slate-950">{v.id === 'sedan' ? '₹17/km + ₹500 bata' : v.id === 'suv' ? '₹20/km + ₹500 bata' : 'Call for confirmed quote'}</td>
+                            <td className="p-4 font-medium text-slate-700">{v.id === 'sedan' || v.id === 'suv' ? '130 KM minimum' : 'As per quote'}</td>
+                            <td className="p-4 font-medium text-slate-600">{v.id === 'sedan' || v.id === 'suv' ? '₹500' : 'Confirm with dispatch'}</td>
                           </>
                         )}
 
                         {activeTab === 'round-trip' && (
                           <>
-                            <td className="p-4 font-bold text-slate-950">₹500 base + ₹{v.ratePerKmRoundTrip}/km</td>
-                            <td className="p-4 font-medium text-slate-700">{v.minKmRoundTripPerDay} KM/day</td>
+                            <td className="p-4 font-bold text-slate-950">{v.id === 'sedan' ? '₹500 base + ₹15/km' : v.id === 'suv' ? '₹500 base + ₹20/km' : 'Call for confirmed quote'}</td>
+                            <td className="p-4 font-medium text-slate-700">{v.id === 'sedan' || v.id === 'suv' ? '250 KM/day minimum' : 'As per quote'}</td>
                             <td className="p-4 font-medium text-slate-600">Tolls / permits extra</td>
                           </>
                         )}
