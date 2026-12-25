@@ -1,0 +1,33 @@
+{
+  "brand": "Get Taxi Kovai",
+  "source": "Existing repository styles; verify against current approved logo and production screenshots before final sign-off.",
+  "colors": {
+    "brandPrimary": "#FACC15",
+    "brandPrimaryHover": "#FDE047",
+    "navy": "#0A1124",
+    "deepNavy": "#060B16",
+    "slate900": "#0F172A",
+    "slate700": "#334155",
+    "slate100": "#F1F5F9",
+    "white": "#FFFFFF",
+    "success": "#059669",
+    "danger": "#DC2626"
+  },
+  "typography": {
+    "display": "Outfit",
+    "body": "Plus Jakarta Sans",
+    "fallback": "system-ui, sans-serif"
+  },
+  "layout": {
+    "contentMaxWidth": "80rem",
+    "cardRadius": "1rem",
+    "largeCardRadius": "1.5rem",
+    "baseSpacing": "4px"
+  },
+  "principles": [
+    "Yellow is the primary action colour; navy and slate provide contrast.",
+    "Keep phone and WhatsApp actions obvious on mobile.",
+    "Use original, licensed, or brand-safe images only.",
+    "Do not use competitor names, logos, or identifiable competitor vehicles."
+  ]
+}
