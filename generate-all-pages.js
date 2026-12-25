@@ -96,7 +96,7 @@ function generateHomePage() {
           </h1>
 
           <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-            Experience reliable, transparent taxi travel with Coimbatore’s premier call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Rentals (from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs)). local and outstation travellers, verified drivers, and zero hidden charges.
+            Experience reliable, transparent taxi travel with Coimbatore’s premier call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Rentals (from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs)). local and outstation travellers, professional drivers, and clear fare rules.
             <span class="block text-xs text-slate-400 mt-1">*Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.</span>
           </p>
 
