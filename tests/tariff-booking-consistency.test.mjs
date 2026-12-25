@@ -13,6 +13,7 @@ const history = read("src/components/TrackBookingModal.tsx");
 const app = read("src/App.tsx");
 const matrix = read("src/components/DistanceMatrix.tsx");
 const fleet = read("src/components/FleetShowcase.tsx");
+const tariffTable = read("src/components/TariffTable.tsx");
 
 const generators = [homeGenerator, discoveryGenerator, legalGenerator, staticBuilder].join("\n");
 assert.doesNotMatch(generators, /₹16\/km|₹25\/km \+ ₹500|₹350\/hour|₹300\/hour|₹1,450|₹2,850|₹4,250/, "Generated source must not advertise outdated or unapproved tariffs");
@@ -25,7 +26,10 @@ assert.match(hero, /const extraKm = Math\.max\(0, actualKm - includedKm\);/, "Ho
 assert.match(hero, /₹20\/km/, "Hourly calculator should disclose the approved extra-distance rate");
 assert.match(hero, /isAirportPickup/, "Fixed-route matching must distinguish airport pickups from city pickups");
 
-assert.doesNotMatch(booking, /Fast 10-Min Doorstep Pickup|Free Cancellation Anytime/, "Booking message must not promise unsupported pickup or cancellation terms");
+assert.doesNotMatch(booking, /Fast 10-Min Doorstep Pickup|Free Cancellation Anytime|Prompt 10-min doorstep pickup/, "Booking message must not promise unsupported pickup or cancellation terms");
+assert.match(booking, /Save Booking Request/, "Local-only form must not claim that the taxi booking is confirmed");
+assert.doesNotMatch(booking, /Confirm Cab Booking Now/, "Local-only form must not use a confirmation CTA before dispatch accepts the request");
+assert.match(tariffTable, /Additional Charges/, "Round-trip table must not label tolls/permits as driver bata");
 assert.match(booking, /not reached dispatch yet/, "Booking modal must disclose that local requests have not reached dispatch");
 assert.match(history, /Request Saved on This Device/, "Booking history must not imply live dispatch status");
 assert.doesNotMatch(app, /distanceFromCbeKm : 100/, "Quick booking must not invent a 100 km fallback");
