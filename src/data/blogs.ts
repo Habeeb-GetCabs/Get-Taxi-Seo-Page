@@ -53,7 +53,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Impressed by the lush eucalyptus forests, crisp mountain air, and rolling green meadows, Sullivan recognized the immense potential of the region as a sanatorium for soldiers suffering from tropical heat illnesses.',
       'In 1822, Sullivan purchased land from the Toda tribe and built the very first European residence in Ooty, named "Stone House" (known locally as Kal Bangala). He also commissioned the construction of a road from Mettupalayam up through the steep mountain passes, connecting Coimbatore directly to the hill kingdom.',
       'Sullivan went on to develop the iconic Ooty Lake between 1823 and 1825 by damming mountain streams, turning Ooty into the summer capital of the Madras Presidency.',
-      'Today, driving from Coimbatore to Ooty via Mettupalayam and Coonoor remains one of South India’s most scenic road trips. Book Get Taxi Kovai (+91 90437 00334) for a comfortable one-way drop from ₹17/km (Sedan, min 130 km + ₹500 batta) or round-trip at Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km with expert Nilgiri mountain drivers!'
+      'Today, driving from Coimbatore to Ooty via Mettupalayam and Coonoor remains one of South India’s most scenic road trips. Book Get Taxi Kovai (+91 90437 00334) for a comfortable one-way drop from ₹17/km (Sedan, min 130 km + ₹500 batta) or round-trip at Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km with pickup timing and vehicle availability confirmed by dispatch.'
     ]
   },
   {
@@ -87,18 +87,18 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/valparai-tea-estate-hairpins.webp',
     fallbackImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Valparai_tea_estates.jpg/800px-Valparai_tea_estates.jpg',
     tags: ['Valparai', '40 Hairpin Bends', 'Aliyar Dam', 'Anamalai Tiger Reserve', 'Get Taxi Kovai'],
-    excerpt: 'Plan your epic drive through Pollachi, Aliyar Dam, and the 40 hairpin bends of Valparai with Get Taxi Kovai’s experienced mountain drivers.',
+    excerpt: 'Plan your epic drive through Pollachi, Aliyar Dam, and the 40 hairpin bends of Valparai with Get Taxi Kovai for a vehicle quote and dispatch-confirmed pickup.',
     content: [
       'Nestled at an elevation of 3,500 feet in the Anamalai Hills, Valparai is a pristine hill station surrounded by sprawling emerald tea gardens and dense tropical rainforests.',
       'The highlight of the drive from Coimbatore to Valparai (105 km) is ascending the legendary 40 Hairpin Bends starting after the Aliyar Dam checkpoint. Each hairpin bend presents breathtaking panoramic views of the Aliyar reservoir below.',
       'Valparai is famous for wildlife sightings including Nilgiri Tahr, Lion-tailed Macaques, Asian Elephants, and Great Indian Hornbills.',
-      'Why book Get Taxi Kovai for Valparai? Navigating 40 continuous hairpin bends requires skilled, calm driver reflexes. Get Taxi Kovai provides top-maintained SUVs (Ertiga & Innova Crysta) with seasoned hill drivers at Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km for outstation round trips.',
+      'Why book Get Taxi Kovai for Valparai? The route includes a long hill ascent and 40 hairpin bends. Ask dispatch to confirm a suitable vehicle and driver for your travel date. Published round-trip rates are Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km, with a 250 km/day minimum; tolls and permits are extra.',
       'Reserve your Valparai cab today by calling +91 90437 00334!'
     ]
   },
   {
     id: 'blog-5',
-    title: 'One-Way Drop Taxi vs. Round Trip: Why You Save 50% on Outstation Travel',
+    title: 'One-Way Drop Taxi vs. Round Trip: How Outstation Fares Are Calculated',
     slug: 'one-way-drop-taxi-vs-round-trip-savings-coimbatore',
     category: 'Taxi Pricing Guide',
     readTime: '4 min read',
@@ -107,13 +107,13 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/one-way-drop-taxi-savings.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80',
     tags: ['One Way Drop Taxi', 'Coimbatore Taxi Rates', 'Save 50%', 'Get Taxi Kovai'],
-    excerpt: 'Understand how one-way drop taxi billing works with Get Taxi Kovai. Learn why paying Sedan ₹17/km (SUV ₹20/km, SUV ₹20/km) + ₹500 driver bata without return charges saves you thousands compared to traditional cab operators.',
+    excerpt: 'Understand how one-way drop taxi billing works with Get Taxi Kovai. Compare the Sedan and SUV rates, 130 km minimum, ₹500 driver bata, and toll/permit exclusions with round-trip pricing.'
     content: [
       'Traditionally, outstation taxi operators charged passengers double distance fees—forcing travelers to pay for the return journey even if they only needed a one-way drop.',
-      'Get Taxi Kovai revolutionized outstation taxi booking in Coimbatore by introducing One-Way Drop Taxi services at transparent rates: Sedan ₹17 per km, SUV ₹20 per km, and SUV ₹20 per km + ₹500 driver bata (minimum 130 km billable distance; toll and permit charges extra).',
+      'Get Taxi Kovai offers one-way outstation quotes at Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata. A minimum 130 km is billable; tolls and applicable permits are extra.',
       'Example Savings Calculation: If you travel one-way from Coimbatore to Chennai (approx 500 km), traditional taxis charge for 1,000 km (round trip). With Get Taxi Kovai, you pay strictly for the one-way distance traveled, saving up to 50% of your total travel expense!',
       'Whether heading to Bangalore, Salem, Madurai, or Trichy, Get Taxi Kovai offers zero return kilometer charges.',
-      'Call or WhatsApp +91 90437 00334 to get your instant one-way quote!'
+      'Call or WhatsApp +91 90437 00334 to request a one-way quote. Dispatch will confirm the fare and vehicle availability.'
     ]
   },
   {
@@ -247,13 +247,13 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/nilgiri-mountain-railway-toy-train.webp',
     fallbackImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Nilgiri_Mountain_Railway_Steam_Locomotive.jpg/800px-Nilgiri_Mountain_Railway_Steam_Locomotive.jpg',
     tags: ['Mettupalayam Taxi', 'Toy Train Cab', 'Nilgiri Mountain Railway', 'Black Thunder Cab', 'Get Taxi Kovai'],
-    excerpt: 'Catch the early morning UNESCO Nilgiri Mountain Railway Toy Train at Mettupalayam with prompt on-time doorstep taxi pickups from Coimbatore.',
+    excerpt: 'Catch the early morning UNESCO Nilgiri Mountain Railway Toy Train at Mettupalayam with scheduled taxi pickups from Coimbatore, with timing confirmed by dispatch.',
     content: [
       'Mettupalayam is the gateway town situated at the foot of the Nilgiri hills, 35 km north of Coimbatore. It is famous for being the starting point of the UNESCO World Heritage Nilgiri Mountain Railway (NMR) Toy Train that departs daily at 7:10 AM for Ooty.',
       'Because the NMR train departs early in the morning, travelers arriving at Coimbatore Junction Railway Station or Airport need a bulletproof, 100% reliable 5:30 AM taxi pickup to ensure they never miss their train.',
       'Additionally, Mettupalayam houses popular attractions like Black Thunder Water Theme Park and the scenic Vanabhadrakali Amman Temple along the Bhavani River.',
       'Get Taxi Kovai Fare Transparency: Point-to-point transfers from Kovai to Mettupalayam take under 50 minutes (Fixed Route Fare ₹1,400, or One-Way Drop from ₹17/km Sedan with 130 km minimum billable distance + ₹500 batta).',
-      'Book your prompt early morning Mettupalayam cab by calling +91 90437 00334!'
+      'Request an early-morning Mettupalayam cab by calling +91 90437 00334 and confirm the pickup time with dispatch.'
     ]
   },
   {
@@ -293,7 +293,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'The water of Siruvani is globally famous for its incredible taste and mineral purity, scientifically recognized as the world’s second tastiest water after Switzerland’s Nile river source.',
       'The drive leads through lush forest checkposts managed by the Tamil Nadu Forest Department, surrounded by bamboo groves and cool mountain breezes.',
       'Day Trip Recommendations: Combine Siruvani with Sadivayal forest checkpost and Karunya Nagar. Forest department buses carry tourists from the gate to the waterfalls.',
-      'Get Taxi Kovai provides comfortable hourly rental packages (1–2 hours ₹375/hour; 3–4 hours ₹350/hour; 5–12 hours ₹300/hour. Includes 10 free km/hour; extra km ₹20/km) or customized round-trip taxi drops. Book now at +91 90437 00334!'
+      'Get Taxi Kovai offers Sedan hourly rentals for 1–2 hours at ₹375/hour, with 10 km included per hour and ₹20/km for additional distance. Rentals longer than 2 hours require a confirmed quote. Call +91 90437 00334.'
     ]
   },
   {
@@ -312,7 +312,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Munnar, Kerala’s premier hill station, is located 160 km southwest of Coimbatore. The route takes travelers through Pollachi, Udumalpet, Chinnar Wildlife Sanctuary, and Marayoor sandal forests.',
       'Route Highlights: Driving through Chinnar Wildlife Sanctuary offers chances to spot wild elephants, spotted deer, and star tortoises along the highway.',
       'Munnar Attractions: Eravikulam National Park (home to Nilgiri Tahr), Tea Museum, Mattupetty Dam, Kundala Lake, and Top Station.',
-      'Why Book Get Taxi Kovai for Munnar? Interstate permits (Tamil Nadu to Kerala), expert mountain drivers, clean AC Ertiga/Innova Crysta, and transparent round-trip billing at Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km.',
+      'For a Munnar journey, ask dispatch to confirm vehicle availability, applicable interstate permits and the final route quote. Published round-trip rates are Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km, with a 250 km/day minimum; tolls and permits are extra.',
       'Call +91 90437 00334 to reserve your Coimbatore-Munnar holiday cab!'
     ]
   },
@@ -332,7 +332,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Coimbatore has rapidly emerged as Tamil Nadu’s second largest IT and tech hub. The Saravanampatti-Keeranatham corridor (CHIL SEZ) and Peelamedu (TIDEL Park Coimbatore) house top multinational tech companies.',
       'For IT professionals, client delegates, and corporate teams, reliable doorstep transit is vital during peak morning shifts and late-night office drops.',
       'Get Taxi Kovai Corporate Offerings: Flexible daily rides starting at base ₹80 + ₹28/km, or custom monthly corporate accounts with itemized GST invoices.',
-      'Clean sanitized cars, GPS tracking, and polite professional drivers who arrive 5 minutes before scheduled pickup.',
+      'Ask dispatch to confirm the pickup time, vehicle details and any corporate travel requirements before the scheduled journey.',
       'Contact Get Taxi Kovai Corporate Desk at +91 90437 00334 to set up your hassle-free IT commute!'
     ]
   },
@@ -347,12 +347,12 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/late-night-24-7-taxi-coimbatore.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80',
     tags: ['Night Taxi Coimbatore', '24/7 Cab Service', 'Midnight Airport Drop', 'Zero Surge', 'Get Taxi Kovai'],
-    excerpt: 'Arriving in Kovai at 2 AM? Count on Get Taxi Kovai for safe, verified 24/7 midnight pickups across Coimbatore with zero surge pricing.',
+    excerpt: 'Arriving in Kovai late at night? Contact Get Taxi Kovai to check taxi availability for your pickup area and travel time. Dispatch confirms each request.',
     content: [
       'Finding a safe and fairly priced cab at 2 AM or 4 AM in Coimbatore can be stressful. App-based aggregators often slap 2x to 3x surge multipliers or leave passengers stranded with sudden driver cancellations.',
       'Get Taxi Kovai provides 24/7 365-day midnight taxi availability across Coimbatore Junction, Peelamedu Airport, Singanallur, Ukkadam, and Gandhipuram.',
       'Zero Surge Pricing: Unlike ride-hailing apps, Get Taxi Kovai charges fixed, transparent rates regardless of weather, flight delays, or peak midnight hours.',
-      'Safety First: All Get Taxi Kovai vehicles are equipped with active GPS tracking and verified local drivers who undergo background checks.',
+      'Before the trip, confirm the driver and vehicle details with dispatch and share your travel plan with someone you trust.',
       'Save our 24/7 emergency hotline on your phone: +91 90437 00334!'
     ]
   },
@@ -392,7 +392,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'The 360 km journey from Coimbatore to Bengaluru via Salem, Dharmapuri, and Hosur along the NH44 expressway is one of South India’s smoothest highway routes (~6 to 7 hours drive time).',
       'Whether heading to Kempegowda International Airport (BLR), Electronic City, Whitefield, or Koramangala, private taxi drops eliminate bus transfer hassles.',
       'Cost Advantage: Traditional taxis charge for 720 km (round trip). With Get Taxi Kovai One-Way Drop Taxi, you pay strictly for the 360 km traveled at Sedan ₹17/km, SUV ₹20/km, or SUV ₹20/km + ₹500 driver bata (toll and permit charges extra).',
-      'Vehicles Available: Comfortable Hatchbacks, Sedan (Swift Dzire, Etios), 6-Seater Ertiga, and Luxury 7-Seater Innova Crysta with experienced highway captains.',
+      'Vehicle categories may include Hatchbacks, Sedans, 6-Seater SUVs and 7-Seater Innova Crysta, subject to availability. Ask dispatch to confirm the suitable vehicle for your route.',
       'Book your Bangalore drop taxi by calling +91 90437 00334!'
     ]
   },
@@ -433,7 +433,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Residents often struggle with auto-rickshaws refusing rides or overcharging for suburban trips.',
       'Get Taxi Kovai extends full 24/7 suburban coverage with zero extra pickup location fees.',
       'Whether visiting the famous 6-foot Eachanari Vinayagar Temple or catching a train from Podanur Junction, enjoy transparent base fare ₹80 + ₹28/km rides.',
-      'Call +91 90437 00334 for quick suburban cab pickup within 10-15 minutes!'
+      'Call +91 90437 00334 to request a suburban pickup. Dispatch will confirm the available pickup time.'
     ]
   },
   {
@@ -472,7 +472,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Located at an altitude of 6,000 feet, Coonoor is the second largest hill station in the Nilgiri hills, situated 68 km north of Coimbatore (~2.5 hours drive via Mettupalayam).',
       'Unlike bustling Ooty, Coonoor offers a serene, unhurried atmosphere amidst sprawling green tea estates.',
       'Must-Visit Attractions: Sim’s Park (12-hectare botanical garden with rare plant species), Lamb’s Rock (panoramic views of Coimbatore plains), Dolphin’s Nose viewpoint, and tea tasting at Highfield Tea Factory.',
-      'Get Taxi Kovai Offer: Hire an outstation round-trip cab at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km with expert mountain drivers experienced in navigating Coonoor’s winding roads.',
+      'Get Taxi Kovai offers outstation round-trip estimates at Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km, with a 250 km/day minimum. Ask dispatch to confirm vehicle availability and any route-specific requirements.',
       'Call +91 90437 00334 to reserve your Coonoor day tour!'
     ]
   },
@@ -498,7 +498,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 'blog-25',
-    title: 'Why Get Taxi Kovai is a Top-Rated Call Taxi in Coimbatore: 10 Key Reasons',
+    title: 'Get Taxi Kovai: 10 Practical Details to Check Before Requesting a Taxi in Coimbatore',
     slug: 'why-get-taxi-kovai-is-rated-1-call-taxi-coimbatore-10-reasons',
     category: 'Taxi Pricing Guide',
     readTime: '4 min read',
@@ -507,18 +507,18 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/why-get-taxi-kovai-top-rated.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80',
     tags: ['Top Taxi Coimbatore', 'Top Rated Taxi', 'Get Taxi Kovai +91 90437 00334', 'No Hidden Fees'],
-    excerpt: 'Discover why over 50,000 passengers trust Get Taxi Kovai as the most transparent, affordable, and reliable taxi service in Coimbatore.',
+    excerpt: 'Review the published fare rules, vehicle options, booking channels and dispatch-confirmed pickup process before requesting a Coimbatore taxi.'
     content: [
-      '1. Unbeatable Transparent Pricing: Local Sedan rides start at Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km; One-Way Outstation drops at Sedan ₹17/km, SUV ₹20/km, SUV ₹20/km (+ ₹500 driver bata, min 130 km); Round Trips: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Local fares: Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km, plus ₹150 when distance exceeds 25 km.',
+      '1. Transparent Pricing: Local Sedan rides are ₹80 base + ₹28/km; SUV rides are ₹100 base + ₹45/km. Add ₹150 when a local ride exceeds 25 km. One-way outstation rates are Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata and a 130 km minimum. Round trips are Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km, with a 250 km/day minimum. Tolls and applicable permits are extra.',
       '2. Zero Return Kilometer Fee: Save up to 50% on outstation drop journeys across Tamil Nadu, Karnataka, and Kerala.',
-      '3. Hourly Rental Tariff Rule: 1–2 hours ₹375/hour; 3–4 hours ₹350/hour; 5–12 hours ₹300/hour. Includes 10 free km/hour; extra km ₹20/km.',
+      '3. Hourly Rental: Sedan 1–2 hours ₹375/hour, with 10 km included per hour and ₹20/km for additional distance. Rentals longer than 2 hours require a confirmed quote.',
       '4. Ooty fares are calculated using the applicable one-way or multi-day tariff.',
       '5. 24/7 Hotline +91 90437 00334: Speak directly with friendly local dispatchers anytime day or night.',
-      '6. Instant Doorstep Pickup in 5-15 Minutes across Gandhipuram, Peelamedu, RS Puram, Saravanampatti, and Kovai suburbs.',
-      '7. Expert Nilgiri Mountain Drivers: Seasoned captains skilled in handling 40 hairpin bends to Valparai and steep ghat roads to Ooty/Kodaikanal.',
-      '8. Clean, Sanitized AC Fleet: Well-maintained Hatchbacks, Executive Sedans, 6-Seater Ertigas, Premium Innova Crystas, and 14-Seater Tempo Travellers.',
-      '9. Flight & Train Tracking: Automated flight monitoring for seamless airport pickups.',
-      '10. Trusted by 50,000+ Happy Riders with a 4.9-star rating!',
+      '6. Dispatch-Confirmed Pickup: Pickup timing depends on the area, traffic and available vehicles; confirm the time with dispatch.',
+      '7. Hill-Route Planning: Ask dispatch to confirm vehicle suitability and availability for hill routes such as Valparai, Ooty and Kodaikanal.',
+      '8. Vehicle Options: Air-conditioned vehicle categories include Hatchbacks, Sedans, 6-Seater SUVs, Innova Crysta and Tempo Traveller, subject to availability.',
+      '9. Airport and Station Requests: Share your flight or train details with dispatch and confirm the pickup arrangements.',
+      '10. Customer Feedback: Read the latest customer reviews on the Get Taxi Kovai Google Business Profile.',
       'Experience the difference today by calling or messaging +91 90437 00334.'
     ]
   },
