@@ -876,7 +876,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                     className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 px-4 rounded-xl flex items-center justify-center gap-1.5 transition text-center"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
-                    <span>Book Instantly via WhatsApp</span>
+                    <span>Send Booking Request via WhatsApp</span>
                   </a>
 
                   <p className="text-[11px] text-center text-slate-400">
@@ -899,7 +899,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Free Cancellation Anytime</span>
+              <span>Cancellation Terms Shared at Booking</span>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
