@@ -70,7 +70,7 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
   }, []);
 
   // Helper fallback for distance calculation if Google API key is placeholder or unconfigured
-  const getFallbackDistance = (origin: string, destination: string): number => {
+  const getFallbackDistance = (origin: string, destination: string): number | null => {
     const o = origin.toLowerCase();
     const d = destination.toLowerCase();
     const fixedRoute = findFixedRoute(origin, destination);
@@ -91,8 +91,8 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
     if ((o.includes('coimbatore') && d.includes('madurai')) || (o.includes('madurai') && d.includes('coimbatore'))) return 215;
     if ((o.includes('coimbatore') && d.includes('mysore')) || (o.includes('mysore') && d.includes('coimbatore'))) return 205;
 
-    // Default estimate if unknown
-    return 130;
+    // Never invent a distance for an unknown route.
+    return null;
   };
 
   const findFixedRoute = (origin: string, destination: string) => {
@@ -180,8 +180,15 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
             setFareType(quote.fareType);
             setFareNote(quote.note);
           } else {
-            // Fallback if API key is invalid placeholder or address not found via matrix
+            // Use only a known-route fallback; never invent a default distance.
             const km = getFallbackDistance(pickupLocation, dropLocation);
+            if (km === null) {
+              setDistanceKm(null);
+              setEstimatedFare(null);
+              setFareNote('A reliable driving distance could not be verified for this route.');
+              setErrorMsg('Google Maps could not calculate this route. Please try again, enter a known route, or call us for a confirmed quote.');
+              return;
+            }
             setDistanceKm(km);
             const quote = getQuote(pickupLocation, dropLocation, km);
             setEstimatedFare(quote.totalFare);
@@ -195,6 +202,13 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
       setTimeout(() => {
         setLoading(false);
         const km = getFallbackDistance(pickupLocation, dropLocation);
+        if (km === null) {
+          setDistanceKm(null);
+          setEstimatedFare(null);
+          setFareNote('A reliable driving distance could not be verified for this route.');
+          setErrorMsg('Google Maps is unavailable and this route has no verified fallback distance. Please call us for a confirmed quote.');
+          return;
+        }
         setDistanceKm(km);
         const quote = getQuote(pickupLocation, dropLocation, km);
         setEstimatedFare(quote.totalFare);
@@ -220,7 +234,7 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
             Fare Estimator
           </h2>
           <p className="text-slate-600 text-sm font-medium">
-            Enter your pickup and drop locations to get an instant estimated fare powered by Google Maps.
+            Google Maps driving distance is used when available. For unknown routes, we will not guess a distance or display an unreliable fare.
           </p>
         </div>
 
