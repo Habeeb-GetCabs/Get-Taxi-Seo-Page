@@ -2,7 +2,7 @@
 
 | ID | Severity | Finding | Status | Evidence / action |
 |---|---|---|---|---|
-| B01 | High | Hero and Distance Matrix could use generic fallback distances for unknown routes, producing misleading fares. | Fixed in branch code; CI verification pending | Unknown routes no longer receive generic 12/50/100/130 km defaults. City-centre and airport fallbacks are separated; custom KM or a confirmed quote is required when distance is unknown. |
+| B01 | High | Hero and Distance Matrix could use generic fallback distances for unknown routes, producing misleading fares. | Fixed; latest branch CI passed | Unknown routes no longer receive generic 12/50/100/130 km defaults. City-centre and airport fallbacks are separated; custom KM or a confirmed quote is required when distance is unknown. |
 | B02 | High | Vehicle cards could show the selected vehicle's fare for other vehicles; round-trip cards used stale rates, bata and estimated tolls. | Fixed in branch code; CI verification pending | Cards show fares only for the selected published Sedan/SUV; other vehicle categories remain quote-only. |
 | B03 | High | Hourly calculator and public rate card disagreed for longer rentals; extra-kilometre calculation was missing. | Resolved conservatively; 3+ hour rates remain quote-only | Calculator and rate card now publish only the confirmed Sedan 1–2 hour rate (₹375/hour), 10 km included per hour, and ₹20/km beyond allowance. Longer rentals require a confirmed quote. |
 | B04 | High | Review section included sample testimonials marked verified despite local-only submissions; structured data advertised unsupported rating/count. | Fixed on branch | Removed sample testimonials and local review form; link to live Google profile; removed aggregate rating markup. |
