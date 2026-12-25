@@ -49,9 +49,9 @@ export function generatePrivacyPage() {
         <h2 class="text-xl font-bold text-slate-950 mb-3">2. How We Use Your Information</h2>
         <p class="mb-3">We use your data solely for operational transportation purposes:</p>
         <ul class="list-disc pl-6 space-y-2 text-slate-700">
-          <li>Dispatching the nearest verified driver to your pickup location within Coimbatore.</li>
-          <li>Sending automated SMS, phone call, or WhatsApp confirmations with driver contact details and vehicle registration numbers.</li>
-          <li>Calculating distance-based transparent fare estimates and issuing digital trip receipts upon journey completion.</li>
+          <li>Reviewing your booking enquiry and coordinating a driver after dispatch accepts the trip.</li>
+          <li>Communicating booking updates through the phone or WhatsApp channel used for your enquiry.</li>
+          <li>Calculating distance-based fare estimates where a route distance is available and helping with fare or receipt enquiries.</li>
           <li>Customer support assistance, lost-and-found inquiries, and post-ride feedback.</li>
         </ul>
       </div>
@@ -59,7 +59,7 @@ export function generatePrivacyPage() {
       <div>
         <h2 class="text-xl font-bold text-slate-950 mb-3">3. Zero Third-Party Data Sharing & Advertising</h2>
         <p class="text-slate-700">
-          Get Taxi Kovai <strong>never sells, rents, leases, or trades</strong> your personal phone numbers or ride history to third-party telemarketers or advertisers. Your phone number is shared strictly with the assigned driver solely for pickup coordination.
+          Get Taxi Kovai <strong>does not sell or rent</strong> your personal phone number or ride history to third-party telemarketers or advertisers. When a booking is accepted, necessary contact and pickup details may be shared with the assigned driver for coordination. If you choose to send details through WhatsApp, that message is also handled by WhatsApp under its own terms.
         </p>
       </div>
 
@@ -143,11 +143,11 @@ export function generateTermsPage() {
         <h2 class="text-xl font-bold text-slate-950 mb-3">1. Scope of Taxi Services</h2>
         <p class="mb-3">Get Taxi Kovai provides on-demand and scheduled passenger vehicle dispatch services including:</p>
         <ul class="list-disc pl-6 space-y-2 text-slate-700">
-          <li><strong>Local City Rides:</strong> Short trips within Coimbatore city limits starting at Base fare ₹80 + ₹28/km (Sedan).</li>
-          <li><strong>Hourly Car Rentals (Sedan):</strong> Chauffeur-driven packages at ₹375 for 1 hour, ₹750 for 2 hours, and ₹350 per additional hour after 2 hours (4 Hours: ₹1,450 | 8 Hours: ₹2,850 | 12 Hours: ₹4,250).</li>
-          <li><strong>Airport Transfers:</strong> 24/7 dedicated terminal drop and pickup at Coimbatore International Airport (CJB) starting at ₹100 base + ₹30/km.</li>
-          <li><strong>One-Way Drop Taxi:</strong> Direct inter-city transfers to Chennai, Bangalore, Salem, Erode, Tiruppur, Madurai, Trichy, etc., billed at Sedan ₹16/km, SUV ₹20/km, and Premium SUV / Creta ₹25/km + ₹500 driver batta (minimum 130 km billable distance; toll and permit charges extra).</li>
-          <li><strong>Outstation Round Trips & Hill Tours:</strong> Comprehensive holiday packages to Ooty, Coonoor, Kodaikanal, Valparai, Munnar, Palani, and Thanjavur at ₹15/km (Sedan) / ₹18/km (SUV) / ₹20/km (Innova Crysta) with daily driver batta (₹400–₹500/day), or Homepage Outstation Estimator at Base ₹300 + ₹30/km + ₹300 driver batta.</li>
+          <li><strong>Local City Rides:</strong> Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km. A ₹150 out-of-city charge applies when a local ride exceeds 25 km.</li>
+          <li><strong>Hourly Car Rentals (Sedan):</strong> ₹375 per hour for 1–2 hours, with 10 km included per hour. Additional distance is ₹20/km. Longer packages must be confirmed with dispatch before booking.</li>
+          <li><strong>Airport Transfers:</strong> Pickup and drop fares are confirmed by dispatch before the booking is accepted.</li>
+          <li><strong>One-Way Drop Taxi:</strong> Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata. Minimum 130 km is billable. Other vehicle categories are quoted separately; tolls and permits are extra.</li>
+          <li><strong>Outstation Round Trips:</strong> Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Minimum 250 km per day applies. Other vehicle categories are quoted separately; tolls and permits are extra.</li>
         </ul>
       </div>
 
@@ -155,21 +155,21 @@ export function generateTermsPage() {
         <h2 class="text-xl font-bold text-slate-950 mb-3">2. Transparent Pricing Disclosures & Tariff Rules</h2>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 mb-4 text-xs sm:text-sm">
           <p><strong>Published Rate Card Standards:</strong></p>
-          <p>• <strong>Round-Trip Cabs:</strong> Sedan ₹15/km | SUV ₹18/km | Innova Crysta ₹20/km. Minimum 250 km billed per calendar day.</p>
-          <p>• <strong>One-Way Drop Cabs:</strong> Sedan ₹16/km | SUV ₹20/km | Premium SUV / Creta ₹25/km + ₹500 Driver Batta. Minimum 130 km billable distance applies. Toll and permit charges are extra.</p>
-          <p>• <strong>Hourly City Rental (Sedan):</strong> 1 Hr: ₹375 | 2 Hrs: ₹750 | 4 Hrs: ₹1,450 | 8 Hrs: ₹2,850 | 12 Hrs: ₹4,250 (+₹350/hr after 2 hours).</p>
+          <p>• <strong>Round-Trip Cabs:</strong> Sedan ₹500 base + ₹15/km | SUV ₹500 base + ₹20/km. Minimum 250 km billed per day. Other vehicle categories: call for a confirmed quote.</p>
+          <p>• <strong>One-Way Drop Cabs:</strong> Sedan ₹17/km | SUV ₹20/km + ₹500 driver bata. Minimum 130 km billable distance applies. Other vehicle categories require a confirmed quote. Tolls and permits are extra.</p>
+          <p>• <strong>Hourly City Rental (Sedan):</strong> ₹375/hour for 1–2 hours, 10 km included per hour, and ₹20/km for additional distance. Confirm the fare for longer bookings with dispatch.</p>
         </div>
         <ul class="list-disc pl-6 space-y-2 text-slate-700">
           <li><strong>Tolls & Permits:</strong> National Highway toll plaza charges, airport parking fees, and state border tourist permit taxes are extra and settled at actuals by the passenger.</li>
-          <li><strong>Driver Batta:</strong> Driver allowance of ₹500 applies to one-way outstation trips across Sedan, SUV, and Premium SUV / Creta categories.</li>
-          <li><strong>Night Driving Allowance:</strong> Applicable night allowance applies for overnight travel between 10:00 PM and 06:00 AM where specified.</li>
+          <li><strong>Driver Bata:</strong> ₹500 applies to published one-way Sedan and SUV fares. Other vehicle categories are quoted separately.</li>
+          <li><strong>Additional Charges:</strong> Any applicable night or special charge must be disclosed in the confirmed quote before the booking is accepted.</li>
         </ul>
       </div>
 
       <div>
-        <h2 class="text-xl font-bold text-slate-950 mb-3">3. Fast 10-Min Doorstep Pickup Terms</h2>
+        <h2 class="text-xl font-bold text-slate-950 mb-3">3. Pickup Timing & Availability</h2>
         <p class="text-slate-700 bg-amber-50/70 border border-amber-300/80 p-4 rounded-xl text-xs sm:text-sm">
-          <strong>* Disclaimer:</strong> Our "Fast 10-Min Doorstep Pickup" service applies to immediate on-demand local dispatch within the <strong>Coimbatore Municipal Corporation boundaries</strong> (Gandhipuram, RS Puram, Town Hall, Peelamedu, Singanallur, Ramanathapuram, Saibaba Colony, etc.), subject to peak traffic congestion, severe monsoon downpours, and live vehicle availability in the sector. For airport departures or early morning trains, we recommend reserving 30 to 60 minutes in advance.
+          Pickup timing is confirmed by dispatch based on the pickup area, traffic conditions, and vehicle availability. For airport departures and scheduled journeys, please book in advance and reconfirm your pickup details.
         </p>
       </div>
 
@@ -242,7 +242,7 @@ export function generateCancellationRefundPage() {
       <!-- Highlight Banner -->
       <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-5 text-slate-900">
         <div class="flex items-center gap-2 text-emerald-800 font-black text-lg mb-1">
-          <span>✓</span> <span>Zero Advance Required • 100% Free Cancellation Anytime</span>
+          <span>✓</span> <span>Zero Advance Required • Cancellation Terms Apply</span>
         </div>
         <p class="text-xs sm:text-sm text-emerald-950">
           At Get Taxi Kovai, we believe in complete customer convenience. Because we do not mandate advance token deposits for standard local and outstation taxi bookings, our passengers enjoy total flexibility if travel plans change.
@@ -262,11 +262,10 @@ export function generateCancellationRefundPage() {
       <div>
         <h2 class="text-xl font-bold text-slate-950 mb-3">2. Refund Processing (When Applicable)</h2>
         <p class="mb-3 text-slate-700">
-          Since 98% of our customers pay after the ride via Cash or UPI, refunds are rarely required. In the rare event an advance deposit was provided for custom luxury fleet rentals (e.g. Wedding Mercedes/BMW or Tempo Traveller group bookings):
+          Standard bookings are paid directly to the driver after the ride. If an advance is collected for a custom or special booking, the applicable refund terms and processing timeline will be confirmed in writing before payment.
         </p>
         <ul class="list-disc pl-6 space-y-2 text-slate-700">
-          <li>If cancelled at least 24 hours before the event, 100% of the advance deposit is refunded within 2 to 4 business days via UPI or original payment mode.</li>
-          <li>If cancelled within 12 hours of the event, a small administrative fleet reservation fee of 15% may be retained, and the balance 85% refunded promptly.</li>
+          <li>Any refund eligibility, administrative deduction, and processing timeline for a special booking will be stated in writing before an advance payment is collected.</li>
         </ul>
       </div>
 
@@ -276,7 +275,7 @@ export function generateCancellationRefundPage() {
           In the rare circumstance of a mechanical vehicle breakdown, tire puncture, or highway obstruction during your journey:
         </p>
         <ul class="list-disc pl-6 space-y-2 text-slate-700">
-          <li>Our 24/7 central dispatch will immediately dispatch an equivalent replacement cab from our local Coimbatore or regional network at zero additional charge.</li>
+          <li>If a breakdown occurs, contact dispatch. We will coordinate the next available suitable vehicle where possible and communicate any delay or fare change before proceeding.</li>
           <li>If you choose to make alternate transport arrangements due to unreasonable delay, you will only be charged for the exact kilometers traversed up to the point of interruption.</li>
         </ul>
       </div>
@@ -306,7 +305,7 @@ export function generateCancellationRefundPage() {
 
   return generateHtmlPage({
     title: 'Cancellation & Refund Policy | Get Taxi Kovai - Coimbatore Call Taxi',
-    description: 'Cancellation and Refund Policy of Get Taxi Kovai (gettaxikovai.in). Enjoy zero advance required, free cancellation anytime, and fair customer-first policies.',
+    description: 'Cancellation and Refund Policy of Get Taxi Kovai. Standard bookings require no advance payment; cancellation terms and any applicable dead-mileage compensation are explained here.',
     keywords: 'cancellation policy get taxi kovai, refund policy taxi coimbatore, zero advance cab booking, gettaxikovai.in refund',
     canonicalUrl: `${SITE_URL}/cancellation-refund.html`,
     activeNav: '',
