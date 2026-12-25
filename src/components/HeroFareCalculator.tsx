@@ -139,7 +139,9 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
 
     if (!isCoimbatoreOrigin) return 0;
 
-    if (dropLoc && dropLoc.distanceFromCbeKm > 0) {
+    const isCityOrigin = pickupLoc?.category === 'coimbatore' ||
+      (pickupLower.includes('coimbatore') && !pickupLower.includes('airport') && !pickupLower.includes('cjb'));
+    if (isCityOrigin && dropLoc && dropLoc.distanceFromCbeKm > 0) {
       return dropLoc.distanceFromCbeKm;
     }
 
@@ -171,7 +173,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
     if (tripType === 'local-ride') {
       return !!pickupAddress.trim() && (useCustomKm ? Number(customKm) > 0 : !!dropAddress.trim());
     }
-    if (useCustomKm) return !!customKm && Number(customKm) > 0;
+    if (useCustomKm) return !!pickupAddress.trim() && !!customKm && Number(customKm) > 0;
     return !!dropAddress.trim() && !!pickupAddress.trim();
   }, [tripType, useCustomKm, customKm, dropAddress, pickupAddress]);
 
