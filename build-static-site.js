@@ -207,7 +207,7 @@ function getFooter() {
             Get Taxi Kovai provides Coimbatore call taxi, local discovery, and outstation cab services. Serving local city rides, CJB Airport drops, Nilgiri hill station tours, and inter-district one-way drops with transparent fares.
           </p>
           <p class="text-[11px] text-amber-400/90 leading-relaxed font-semibold mb-6 bg-amber-400/10 p-2.5 rounded-lg border border-amber-400/20">
-            Tariffs: Local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km. One-way: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (130 km minimum). Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Hourly Sedan: ₹375/hour for 1–2 hours, with 10 km included per hour; extra distance ₹20/km. Rentals longer than 2 hours require a confirmed quote. Multi-day tours: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500), no driver bata.
+            Tariffs: Local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km. One-way: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (130 km minimum). Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Hourly Sedan: ₹375/hour for 1–2 hours, with 10 km included per hour; extra distance ₹20/km. Rentals longer than 2 hours require a confirmed quote. Multi-day tours: ₹2,000/day + ₹12/km + hill charge (Sedan ₹400 / SUV ₹500), no driver bata.
           </p>
           <div class="flex items-center gap-3 text-white font-semibold">
             <a href="https://maps.google.com/maps?cid=13348914906472782557" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-300 hover:underline">Google Reviews: 4.6/5 • 9 reviews (checked 25 Dec 2026)</a>
@@ -286,7 +286,7 @@ function getFooter() {
             * Pickup timing is confirmed by dispatch based on location and vehicle availability.
           </p>
           <p class="text-slate-400 font-medium leading-relaxed mt-1">
-            Tariffs: Local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km. One-way: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (130 km minimum). Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Hourly Sedan: ₹375/hour for 1–2 hours, with 10 km included per hour; extra distance ₹20/km. Rentals longer than 2 hours require a confirmed quote. Multi-day tours: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500), no driver bata.
+            Tariffs: Local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km. One-way: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (130 km minimum). Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Hourly Sedan: ₹375/hour for 1–2 hours, with 10 km included per hour; extra distance ₹20/km. Rentals longer than 2 hours require a confirmed quote. Multi-day tours: ₹2,000/day + ₹12/km + hill charge (Sedan ₹400 / SUV ₹500), no driver bata.
           </p>
         </div>
         <div class="flex flex-wrap items-center md:justify-end gap-3 text-slate-400">
