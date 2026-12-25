@@ -26,7 +26,7 @@ interface HeroFareCalculatorProps {
 // Helper function for local package pricing rule:
 // ₹350/hr with 10 km free per hour
 export const calculateLocalPackageFare = (hours: number): number => {
-  return hours * 350;
+  return hours <= 2 ? hours * 375 : 750 + (hours - 2) * 350;
 };
 
 export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
@@ -187,8 +187,20 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
           notes: 'Enter both pickup and drop locations to get your instant fare calculation.',
         };
       }
+      if (selectedVehicleId !== 'sedan' && selectedVehicleId !== 'suv') {
+        return {
+          chargedKm: Math.max(1, calculatedDistanceKm),
+          ratePerKm: 0,
+          baseFare: 0,
+          driverBata: 0,
+          estimatedTolls: 0,
+          totalFare: 0,
+          isCustomQuote: true,
+          notes: 'Please call us for the confirmed local fare for this vehicle category.',
+        };
+      }
       const dist = Math.max(1, calculatedDistanceKm);
-      const isSuv = selectedVehicleId === 'suv' || selectedVehicleId === 'crysta';
+      const isSuv = selectedVehicleId === 'suv';
       const baseAmount = isSuv ? 100 : 80;
       const ratePerKm = isSuv ? 45 : 28;
       const outOfCityCharge = dist > 25 ? 150 : 0;
@@ -292,6 +304,33 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
 
     if (tripType === 'one-way') {
       const dropLower = (useCustomKm ? `Custom Location (${customKm} km)` : dropAddress).toLowerCase();
+
+      const pickupLower = pickupAddress.toLowerCase();
+      const fixedRoute = selectedVehicleId === 'sedan'
+        ? FIXED_ROUTE_CARDS.find((card) => {
+            if (card.id === 'r2') return false;
+            const route = card.route.toLowerCase();
+            if (route.startsWith('airport to ')) {
+              return (pickupLower.includes('airport') || pickupLower.includes('cjb')) && dropLower.includes(route.replace('airport to ', ''));
+            }
+            if (route.includes('airport')) return false;
+            const destinations = route.split(/[\/,]/).map((part) => part.trim()).filter(Boolean);
+            return destinations.some((part) => dropLower.includes(part) || (part.includes('ooty') && dropLower.includes('ooty')));
+          })
+        : undefined;
+
+      if (fixedRoute) {
+        return {
+          chargedKm: calculatedDistanceKm,
+          ratePerKm: 0,
+          baseFare: fixedRoute.fare,
+          driverBata: 0,
+          estimatedTolls: 0,
+          totalFare: fixedRoute.fare,
+          isCustomQuote: false,
+          notes: `Published fixed route fare for ${fixedRoute.route}. Tolls and applicable permits are extra where applicable.`,
+        };
+      }
 
       const isSedan = selectedVehicleId === 'sedan';
       const isSuv = selectedVehicleId === 'suv';
