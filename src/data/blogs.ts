@@ -252,7 +252,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Mettupalayam is the gateway town situated at the foot of the Nilgiri hills, 35 km north of Coimbatore. It is famous for being the starting point of the UNESCO World Heritage Nilgiri Mountain Railway (NMR) Toy Train that departs daily at 7:10 AM for Ooty.',
       'Because the NMR train departs early in the morning, request your taxi in advance and have dispatch confirm the pickup time and vehicle availability.',
       'Additionally, Mettupalayam houses popular attractions like Black Thunder Water Theme Park and the scenic Vanabhadrakali Amman Temple along the Bhavani River.',
-      'Get Taxi Kovai Fare Transparency: Point-to-point transfers from Kovai to Mettupalayam take under 50 minutes (Fixed Route Fare ₹1,400, or One-Way Drop from ₹17/km Sedan with 130 km minimum billable distance + ₹500 batta).',
+      'Get Taxi Kovai Fare Transparency: Point-to-point transfers from Kovai to Mettupalayam take under 50 minutes (Fixed Route Fare ₹1,500, or One-Way Drop from ₹17/km Sedan with 130 km minimum billable distance + ₹500 batta).',
       'Request an early-morning Mettupalayam cab by calling +91 90437 00334 and confirm the pickup time with dispatch.'
     ]
   },
