@@ -195,7 +195,7 @@ export const TariffTable: React.FC = () => {
                       <>
                         <th className="p-4">Rate Structure</th>
                         <th className="p-4">Min. Distance / Day</th>
-                        <th className="p-4">Driver Batta / Day</th>
+                        <th className="p-4">Additional Charges</th>
                       </>
                     )}
                     {activeTab === 'local' && (
@@ -223,9 +223,9 @@ export const TariffTable: React.FC = () => {
                       <tr className="hover:bg-slate-50/80 transition">
                         <td className="p-4 font-bold text-slate-950 flex items-center gap-2">
                           <Car className="w-4 h-4 text-slate-700 shrink-0" />
-                          <span>Hatchback / Sedan (AC)</span>
+                          <span>Sedan (AC)</span>
                         </td>
-                        <td className="p-4 text-slate-600 text-xs">Swift, WagonR, Dzire, Etios, Ritz</td>
+                        <td className="p-4 text-slate-600 text-xs">Swift Dzire, Toyota Etios, Hyundai Aura</td>
                         <td className="p-4 font-semibold text-slate-700">4 Passengers</td>
                         <td className="p-4 font-semibold text-slate-900">₹375</td>
                         <td className="p-4 font-bold text-slate-950">₹750</td>
