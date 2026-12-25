@@ -306,7 +306,7 @@ export function generateCancellationRefundPage() {
   return generateHtmlPage({
     title: 'Cancellation & Refund Policy | Get Taxi Kovai - Coimbatore Call Taxi',
     description: 'Cancellation and Refund Policy of Get Taxi Kovai. Standard bookings require no advance payment; cancellation terms and any applicable dead-mileage compensation are explained here.',
-    keywords: 'cancellation policy get taxi kovai, refund policy taxi coimbatore, zero advance cab booking, gettaxikovai.in refund',
+    keywords: 'cancellation policy get taxi kovai, refund policy taxi coimbatore, gettaxikovai.in refund',
     canonicalUrl: `${SITE_URL}/cancellation-refund.html`,
     activeNav: '',
     bodyContent,
