@@ -25,13 +25,6 @@ export interface VehicleCategory {
   image: string;
   fallbackImage?: string;
   popularFor: string;
-  localPackageRates: {
-    fourHours40Km: number;
-    eightHours80Km: number;
-    twelveHours120Km: number;
-    extraKmRate: number;
-    extraHourRate: number;
-  };
 }
 
 export interface TourPackage {
