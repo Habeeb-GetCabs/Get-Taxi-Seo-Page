@@ -302,8 +302,8 @@ function generateHomePage() {
           <h3 class="text-lg font-bold text-slate-900 mb-1">Outstation Round Trips</h3>
           <p class="text-xs text-slate-500 mb-4">Ooty, Kodaikanal, Valparai, Munnar Holidays</p>
           <div class="space-y-2 text-sm border-t border-slate-200 pt-3">
-            <div class="flex justify-between"><span class="text-slate-600">Mountain Driving:</span> <strong class="text-slate-900">Expert Drivers</strong></div>
-            <div class="flex justify-between"><span class="text-slate-600">Hill Climbs:</span> <strong class="text-emerald-700 font-bold">Included</strong></div>
+            <div class="flex justify-between"><span class="text-slate-600">Hill-Route Requests:</span> <strong class="text-slate-900">Confirm with Dispatch</strong></div>
+            <div class="flex justify-between"><span class="text-slate-600">Multi-Day Hill Surcharge:</span> <strong class="text-emerald-700 font-bold">Sedan ₹400 / SUV ₹500</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">Vehicle Classes:</span> <strong class="text-slate-900">Sedan, SUV, Crysta</strong></div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-200">
