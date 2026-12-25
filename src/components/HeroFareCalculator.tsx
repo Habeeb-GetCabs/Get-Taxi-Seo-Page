@@ -42,6 +42,8 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
   const [localHours, setLocalHours] = useState<number>(4);
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>('sedan');
   const [googleDistanceKm, setGoogleDistanceKm] = useState<number | null>(null);
+  const [pickupIsSelected, setPickupIsSelected] = useState(false);
+  const [dropIsSelected, setDropIsSelected] = useState(false);
   const [distanceLookupStatus, setDistanceLookupStatus] = useState<'idle' | 'loading' | 'ready' | 'unavailable' | 'error'>('idle');
 
   // Ensure valid vehicle selected when switching to hourly rentals
@@ -56,7 +58,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
   // Use Google Maps driving distance when available. For known Coimbatore-origin outstation routes,
   // use the maintained route distance as a fallback. Never invent a generic 12/50 km distance.
   useEffect(() => {
-    if (tripType === 'local' || useCustomKm || !pickupAddress.trim() || !dropAddress.trim()) {
+    if (tripType === 'local' || useCustomKm || !pickupIsSelected || !dropIsSelected || !pickupAddress.trim() || !dropAddress.trim()) {
       setGoogleDistanceKm(null);
       setDistanceLookupStatus('idle');
       return;
@@ -105,7 +107,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
       cancelled = true;
       window.clearTimeout(timeout);
     };
-  }, [pickupAddress, dropAddress, tripType, useCustomKm]);
+  }, [pickupAddress, dropAddress, tripType, useCustomKm, pickupIsSelected, dropIsSelected]);
 
   // Calculate distance in KM
   const calculatedDistanceKm = useMemo(() => {
@@ -661,7 +663,8 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
               <LocationAutocompleteInput
                 label={tripType === 'local-ride' ? 'Pickup Area / Landmark' : 'Pickup Location'}
                 value={pickupAddress}
-                onChange={setPickupAddress}
+                onChange={(address) => { setPickupAddress(address); setPickupIsSelected(false); }}
+                onPlaceSelected={() => setPickupIsSelected(true)}
                 placeholder="Type doorstep, area or hotel address..."
                 isPickup={true}
               />
@@ -741,7 +744,8 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                   <LocationAutocompleteInput
                     label={tripType === 'local-ride' ? 'Local Drop Area / Street' : 'Destination / Drop Location'}
                     value={dropAddress}
-                    onChange={setDropAddress}
+                    onChange={(address) => { setDropAddress(address); setDropIsSelected(false); }}
+                    onPlaceSelected={() => setDropIsSelected(true)}
                     placeholder={tripType === 'local-ride' ? 'Type local drop area (e.g., RS Puram, Saravanampatti)...' : 'Type any city, town or destination...'}
                     isPickup={false}
                   />
