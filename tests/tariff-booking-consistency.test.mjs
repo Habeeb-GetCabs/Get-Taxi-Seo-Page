@@ -20,7 +20,7 @@ const locationsInput = read("src/components/LocationAutocompleteInput.tsx");
 
 const generators = [homeGenerator, discoveryGenerator, legalGenerator, staticBuilder].join("\n");
 assert.doesNotMatch(generators, /₹16\/km|₹25\/km \+ ₹500|₹350\/hour|₹300\/hour|₹1,450|₹2,850|₹4,250/, "Generated source must not advertise outdated or unapproved tariffs");
-assert.doesNotMatch(generators, /Fast 10-Min Doorstep Pickup|10-to-15 minute doorstep cab pickup|prompt 15-minute doorstep pickups|Free Cancellation Anytime/, "Generated source must not promise unverified pickup SLAs or unlimited cancellation");
+assert.doesNotMatch(generators, /Fast 10-Min Doorstep Pickup|10-to-15 minute doorstep cab pickup|prompt 15-minute doorstep pickups|Free Cancellation Anytime|Live Cab Dispatch|24\/7 Pickup|24\/7 flight tracking|instant doorstep pickup/, "Generated source must not promise unverified pickup SLAs or unlimited cancellation");
 assert.match(tariffs, /1–2 hours: ₹375 per hour, with 10 km included per hour/i, "Tariff policy should show the approved 1–2 hour package");
 assert.match(tariffs, /Rentals longer than 2 hours: call for a confirmed quote/i, "Longer hourly packages should be quote-only until approved");
 assert.match(tariffs, /hill charge \(Sedan ₹400 \/ SUV ₹500\)/, "Multi-day hill surcharge should use the approved Sedan/SUV values");
