@@ -1,10 +1,10 @@
 id,feature,priority,status,evidence_or_gap
 F01,Responsive navigation and mobile call/WhatsApp CTAs,must,implemented-needs-device-test,Header/footer and sticky mobile actions exist
-F02,Local Sedan fare calculation,must,implemented-needs-regression-test,₹80 base + ₹28/km and ₹150 when distance exceeds 25 km
-F03,Local SUV fare calculation,must,implemented-needs-regression-test,₹100 base + ₹45/km and ₹150 when distance exceeds 25 km
-F04,One-way Sedan/SUV fare calculation,must,implemented-needs-regression-test,₹17/₹20 per km with 130 km minimum and ₹500 driver bata
-F05,Round-trip Sedan/SUV fare calculation,must,implemented-needs-regression-test,₹500 base + ₹15/₹20 per km with 250 km/day minimum
-F06,Fixed Coimbatore route cards,must,implemented-needs-regression-test,Preserve approved fixed prices and do not reapply per-km pricing
+F02,Local Sedan fare calculation,must,implemented-needs-manual-test,₹80 base + ₹28/km and ₹150 when distance exceeds 25 km
+F03,Local SUV fare calculation,must,implemented-needs-manual-test,₹100 base + ₹45/km and ₹150 when distance exceeds 25 km
+F04,One-way Sedan/SUV fare calculation,must,implemented-needs-manual-test,₹17/₹20 per km with 130 km minimum and ₹500 driver bata
+F05,Round-trip Sedan/SUV fare calculation,must,implemented-needs-manual-test,₹500 base + ₹15/₹20 per km with 250 km/day minimum
+F06,Fixed Coimbatore route cards,must,implemented-needs-manual-test,Preserve approved fixed prices and do not reapply per-km pricing
 F07,Other vehicle categories show quote-only,must,implemented-needs-regression-test,React fleet and tariff cards now show quote-only for unapproved categories
 F08,Hourly rental calculator and rate card,must,implemented-needs-manual-test,Confirmed Sedan 1–2 hour rate only; 3+ hours quote-only; extra km ₹20
 F09,Booking request form,must,implemented-needs-browser-test,Locally saved request; dispatch confirmation is a separate WhatsApp action
