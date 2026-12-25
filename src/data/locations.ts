@@ -51,13 +51,6 @@ export const VEHICLES: VehicleCategory[] = [
     image: '/images/vehicles/hatchback.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=600&q=80',
     popularFor: 'Quick city drops, local rides & budget travel',
-    localPackageRates: {
-      fourHours40Km: 1100,
-      eightHours80Km: 1900,
-      twelveHours120Km: 2600,
-      extraKmRate: 28,
-      extraHourRate: 150,
-    },
   },
   {
     id: 'sedan',
@@ -76,13 +69,6 @@ export const VEHICLES: VehicleCategory[] = [
     image: '/images/vehicles/sedan.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=600&q=80',
     popularFor: 'Ooty & Isha Yoga trips, comfortable outstation drop',
-    localPackageRates: {
-      fourHours40Km: 1450,
-      eightHours80Km: 2850,
-      twelveHours120Km: 4250,
-      extraKmRate: 28,
-      extraHourRate: 350,
-    },
   },
   {
     id: 'suv',
@@ -101,13 +87,6 @@ export const VEHICLES: VehicleCategory[] = [
     image: '/images/vehicles/suv.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80',
     popularFor: 'Hill station climbs (Ooty/Valparai), family holiday tours',
-    localPackageRates: {
-      fourHours40Km: 1800,
-      eightHours80Km: 2900,
-      twelveHours120Km: 3800,
-      extraKmRate: 28,
-      extraHourRate: 200,
-    },
   },
   {
     id: 'crysta',
@@ -126,13 +105,6 @@ export const VEHICLES: VehicleCategory[] = [
     image: '/images/vehicles/innova-crysta.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=600&q=80',
     popularFor: 'VIP travel, long distance Kerala & Karnataka tours, wedding transport',
-    localPackageRates: {
-      fourHours40Km: 2200,
-      eightHours80Km: 3600,
-      twelveHours120Km: 4600,
-      extraKmRate: 30,
-      extraHourRate: 250,
-    },
   },
   {
     id: 'tempo',
@@ -151,12 +123,5 @@ export const VEHICLES: VehicleCategory[] = [
     image: '/images/vehicles/tempo-traveller.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=600&q=80',
     popularFor: 'Large family reunions, corporate outings, pilgrimage groups',
-    localPackageRates: {
-      fourHours40Km: 3200,
-      eightHours80Km: 5200,
-      twelveHours120Km: 6800,
-      extraKmRate: 35,
-      extraHourRate: 350,
-    },
   },
 ];
