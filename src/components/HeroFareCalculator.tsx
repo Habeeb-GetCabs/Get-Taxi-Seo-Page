@@ -596,11 +596,11 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
           </h1>
 
           <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-semibold max-w-3xl mx-auto mb-2 bg-slate-900/80 border border-slate-800 p-3 rounded-2xl">
-            <span className="text-amber-400">Round Trip: Sedan ₹15/km • SUV ₹20/km</span>
+            <span className="text-amber-400">Round Trip: Sedan ₹500 base + ₹15/km • SUV ₹500 base + ₹20/km</span>
             <span className="text-slate-500 mx-2">|</span>
             <span className="text-amber-400">One Way: Sedan ₹17/km • SUV ₹20/km</span>
             <span className="text-slate-500 mx-2">|</span>
-            <span className="text-amber-400">Hourly Rental Packages Available</span>
+            <span className="text-amber-400">Hourly Sedan ₹375/hr (1–2 hrs)</span>
           </p>
           <p className="text-slate-400 text-xs sm:text-sm leading-relaxed font-normal max-w-2xl mx-auto">
             Experience Kovai&apos;s premier taxi service with transparent per-km billing. Professional local drivers, comfortable cabs for outstation drops, Ooty tours &amp; 24/7 airport pickup.
