@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MapPin, Calculator, Navigation, Phone, MessageSquare, Car } from 'lucide-react';
 import { CALL_PHONE_DISPLAY, CALL_PHONE_TEL, WHATSAPP_BASE_URL } from '../data/contact';
+import { FIXED_ROUTE_CARDS } from '../data/tariffs';
 
 declare global {
   interface Window {
@@ -9,7 +10,7 @@ declare global {
 }
 
 interface DistanceMatrixProps {
-  onQuickBookRoute?: (pickup: string, drop: string, distKm: number) => void;
+  onQuickBookRoute?: (pickup: string, drop: string, distKm: number, quote: { totalFare: number; fareType: 'fixed' | 'one-way'; baseFare: number; driverBata: number }) => void;
 }
 
 export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute }) => {
@@ -17,6 +18,8 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
   const [dropLocation, setDropLocation] = useState<string>('');
   const [estimatedFare, setEstimatedFare] = useState<number | null>(null);
   const [distanceKm, setDistanceKm] = useState<number | null>(null);
+  const [fareType, setFareType] = useState<'fixed' | 'one-way'>('one-way');
+  const [fareNote, setFareNote] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -83,6 +86,48 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
     return 130;
   };
 
+  const findFixedRoute = (origin: string, destination: string) => {
+    const o = origin.toLowerCase();
+    const d = destination.toLowerCase();
+    const isCoimbatoreOrigin = o.includes('coimbatore') || o.includes('cjb') || o.includes('airport');
+    if (!isCoimbatoreOrigin) return null;
+
+    return FIXED_ROUTE_CARDS.find((card) => {
+      if (card.id === 'r2') return false; // Isha is a full-day package, not a point-to-point transfer.
+      const route = card.route.toLowerCase();
+      if (route.startsWith('airport to ')) {
+        return (o.includes('airport') || o.includes('cjb')) && d.includes(route.replace('airport to ', ''));
+      }
+      if (route.includes('airport')) return false;
+      const destinations = route.split(/[\/,]/).map((part) => part.trim()).filter(Boolean);
+      return destinations.some((part) => d.includes(part) || (part.includes('ooty') && d.includes('ooty')));
+    }) || null;
+  };
+
+  const getQuote = (origin: string, destination: string, km: number) => {
+    const fixedRoute = findFixedRoute(origin, destination);
+    if (fixedRoute) {
+      return {
+        totalFare: fixedRoute.fare,
+        baseFare: fixedRoute.fare,
+        driverBata: 0,
+        fareType: 'fixed' as const,
+        note: `Published fixed route fare for ${fixedRoute.route}. Tolls or applicable permits are extra if stated by dispatch.`,
+      };
+    }
+
+    const chargedKm = Math.max(km, 130);
+    const baseFare = chargedKm * 17;
+    const driverBata = 500;
+    return {
+      totalFare: baseFare + driverBata,
+      baseFare,
+      driverBata,
+      fareType: 'one-way' as const,
+      note: `Sedan one-way estimate: ₹17/km, minimum 130 km, plus ₹500 driver bata. Tolls and applicable permits are extra.`,
+    };
+  };
+
   const handleCalculateFare = () => {
     if (!pickupLocation.trim() || !dropLocation.trim()) {
       setErrorMsg('Please enter both Pickup and Drop locations.');
@@ -121,15 +166,18 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
             const distanceInMeters = response.rows[0].elements[0].distance.value;
             const km = Math.max(1, Math.round(distanceInMeters / 1000));
             setDistanceKm(km);
-            // Strict Pricing Math: (Distance in KM * 26) + 400
-            const total = Math.round(km * 26 + 400);
-            setEstimatedFare(total);
+            const quote = getQuote(pickupLocation, dropLocation, km);
+            setEstimatedFare(quote.totalFare);
+            setFareType(quote.fareType);
+            setFareNote(quote.note);
           } else {
             // Fallback if API key is invalid placeholder or address not found via matrix
             const km = getFallbackDistance(pickupLocation, dropLocation);
             setDistanceKm(km);
-            const total = Math.round(km * 26 + 400);
-            setEstimatedFare(total);
+            const quote = getQuote(pickupLocation, dropLocation, km);
+            setEstimatedFare(quote.totalFare);
+            setFareType(quote.fareType);
+            setFareNote(quote.note);
           }
         }
       );
@@ -139,8 +187,10 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
         setLoading(false);
         const km = getFallbackDistance(pickupLocation, dropLocation);
         setDistanceKm(km);
-        const total = Math.round(km * 26 + 400);
-        setEstimatedFare(total);
+        const quote = getQuote(pickupLocation, dropLocation, km);
+        setEstimatedFare(quote.totalFare);
+        setFareType(quote.fareType);
+        setFareNote(quote.note);
       }, 300);
     }
   };
@@ -237,7 +287,11 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
                 <div className="flex flex-wrap justify-center gap-3 pt-4">
                   {onQuickBookRoute && (
                     <button
-                      onClick={() => onQuickBookRoute(pickupLocation, dropLocation, distanceKm || 130)}
+                      onClick={() => {
+                         const km = distanceKm || 130;
+                         const quote = getQuote(pickupLocation, dropLocation, km);
+                         onQuickBookRoute(pickupLocation, dropLocation, km, quote);
+                       }}
                       className="taxi-yellow-btn text-slate-950 font-black px-6 py-3 rounded-xl text-xs flex items-center gap-2 transition cursor-pointer shadow-md border border-amber-400 uppercase tracking-wider"
                     >
                       <Car className="w-4 h-4" /> Book This Fare
