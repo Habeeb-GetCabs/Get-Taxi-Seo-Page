@@ -172,9 +172,9 @@ export const TARIFF_POLICIES = [
   {
     title: 'Hourly Rental Rules',
     points: [
-      '1–2 hours: ₹375 per hour (10 km free per hour).',
-      '3–4 hours: ₹350 per hour.',
-      '5–12 hours: ₹300 per hour. Extra kilometres beyond the free allowance: ₹20/km.',
+      '1–2 hours: ₹375 per hour, with 10 km included per hour.',
+      'Additional distance beyond the included allowance: ₹20/km.',
+      'Rentals longer than 2 hours: call for a confirmed quote.',
       'Ideal for city shopping, corporate meetings, and wedding logistics.',
     ],
   },
