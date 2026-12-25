@@ -18,7 +18,7 @@ import { Footer } from './components/Footer';
 import { TripType, VehicleCategory, BookingDetails, TourPackage } from './types';
 import { VEHICLES, POPULAR_LOCATIONS } from './data/locations';
 import { FAQS } from './data/tariffs';
-import { CALL_PHONE_DISPLAY, CALL_PHONE_TEL, WHATSAPP_URL, WHATSAPP_PHONE_DISPLAY, OFFICIAL_PHONE_RAW } from './data/contact';
+import { CALL_PHONE_DISPLAY, CALL_PHONE_TEL, WHATSAPP_URL, WHATSAPP_PHONE_DISPLAY } from './data/contact';
 
 import { Phone, MessageSquare, ShieldCheck, HelpCircle, ChevronDown, ChevronUp, Sparkles, Car, CheckCircle2, Clock } from 'lucide-react';
 
@@ -55,31 +55,7 @@ export default function App() {
       // fallback
     }
 
-    // Default mock booking sample so tracking has initial demo data
-    return [
-      {
-        id: 'GTK-90437',
-        tripType: 'round-trip',
-        pickupLocation: '',
-        dropLocation: 'Ooty (Udhagamandalam)',
-        distanceKm: 86,
-        vehicleId: 'sedan',
-        vehicleName: 'Executive Sedan (Dzire)',
-        pickupDate: '2026-08-28',
-        pickupTime: '06:30',
-        passengerName: 'Karthik Raja',
-        passengerPhone: OFFICIAL_PHONE_RAW,
-        passengerEmail: 'karthik@example.com',
-        pickupAddress: '#12, Cross Cut Road, Gandhipuram',
-        specialNotes: 'Family trip to Ooty Doddabetta',
-        baseFare: 2580,
-        driverBata: 400,
-        estimatedTolls: 250,
-        totalFare: 3230,
-        status: 'confirmed',
-        createdAt: '2026-08-26 10:30 AM',
-      },
-    ];
+    // Start with an empty history; only real customer-entered requests are stored.
   });
 
   useEffect(() => {
@@ -108,18 +84,19 @@ export default function App() {
   };
 
   const handleSelectVehicleFromFleet = (vehicle: VehicleCategory) => {
-    const chargedKm = Math.max(86, vehicle.minKmOneWay);
-    const baseFare = chargedKm * vehicle.ratePerKmOneWay;
-    const driverBata = vehicle.driverBataPerDay;
+    // The published ₹3,500 Ooty Bus Stand fare is a fixed Sedan fare.
+    // Other vehicle categories require a confirmed quote rather than reusing Sedan pricing.
+    const isSedan = vehicle.id === 'sedan';
+    const fixedOotyFare = isSedan ? 3500 : 0;
     setSelectedBookingData({
       tripType: 'one-way',
       pickupLocation: '',
-      dropLocation: 'Ooty (Udhagamandalam)',
-      distanceKm: chargedKm,
+      dropLocation: 'Ooty Bus Stand Only',
+      distanceKm: 87,
       vehicle,
-      totalFare: baseFare + driverBata,
-      baseFare,
-      driverBata,
+      totalFare: fixedOotyFare,
+      baseFare: fixedOotyFare,
+      driverBata: 0,
       estimatedTolls: 0,
       daysCount: 1,
     });
@@ -142,28 +119,46 @@ export default function App() {
     setBookingModalOpen(true);
   };
 
-  const handleQuickBookRoute = (dropId: string) => {
-    const dropObj = POPULAR_LOCATIONS.find((l) => l.id === dropId);
-    const dropName = dropObj ? dropObj.name : 'Outstation Destination';
+  const handleQuickBookNamedRoute = (dropId: string) => {
+    const dropObj = POPULAR_LOCATIONS.find((l) => l.id === dropId || l.name.toLowerCase() === dropId.toLowerCase());
+    const dropName = dropObj ? dropObj.name : dropId;
     const dist = dropObj ? dropObj.distanceFromCbeKm : 100;
-    const vehicle = VEHICLES[1]; // Sedan
-
+    const vehicle = VEHICLES.find((v) => v.id === 'sedan') || VEHICLES[1];
     const chargedKm = Math.max(dist, vehicle.minKmOneWay);
-    const baseFare = chargedKm * vehicle.ratePerKmOneWay;
-    const driverBata = vehicle.driverBataPerDay;
-    const estimatedTolls = 0;
-    const totalFare = baseFare + driverBata;
-
+    const baseFare = chargedKm * 17;
+    const driverBata = 500;
     setSelectedBookingData({
       tripType: 'one-way',
-      pickupLocation: '',
+      pickupLocation: 'Coimbatore',
       dropLocation: dropName,
       distanceKm: chargedKm,
       vehicle,
-      totalFare,
+      totalFare: baseFare + driverBata,
       baseFare,
       driverBata,
-      estimatedTolls,
+      estimatedTolls: 0,
+      daysCount: 1,
+    });
+    setBookingModalOpen(true);
+  };
+
+  const handleQuickBookRoute = (
+    pickup: string,
+    drop: string,
+    distanceKm: number,
+    quote: { totalFare: number; fareType: 'fixed' | 'one-way'; baseFare: number; driverBata: number }
+  ) => {
+    const vehicle = VEHICLES.find((v) => v.id === 'sedan') || VEHICLES[1];
+    setSelectedBookingData({
+      tripType: 'one-way',
+      pickupLocation: pickup,
+      dropLocation: drop,
+      distanceKm,
+      vehicle,
+      totalFare: quote.totalFare,
+      baseFare: quote.baseFare,
+      driverBata: quote.driverBata,
+      estimatedTolls: 0,
       daysCount: 1,
     });
     setBookingModalOpen(true);
@@ -323,7 +318,7 @@ export default function App() {
       />
 
       {/* Popular Route Silos (SEO Footer Links) */}
-      <RouteSilos onSelectRoute={(route) => handleQuickBookRoute(route.name)} />
+      <RouteSilos onSelectRoute={(route) => handleQuickBookNamedRoute(route.name)} />
 
       {/* Footer */}
       <Footer
