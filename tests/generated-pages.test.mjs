@@ -17,6 +17,8 @@ assert.match(home, /SUV ₹20\/km/i, "Homepage should publish the approved one-w
 assert.match(home, /₹500 driver bata/i, "Homepage should disclose the one-way driver bata");
 assert.doesNotMatch(home, /6,000\+|4\.9 \/ 5\.0|1,840 reviews|Karthik Subramanian|Priya Sundaram/i, "Homepage must not publish unsupported social-proof claims or sample testimonials");
 assert.doesNotMatch(home, /aggregateRating/i, "LocalBusiness homepage must not emit self-serving aggregate review markup");
+assert.match(home, /Pickup timing confirmed by dispatch/i, "Homepage should state that pickup timing is confirmed by dispatch");
+assert.doesNotMatch(home, /Fast 10-Min Doorstep Pickup|10-minute doorstep pickup|15-minute doorstep dispatch|Free Cancellation Anytime/i, "Homepage must not promise unverified pickup SLAs or unlimited cancellation");
 
 assert.match(oneWay, /₹17/i, "One-way page should include the current Sedan rate");
 assert.match(oneWay, /₹20/i, "One-way page should include the current SUV rate");
