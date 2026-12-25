@@ -17,7 +17,7 @@ import { Footer } from './components/Footer';
 
 import { TripType, VehicleCategory, BookingDetails, TourPackage } from './types';
 import { VEHICLES, POPULAR_LOCATIONS } from './data/locations';
-import { FAQS } from './data/tariffs';
+import { FAQS, FIXED_ROUTE_CARDS } from './data/tariffs';
 import { CALL_PHONE_DISPLAY, CALL_PHONE_TEL, WHATSAPP_URL, WHATSAPP_PHONE_DISPLAY } from './data/contact';
 
 import { Phone, MessageSquare, ShieldCheck, HelpCircle, ChevronDown, ChevronUp, Sparkles, Car, CheckCircle2, Clock } from 'lucide-react';
@@ -50,7 +50,10 @@ export default function App() {
   const [savedBookings, setSavedBookings] = useState<BookingDetails[]>(() => {
     try {
       const stored = localStorage.getItem('covai_taxi_bookings');
-      if (stored) return JSON.parse(stored);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        return Array.isArray(parsed) ? parsed.filter((booking) => booking?.id !== 'GTK-90437') : [];
+      }
     } catch {
       // fallback
     }
@@ -122,8 +125,32 @@ export default function App() {
   const handleQuickBookNamedRoute = (dropId: string) => {
     const dropObj = POPULAR_LOCATIONS.find((l) => l.id === dropId || l.name.toLowerCase() === dropId.toLowerCase());
     const dropName = dropObj ? dropObj.name : dropId;
-    const dist = dropObj ? dropObj.distanceFromCbeKm : 100;
     const vehicle = VEHICLES.find((v) => v.id === 'sedan') || VEHICLES[1];
+    const destinationLower = dropName.toLowerCase();
+    const fixedRoute = FIXED_ROUTE_CARDS.find((card) => {
+      if (card.id === 'r2' || card.route.toLowerCase().startsWith('airport to ')) return false;
+      const destinations = card.route.toLowerCase().split(/[\/,]/).map((part) => part.trim()).filter(Boolean);
+      return destinations.some((part) => destinationLower.includes(part) || (part.includes('ooty') && destinationLower.includes('ooty')));
+    });
+
+    if (fixedRoute) {
+      setSelectedBookingData({
+        tripType: 'one-way',
+        pickupLocation: 'Coimbatore',
+        dropLocation: fixedRoute.route,
+        distanceKm: parseFloat(fixedRoute.distance.replace(/,/g, '')) || (dropObj?.distanceFromCbeKm ?? 0),
+        vehicle,
+        totalFare: fixedRoute.fare,
+        baseFare: fixedRoute.fare,
+        driverBata: 0,
+        estimatedTolls: 0,
+        daysCount: 1,
+      });
+      setBookingModalOpen(true);
+      return;
+    }
+
+    const dist = dropObj ? dropObj.distanceFromCbeKm : 100;
     const chargedKm = Math.max(dist, vehicle.minKmOneWay);
     const baseFare = chargedKm * 17;
     const driverBata = 500;
