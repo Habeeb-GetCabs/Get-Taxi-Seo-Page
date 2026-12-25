@@ -17,7 +17,7 @@ Checks:
 - `npx vite build`
 - `node tests/consent-build.test.mjs`
 
-A fresh successful run on the current branch head is required before sign-off. This workflow only validates the development branch and has no deployment steps.
+Run `51802986422` completed successfully on code commit `1a0f82734efbfa11d22ebbadced67f750ed69a4a`. It passed static generation, generated-page checks, route-distance safeguards, tariff/booking consistency, conversion tracking, enquiry persistence, JS syntax, TypeScript, Vite build, and consent gating. Subsequent commits updated audit documentation only. The workflow validates the development branch and has no deployment steps.
 
 ## Manual test matrix — required before DONE
 
