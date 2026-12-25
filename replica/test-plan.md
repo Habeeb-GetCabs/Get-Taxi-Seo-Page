@@ -8,6 +8,7 @@ Checks:
 - `npm ci`
 - `npx tsx generate-all-pages.js`
 - `node tests/generated-pages.test.mjs`
+- `node tests/fare-distance-guards.test.mjs`
 - `node tests/conversion-tracking.test.mjs`
 - `npx tsx tests/enquiries-persistence.test.ts`
 - browser JavaScript syntax checks
