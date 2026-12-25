@@ -501,7 +501,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <CheckCircle2 className="w-4 h-4" /> Pay After Ride (Cash/UPI)
               </span>
               <span className="flex items-center gap-1 text-emerald-700">
-                <CheckCircle2 className="w-4 h-4" /> Free Cancellation Anytime
+                <CheckCircle2 className="w-4 h-4" /> Cancellation Terms Apply
               </span>
             </div>
 
