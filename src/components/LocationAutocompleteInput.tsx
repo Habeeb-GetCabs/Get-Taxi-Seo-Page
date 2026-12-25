@@ -50,6 +50,7 @@ interface LocationAutocompleteInputProps {
   label: string;
   value: string;
   onChange: (address: string) => void;
+  onPlaceSelected?: (address: string) => void;
   placeholder?: string;
   isPickup?: boolean;
 }
@@ -58,6 +59,7 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
   label,
   value,
   onChange,
+  onPlaceSelected,
   placeholder = 'Type address or pick from list...',
   isPickup = true,
 }) => {
@@ -127,6 +129,7 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
           if (formatted) {
             setInputVal(formatted);
             onChange(formatted);
+            onPlaceSelected?.(formatted);
           }
         });
 
@@ -184,6 +187,7 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
           onChange={(e) => {
             onChange(e.target.value);
             setInputVal(e.target.value);
+            if (e.target.value.trim()) onPlaceSelected?.(e.target.value);
           }}
           className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:border-amber-400 focus:bg-white transition"
         >
