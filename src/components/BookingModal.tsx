@@ -133,7 +133,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       `*Pickup Date & Time:* ${b.pickupDate} at ${b.pickupTime}\n` +
       `*Pickup Address:* ${b.pickupAddress}\n` +
       (b.totalFare > 0 ? `*Total Fare Quote:* ₹${b.totalFare.toLocaleString('en-IN')}\n\n` : `*Fare Quote:* Best Rate on Confirmation\n\n`) +
-      `*Payment:* Confirm with dispatch before travel\n` +
+      `*Payment:* Standard bookings require no advance; pay the driver after the ride by Cash/UPI. Any special advance is confirmed before payment.\n` +
       `*Pickup timing:* Subject to driver availability and dispatch confirmation\n` +
       `*Cancellation:* Applicable terms will be shared at confirmation\n\n` +
       `Please confirm driver & vehicle registration details!`;
@@ -511,10 +511,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 type="submit"
                 className="w-full py-3.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow-md transition cursor-pointer border border-amber-500 uppercase tracking-wider"
               >
-                Confirm Cab Booking Now
+                Save Booking Request
               </button>
               <p className="text-[11px] text-center text-slate-500 font-medium mt-2">
-                🔒 Transparent pricing. *Prompt 10-min doorstep pickup within Coimbatore Corporation limits.
+                🔒 Your request is saved on this device first. Dispatch confirms availability and pickup timing after you send it.
               </p>
             </div>
           </form>
