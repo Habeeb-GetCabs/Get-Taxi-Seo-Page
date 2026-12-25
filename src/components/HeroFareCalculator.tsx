@@ -326,10 +326,24 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
       };
     }
 
+    // Only Sedan and SUV round-trip rates are currently published as standard tariffs.
+    if (selectedVehicleId !== 'sedan' && selectedVehicleId !== 'suv') {
+      return {
+        chargedKm: v.minKmRoundTripPerDay * tripDays,
+        ratePerKm: 0,
+        baseFare: 0,
+        driverBata: 0,
+        estimatedTolls: 0,
+        totalFare: 0,
+        isCustomQuote: true,
+        notes: 'Please call us for the confirmed round-trip fare for this vehicle category.',
+      };
+    }
+
     // Round-trip outstation: minimum coverage applies per day.
     const totalMinKm = v.minKmRoundTripPerDay * tripDays;
     const actualTotalKm = Math.max(calculatedDistanceKm * 2, totalMinKm);
-    const ratePerKm = selectedVehicleId === 'suv' ? 20 : v.ratePerKmRoundTrip;
+    const ratePerKm = selectedVehicleId === 'suv' ? 20 : 15;
     const baseFare = 500 + actualTotalKm * ratePerKm;
     const driverBata = 0;
     const estimatedTolls = 0;
