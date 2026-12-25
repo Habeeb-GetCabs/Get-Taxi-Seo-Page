@@ -327,7 +327,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/tidel-park-saravanampatti-it-corridor.webp',
     fallbackImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/TIDEL_Park_Coimbatore_Building.jpg/800px-TIDEL_Park_Coimbatore_Building.jpg',
     tags: ['Saravanampatti Cab', 'TIDEL Park Taxi', 'Peelamedu Techies', 'Coimbatore IT Park', 'Get Taxi Kovai'],
-    excerpt: 'Punctual, comfortable corporate cab rentals and daily rides for IT professionals commuting to TIDEL Park, CHIL SEZ, and Keeranatham IT corridor.',
+    excerpt: 'Comfortable corporate cab rentals and scheduled daily rides for IT professionals commuting to TIDEL Park, CHIL SEZ, and Keeranatham IT corridor.',
     content: [
       'Coimbatore has rapidly emerged as Tamil Nadu’s second largest IT and tech hub. The Saravanampatti-Keeranatham corridor (CHIL SEZ) and Peelamedu (TIDEL Park Coimbatore) house top multinational tech companies.',
       'For IT professionals, client delegates, and corporate teams, reliable doorstep transit is vital during peak morning shifts and late-night office drops.',
@@ -338,7 +338,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 'blog-17',
-    title: 'Late-Night & 24/7 Midnight Taxi Availability in Coimbatore: Safety & Zero Surge Fares',
+    title: 'How to Request a Late-Night Taxi in Coimbatore: Fare and Pickup Guide',
     slug: 'late-night-24-7-midnight-taxi-coimbatore-safety-zero-surge',
     category: 'Suburban Travel & Taxi Safety',
     readTime: '4 min read',
@@ -427,7 +427,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/eachanari-vinayagar-temple.webp',
     fallbackImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Eachanari_Vinayagar_Temple_Entrance.jpg/800px-Eachanari_Vinayagar_Temple_Entrance.jpg',
     tags: ['Eachanari Taxi', 'Kovaipudur Cab', 'Suburban Taxi Kovai', 'Podanur Cab', 'Get Taxi Kovai'],
-    excerpt: 'Fast doorstep cab dispatch for Coimbatore’s expanding suburbs including Kovaipudur, Eachanari, Malumichampatti, BK Pudur, and Sundarapuram.',
+    excerpt: 'Taxi pickup requests for Coimbatore suburbs including Kovaipudur, Eachanari, Malumichampatti, BK Pudur, and Sundarapuram, with availability confirmed by dispatch.',
     content: [
       'As Coimbatore expands, suburban townships like Kovaipudur (Little Ooty of Kovai), Eachanari, Sundarapuram, Malumichampatti, and Kinathukadavu have grown exponentially with residential enclaves and colleges.',
       'Residents often struggle with auto-rickshaws refusing rides or overcharging for suburban trips.',
@@ -507,7 +507,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/why-get-taxi-kovai-top-rated.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80',
     tags: ['Call Taxi Coimbatore', 'Taxi Fare Guide', 'Get Taxi Kovai +91 90437 00334', 'Fare Transparency'],
-    excerpt: 'Review the published fare rules, vehicle options, booking channels and dispatch-confirmed pickup process before requesting a Coimbatore taxi.'
+    excerpt: 'Review the published fare rules, vehicle options, booking channels and dispatch-confirmed pickup process before requesting a Coimbatore taxi.',
     content: [
       '1. Transparent Pricing: Local Sedan rides are ₹80 base + ₹28/km; SUV rides are ₹100 base + ₹45/km. Add ₹150 when a local ride exceeds 25 km. One-way outstation rates are Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata and a 130 km minimum. Round trips are Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km, with a 250 km/day minimum. Tolls and applicable permits are extra.',
       '2. One-Way Billing: A one-way drop does not add a return-distance charge. The fare difference depends on the route and vehicle.',
