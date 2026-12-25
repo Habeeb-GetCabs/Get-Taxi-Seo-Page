@@ -132,7 +132,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Coimbatore International Airport (CJB) located in Peelamedu is the primary gateway for business travelers, tourists heading to Nilgiris, and pilgrims visiting Isha Foundation.',
       'Get Taxi Kovai accepts airport transfer requests at all hours. Dispatch confirms vehicle availability, fare and pickup arrangements for each request.',
       'Our Airport Rates: local Sedan ₹80 base + ₹28/km or SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km (airport toll charges extra as applicable).',
-      'Share your flight number and scheduled arrival time when requesting an airport pickup. Dispatch will confirm the pickup arrangement; do not assume live flight tracking.',
+      'Share your flight number and scheduled arrival time when requesting an airport pickup so dispatch can coordinate the arrangement.',
       'Book your airport cab in seconds by calling +91 90437 00334!'
     ]
   },
