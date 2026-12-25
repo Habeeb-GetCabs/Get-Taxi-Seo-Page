@@ -1,0 +1,50 @@
+name: Branch Validation (No Deployment)
+
+on:
+  push:
+    branches:
+      - replica-skill-improvements
+
+permissions:
+  contents: read
+
+concurrency:
+  group: branch-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Regenerate tariff-driven static pages
+        run: npx tsx generate-all-pages.js
+
+      - name: Run conversion tracking regression tests
+        run: node tests/conversion-tracking.test.mjs
+
+      - name: Run enquiry persistence regression tests
+        run: npx tsx tests/enquiries-persistence.test.ts
+
+      - name: Validate browser JavaScript syntax
+        run: node --check public/js/consent-manager.js && node --check public/js/conversion-tracking.js
+
+      - name: TypeScript type check
+        run: npm run lint
+
+      - name: Build Vite application
+        run: npx vite build
+
+      - name: Verify consent gating in built HTML
+        run: node tests/consent-build.test.mjs
