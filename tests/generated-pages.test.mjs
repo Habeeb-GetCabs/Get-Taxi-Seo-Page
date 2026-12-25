@@ -34,7 +34,7 @@ for (const file of htmlFiles) {
   const html = read(file);
   const staleContentPattern = /₹16\/km|₹350\/hour|₹300\/hour|4\s*Hrs?[^<]{0,80}₹1,450|8\s*Hrs?[^<]{0,80}₹2,850|12\s*Hrs?[^<]{0,80}₹4,250|50,000\+|4\.9-star|Fast 10-Min Doorstep Pickup|10-to-15 minute doorstep cab pickup|prompt 15-minute doorstep pickups|Free Cancellation Anytime|hill charge \(Sedan ₹300 \/ SUV ₹500\)|Live Cab Dispatch|24\/7 Pickup|24\/7 flight tracking|instant doorstep pickup/i;
   const staleContentMatch = html.match(staleContentPattern);
-  assert.equal(staleContentMatch, null, `${file} contains stale copy: ${staleContentMatch?.[0] ?? 'unknown match'}`);
+  assert.equal(staleContentMatch, null, `${file} contains stale copy: ${staleContentMatch?.[0] ?? 'unknown match'}; context: ${staleContentMatch ? html.slice(Math.max(0, staleContentMatch.index - 250), staleContentMatch.index + 350) : ''}`);
   const canonicalTags = [...html.matchAll(/<link[^>]+rel=["']canonical["'][^>]+>/gi)].map((m) => m[0]);
   assert.match(html, /<title>[^<]{5,}<\/title>/i, `${file} should have a descriptive title`);
   assert.match(html, /<meta[^>]+name=["']description["'][^>]+content=["'][^"']{20,}["']/i, `${file} should have a useful meta description`);
