@@ -82,11 +82,11 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({ onSelectVehicle })
                   <div className="pt-3 border-t border-slate-100 text-xs space-y-1.5 font-medium">
                     <div className="flex justify-between">
                       <span className="text-slate-500">Round Trip Rate:</span>
-                      <span className="font-bold text-slate-950">₹{vehicle.ratePerKmRoundTrip}/km</span>
+                      <span className="font-bold text-slate-950">{vehicle.id === 'sedan' ? '₹15/km' : vehicle.id === 'suv' ? '₹20/km' : 'Call for quote'}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">One-way minimum / driver bata:</span>
-                      <span className="font-bold text-slate-800">{vehicle.minKmOneWay} km / ₹{vehicle.driverBataPerDay}</span>
+                      <span className="font-bold text-slate-800">{vehicle.id === 'sedan' || vehicle.id === 'suv' ? '130 km / ₹500' : 'Confirm with dispatch'}</span>
                     </div>
                   </div>
                 </div>
