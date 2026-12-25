@@ -52,7 +52,7 @@ function getHeader(activePage = '') {
           +91 ${PHONE_DISPLAY}
         </a>
         <span class="text-slate-700 hidden sm:inline">|</span>
-        <span class="hidden sm:inline text-slate-400">Fast 10-Min Doorstep Pickup* <span class="text-[10px] text-slate-500">(*Corp. Limits)</span></span>
+        <span class="hidden sm:inline text-slate-400">Pickup Timing Confirmed by Dispatch</span>
       </div>
     </div>
   </div>
@@ -272,7 +272,7 @@ function getFooter() {
             </div>
             <div class="pt-3">
               <a href="${PHONE_HREF}" data-conversion-intent="call" data-cta-location="footer_button" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">
-                Call For Instant Cab
+                Call to Book a Cab
               </a>
             </div>
           </div>
@@ -283,7 +283,7 @@ function getFooter() {
       <div class="py-6 border-t border-slate-900 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-500">
         <div>
           <p class="text-slate-400 font-medium leading-relaxed">
-            * Fast 10-Min Doorstep Pickup: Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.
+            * Pickup timing is confirmed by dispatch based on location and vehicle availability.
           </p>
           <p class="text-slate-400 font-medium leading-relaxed mt-1">
             Tariffs: Local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km. One-way: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (130 km minimum). Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Hourly: ₹375/hour (1–2h), ₹350/hour (3–4h), ₹300/hour (5–12h); 10 km free/hour, extra km ₹20. Multi-day tours: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500), no driver bata.
@@ -303,7 +303,7 @@ function getFooter() {
         <p>© ${new Date().getFullYear()} Get Taxi Kovai (gettaxikovai.in). All rights reserved. Registered Call Taxi In Coimbatore, TN.</p>
         <div class="flex items-center gap-2 text-slate-400">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>Zero Advance Required • Pay After Ride (Cash/UPI) • Free Cancellation Anytime</span>
+          <span>Zero Advance Required • Pay After Ride (Cash/UPI) • Cancellation Terms Shared at Booking</span>
         </div>
       </div>
     </div>
