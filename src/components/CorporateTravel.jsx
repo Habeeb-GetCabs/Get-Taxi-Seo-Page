@@ -75,7 +75,7 @@ export const CorporateTravel = ({ onBookCorporate = undefined }) => {
       period: 'Point-to-Point Terminal Chauffeur',
       overageRules: [
         'Complimentary Live Flight Tracking',
-        '45-Minute Buffer Waiting at Terminal',
+        'Airport waiting time confirmed at booking',
         'Nameboard Greeting at CJB Arrival',
         'All Tolls & Parking at Actuals',
       ],
@@ -261,10 +261,10 @@ export const CorporateTravel = ({ onBookCorporate = undefined }) => {
               <span>Need Monthly Fleet Billing or Dedicated Dispatch?</span>
             </div>
             <h4 className="text-lg sm:text-xl font-bold text-white">
-              Instant Corporate Rates & GST Quotations
+              Corporate Rates & GST Quotations
             </h4>
             <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl">
-              Get an itemized commercial proposal within 15 minutes. We support electronic billing, daily driver logs, and direct corporate bank transfers.
+              Request an itemized commercial proposal through WhatsApp or phone. Billing and reporting requirements can be confirmed during onboarding.
             </p>
           </div>
 
