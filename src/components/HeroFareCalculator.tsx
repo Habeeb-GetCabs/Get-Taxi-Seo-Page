@@ -254,8 +254,8 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
       return {
         chargedKm: distanceCap,
         ratePerKm: 0,
-        baseFare: hours <= 2 ? hours * 375 : 750,
-        driverBata: hours > 2 ? (hours - 2) * 350 : 0,
+        baseFare: totalLocalFare,
+        driverBata: 0,
         estimatedTolls: 0,
         totalFare: totalLocalFare,
         isCustomQuote: false,
