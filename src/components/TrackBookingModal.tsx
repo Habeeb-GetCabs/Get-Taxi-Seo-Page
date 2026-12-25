@@ -117,14 +117,10 @@ export const TrackBookingModal: React.FC<TrackBookingModalProps> = ({
                       </span>
                     </div>
                     <span className={`text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 border shadow-sm ${
-                      searchedResult.status === 'pending'
-                        ? 'bg-amber-100 text-amber-900 border-amber-300'
-                        : searchedResult.status === 'completed'
-                        ? 'bg-slate-100 text-slate-800 border-slate-300'
-                        : 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                      'bg-amber-100 text-amber-900 border-amber-300'
                     }`}>
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      {searchedResult.status === 'pending' ? 'Awaiting Dispatch Confirmation' : searchedResult.status === 'completed' ? 'Completed' : 'Confirmed'}
+                      Request Saved on This Device
                     </span>
                   </div>
 
@@ -144,7 +140,7 @@ export const TrackBookingModal: React.FC<TrackBookingModalProps> = ({
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-500 block text-[10px] uppercase font-bold">Vehicle Reserved</span>
+                      <span className="text-slate-500 block text-[10px] uppercase font-bold">Requested Vehicle</span>
                       <span className="font-black text-amber-700">{searchedResult.vehicleName}</span>
                     </div>
                   </div>
