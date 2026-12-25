@@ -243,8 +243,8 @@ export default function App() {
       <section className="bg-white border-y border-slate-200 py-10 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <span className="text-2xl sm:text-4xl font-black text-slate-950 block mb-1">6,000+</span>
-            <span className="text-xs text-slate-600 font-bold uppercase tracking-wider">Satisfied Customers</span>
+            <span className="text-2xl sm:text-4xl font-black text-slate-950 block mb-1" >24/7</span>
+            <span className="text-xs text-slate-600 font-bold uppercase tracking-wider" >Booking Desk</span>
           </div>
           <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm">
             <span className="text-2xl sm:text-4xl font-black text-slate-950 block mb-1">10 Mins</span>
@@ -255,8 +255,8 @@ export default function App() {
             <span className="text-xs text-slate-600 font-bold uppercase tracking-wider">Call Taxi In Coimbatore</span>
           </div>
           <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <span className="text-2xl sm:text-4xl font-black text-slate-950 block mb-1">4.9 ★</span>
-            <span className="text-xs text-slate-600 font-bold uppercase tracking-wider">Verified Customer Rating</span>
+            <span className="text-2xl sm:text-4xl font-black text-slate-950 block mb-1" >4.6 ★</span>
+            <span className="text-xs text-slate-600 font-bold uppercase tracking-wider" >Google Rating • 9 Reviews</span>
           </div>
         </div>
       </section>
