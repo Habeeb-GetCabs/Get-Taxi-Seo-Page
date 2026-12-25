@@ -250,6 +250,7 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
               <input
                 ref={pickupInputRef}
                 type="text"
+                aria-label="Pickup location"
                 placeholder="Enter pickup location (e.g. Coimbatore)"
                 value={pickupLocation}
                 onChange={(e) => setPickupLocation(e.target.value)}
@@ -265,6 +266,7 @@ export const DistanceMatrix: React.FC<DistanceMatrixProps> = ({ onQuickBookRoute
               <input
                 ref={dropInputRef}
                 type="text"
+                aria-label="Drop location"
                 placeholder="Enter drop location (e.g. Ooty)"
                 value={dropLocation}
                 onChange={(e) => setDropLocation(e.target.value)}
