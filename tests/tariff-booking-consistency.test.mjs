@@ -25,6 +25,9 @@ assert.match(hero, /const calculateLocalPackageFare = \(hours: number\): number 
 assert.match(hero, /const extraKm = Math\.max\(0, actualKm - includedKm\);/, "Hourly calculator should charge only distance above the included allowance");
 assert.match(hero, /₹20\/km/, "Hourly calculator should disclose the approved extra-distance rate");
 assert.match(hero, /isAirportPickup/, "Fixed-route matching must distinguish airport pickups from city pickups");
+assert.match(hero, /setPickupIsSelected\(true\)/, "Preset pickup hubs should trigger verified route-distance lookup");
+assert.match(hero, /setDropIsSelected\(true\)/, "Preset drop hubs should trigger verified route-distance lookup");
+assert.doesNotMatch(hero, /Estimated All-Inclusive Fare/, "Fare summary must not imply tolls and permits are included");
 
 assert.doesNotMatch(booking, /Fast 10-Min Doorstep Pickup|Free Cancellation Anytime|Prompt 10-min doorstep pickup/, "Booking message must not promise unsupported pickup or cancellation terms");
 assert.match(booking, /Save Booking Request/, "Local-only form must not claim that the taxi booking is confirmed");
