@@ -35,6 +35,14 @@ jobs:
 
       - name: Regenerate tariff-driven static pages
         run: npx tsx generate-all-pages.js
+      - name: Validate generated-page pricing and trust claims
+        run: node tests/generated-pages.test.mjs
+
+      - name: Validate route-distance safeguards
+        run: node tests/fare-distance-guards.test.mjs
+
+      - name: Validate tariff and booking consistency
+        run: node tests/tariff-booking-consistency.test.mjs
 
       - name: Run conversion tracking regression tests
         run: node tests/conversion-tracking.test.mjs
