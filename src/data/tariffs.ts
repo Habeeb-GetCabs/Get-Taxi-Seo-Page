@@ -1,47 +1,6 @@
 import { Review } from '../types';
 
-export const INITIAL_REVIEWS: Review[] = [
-  {
-    id: 'rev-1',
-    name: 'Karthik Subramanian',
-    location: 'Peelamedu, Coimbatore',
-    rating: 5,
-    tripTitle: 'Coimbatore to Ooty 2-Day Trip',
-    comment: 'Booked an Innova Crysta for our family trip to Ooty with Get Taxi Kovai. The driver (Ramesh) was extremely professional on the 36 hairpin bends. Car was spotless clean and fare was transparent and the driver handled the hill route professionally!',
-    date: 'August 18, 2026',
-    verified: true,
-  },
-  {
-    id: 'rev-2',
-    name: 'Priya Sundaram',
-    location: 'Bangalore (Visiting Isha Yoga)',
-    rating: 5,
-    tripTitle: 'Airport to Isha Foundation & Marudhamalai',
-    comment: 'Punctual pickup right at CJB airport arrival gates. Driver helped with luggage and waited patiently while we visited Adiyogi and Dhyanalinga. Pricing was completely transparent! Call +91 90437 00334 recommended.',
-    date: 'August 12, 2026',
-    verified: true,
-  },
-  {
-    id: 'rev-3',
-    name: 'Dr. Anand Kumar',
-    location: 'Gandhipuram, Coimbatore',
-    rating: 5,
-    tripTitle: 'One-Way Drop to Chennai',
-    comment: 'Needed an urgent night drop cab to Chennai. Sedan arrived within 15 minutes of WhatsApp booking (+91 90437 00334). Charged current published one-way fare + driver bata with zero return km fee. Excellent service!',
-    date: 'August 04, 2026',
-    verified: true,
-  },
-  {
-    id: 'rev-4',
-    name: 'Meenakshi & Family',
-    location: 'Tiruppur',
-    rating: 5,
-    tripTitle: 'Valparai 40 Hairpin Bend Tour',
-    comment: 'Great 14-seater Tempo Traveller experience for our family reunion with Get Taxi Kovai. Clean AC, great music system, and the driver knew every secret viewpoint near Aliyar dam.',
-    date: 'July 29, 2026',
-    verified: true,
-  },
-];
+export const INITIAL_REVIEWS: Review[] = [];
 
 export interface RouteCard {
   id: string;
