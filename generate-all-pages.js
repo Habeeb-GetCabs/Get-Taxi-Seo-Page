@@ -2401,7 +2401,7 @@ function generateIndividualTourPage(tour) {
           <div class="bg-slate-900/80 backdrop-blur-xs px-4 py-2 rounded-xl border border-slate-800">
             <span class="text-[11px] text-slate-400 block">${tour.durationDays > 1 ? "Tour Fare Formula" : "Starting From"}</span>
             <span class="text-2xl font-black text-amber-400">${tour.durationDays > 1 ? "₹2,000/day + ₹12/km" : "₹" + tour.startingPrice.toLocaleString()}</span>
-            ${tour.durationDays > 1 ? `<p class="text-xs text-slate-300 mt-1">Hill charge: Sedan ₹300 / SUV ₹500. No driver bata.</p>` : ""}
+            ${tour.durationDays > 1 ? `<p class="text-xs text-slate-300 mt-1">Hill charge: Sedan ₹400 / SUV ₹500. No driver bata.</p>` : ""}
           </div>
           <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20book%20the%20${encodeURIComponent(tour.title)}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tour_hero" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg transition">
             <span>Book Tour on WhatsApp</span>
@@ -2524,7 +2524,7 @@ function generateIndividualTourPage(tour) {
 
   return generateHtmlPage({
     title: `${tour.title} | Get Taxi Kovai`,
-    description: `${tour.title} from Coimbatore. ${tour.subtitle}. Multi-day tour fare: (days × ₹2,000) + (total km × ₹12) + hill charge (Sedan ₹300 / SUV ₹500), no driver bata. Call +91 90437 00334.`,
+    description: `${tour.title} from Coimbatore. ${tour.subtitle}. Multi-day tour fare: (days × ₹2,000) + (total km × ₹12) + hill charge (Sedan ₹400 / SUV ₹500), no driver bata. Call +91 90437 00334.`,
     keywords: `${tour.title}, Coimbatore to ${tour.destinationsCovered[0]} taxi, ${tour.category} tour Kovai, outstation cab Coimbatore`,
     canonicalUrl,
     activeNav: 'tours',
