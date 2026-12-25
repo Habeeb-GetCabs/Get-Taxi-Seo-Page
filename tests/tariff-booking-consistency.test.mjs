@@ -12,6 +12,7 @@ const booking = read("src/components/BookingModal.tsx");
 const history = read("src/components/TrackBookingModal.tsx");
 const app = read("src/App.tsx");
 const matrix = read("src/components/DistanceMatrix.tsx");
+const fleet = read("src/components/FleetShowcase.tsx");
 
 const generators = [homeGenerator, discoveryGenerator, legalGenerator, staticBuilder].join("\n");
 assert.doesNotMatch(generators, /₹16\/km|₹25\/km \+ ₹500|₹350\/hour|₹300\/hour|₹1,450|₹2,850|₹4,250/, "Generated source must not advertise outdated or unapproved tariffs");
@@ -30,5 +31,7 @@ assert.match(history, /Request Saved on This Device/, "Booking history must not 
 assert.doesNotMatch(app, /distanceFromCbeKm : 100/, "Quick booking must not invent a 100 km fallback");
 assert.match(app, /hasVerifiedDistance/, "Quick booking must require a known distance before calculating an estimate");
 assert.match(matrix, /const isAirportOrigin/, "Distance Matrix must distinguish airport and city-centre origins");
+assert.doesNotMatch(fleet, /vehicle\.image|vehicle\.fallbackImage|GPS-enabled|verified professional local drivers/, "Fleet cards must not render outdated vehicle artwork or unsupported driver claims");
+assert.match(legalGenerator, /Last Updated: December 25, 2026/, "Legal pages should show the current review date");
 
 console.log("PASS: tariff consistency, booking truthfulness, and route-origin safeguards");
