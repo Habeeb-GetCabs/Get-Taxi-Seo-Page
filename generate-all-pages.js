@@ -92,11 +92,11 @@ function generateHomePage() {
           
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
             Call Taxi In Coimbatore <br class="hidden sm:inline" />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-500">Fast 10-Min Doorstep Pickup*</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-500">Pickup Timing Confirmed by Dispatch</span>
           </h1>
 
           <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-            Experience reliable, transparent taxi travel with Coimbatore’s premier call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Rentals (from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs)). local and outstation travellers, professional drivers, and clear fare rules.
+            Experience reliable, transparent taxi travel with Coimbatore call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Rentals (from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs)). local and outstation travellers, professional drivers, and clear fare rules.
             <span class="block text-xs text-slate-400 mt-1">*Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.</span>
           </p>
 
@@ -127,7 +127,7 @@ function generateHomePage() {
               <p class="text-xs text-slate-400">Anytime</p>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
-              <p class="text-amber-400 font-extrabold text-sm">10 Mins</p>
+              <p class="text-amber-400 font-extrabold text-sm">24/7</p>
               <p class="text-xs text-slate-400">Doorstep Pickup*</p>
             </div>
           </div>
@@ -139,7 +139,7 @@ function generateHomePage() {
             <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
               <div>
                 <h3 class="text-lg font-black text-slate-900 tracking-tight">Call Taxi In Coimbatore Booking</h3>
-                <p class="text-xs text-slate-500">Fast 10-minute doorstep pickup across Coimbatore</p>
+                <p class="text-xs text-slate-500">Pickup timing confirmed by dispatch</p>
               </div>
               <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">24/7 Live</span>
             </div>
@@ -250,7 +250,7 @@ function generateHomePage() {
           <h3 class="text-lg font-bold text-slate-900 mb-1">Local City Cabs</h3>
           <p class="text-xs text-slate-500 mb-4">Gandhipuram, RS Puram, Peelamedu, IT Parks</p>
           <div class="space-y-2 text-sm border-t border-slate-200 pt-3">
-            <div class="flex justify-between"><span class="text-slate-600">Doorstep Pickup:</span> <strong class="text-slate-900">15 Mins</strong></div>
+            <div class="flex justify-between"><span class="text-slate-600">Doorstep Pickup:</span> <strong class="text-slate-900">By Dispatch</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">Surge Pricing:</span> <strong class="text-emerald-700 font-bold">ZERO Surge</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">Air Conditioning:</span> <strong class="text-slate-900">100% AC Fleet</strong></div>
           </div>
@@ -468,7 +468,7 @@ function generateHomePage() {
         <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 hover:border-amber-400/50 transition">
           <div class="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-2xl font-bold mb-4">👔</div>
           <h3 class="text-lg font-bold text-white mb-2">Dedicated Direct Driver</h3>
-          <p class="text-sm text-slate-300">Zero call center delays. Direct chauffeur coordination with prompt doorstep reporting 15 mins ahead of pickup.</p>
+          <p class="text-sm text-slate-300">Zero call center delays. Direct chauffeur coordination with pickup timing confirmed after the booking request is accepted.</p>
         </div>
         <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 hover:border-amber-400/50 transition">
           <div class="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-2xl font-bold mb-4">🚘</div>
@@ -829,7 +829,7 @@ function generateHomePage() {
   <section class="py-16 bg-slate-950 text-white text-center relative overflow-hidden">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
       <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Ready to Ride? Book Your Cab in 60 Seconds</h2>
-      <p class="text-slate-300 text-base max-w-2xl mx-auto">Call or WhatsApp our 24/7 booking desk at <strong>+91 90437 00334</strong> for prompt 24/7 doorstep dispatch anywhere in Coimbatore.</p>
+      <p class="text-slate-300 text-base max-w-2xl mx-auto">Call or WhatsApp our 24/7 booking desk at <strong>+91 90437 00334</strong> for booking support available 24/7; pickup timing is confirmed by dispatch.</p>
       <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
         <a href="${PHONE_HREF}" class="px-8 py-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-base shadow-lg transition">
           📞 Call +91 90437 00334
@@ -1455,7 +1455,7 @@ function generateTariffsPage() {
           🚗 Clean Commercial AC Fleet
         </div>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Fleet & Service Options</h2>
-        <p class="text-sm text-slate-300 mt-1">Book clean, air-conditioned vehicles with professional chauffeurs. Instant quote on WhatsApp.</p>
+        <p class="text-sm text-slate-300 mt-1">Book clean, air-conditioned vehicles with professional chauffeurs. Request a quote on WhatsApp.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1478,7 +1478,7 @@ function generateTariffsPage() {
               </ul>
             </div>
             <a href="https://wa.me/91${PHONE_NUMBER}?text=Hello%20Get%20Taxi%20Kovai%2C%20I%20want%20to%20get%20a%20fare%20quote%20for%20a%20${encodeURIComponent(v.name)}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tariffs_fleet_card" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs text-center shadow-md transition font-syne uppercase tracking-wider">
-              Get Instant Quote on WhatsApp
+              Request Quote on WhatsApp
             </a>
           </div>
           `;
@@ -1546,7 +1546,7 @@ function generateTariffsPage() {
   <section class="py-12 bg-slate-950 text-white text-center">
     <div class="max-w-3xl mx-auto px-4 space-y-4">
       <h3 class="text-2xl font-bold">Have custom travel requirements or bulk fleet needs?</h3>
-      <p class="text-sm text-slate-400">Speak directly with our Call Taxi In Coimbatore dispatch desk for instant customized quotes.</p>
+      <p class="text-sm text-slate-400">Speak directly with our Call Taxi In Coimbatore dispatch desk for customized quotes.</p>
       <div class="flex justify-center gap-3 pt-2">
         <a href="${PHONE_HREF}" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">Call +91 90437 00334</a>
         <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="tariffs_bottom_cta" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">WhatsApp Us</a>
@@ -2720,7 +2720,7 @@ function generateAboutPage() {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": "About Get Taxi Kovai",
-    "description": "About Get Taxi Kovai - Coimbatore's premier 24/7 call taxi service founded on transparent pricing, verified drivers, and prompt doorstep pickup.",
+    "description": "About Get Taxi Kovai - Coimbatore's premier 24/7 call taxi service founded on transparent pricing, professional local drivers, and pickup timing confirmed by dispatch.",
     "url": `${SITE_URL}/about.html`
   };
 
@@ -2810,7 +2810,7 @@ function generateContactPage() {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">24/7 Help Desk</span>
       <h1 class="text-4xl sm:text-5xl font-black tracking-tight mt-3 text-white">Contact & Quick Cab Booking</h1>
-      <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mt-3">We are available 24 hours a day, 365 days a year for instant cab dispatch across Coimbatore.</p>
+      <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mt-3">Our booking desk is available 24 hours a day, 365 days a year. Pickup timing is confirmed by dispatch based on location and vehicle availability.</p>
     </div>
   </section>
 
@@ -2842,7 +2842,7 @@ function generateContactPage() {
               <div class="flex items-start gap-3">
                 <span class="text-emerald-500 text-lg">💬</span>
                 <div>
-                  <strong class="text-slate-900 block">Instant WhatsApp Dispatch:</strong>
+                  <strong class="text-slate-900 block">WhatsApp Booking Support:</strong>
                   <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="contact_sidebar" class="text-emerald-600 font-bold hover:underline">Click to Chat on WhatsApp</a>
                 </div>
               </div>
@@ -2862,7 +2862,7 @@ function generateContactPage() {
         <div class="lg:col-span-7">
           <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200">
             <h2 class="text-2xl font-bold text-slate-900 mb-1">Book Your Cab Online</h2>
-            <p class="text-xs text-slate-500 mb-6">Fill in your trip details to send an instant reservation directly to our dispatch desk.</p>
+            <p class="text-xs text-slate-500 mb-6">Fill in your trip details to submit an enquiry. Dispatch confirmation follows after review.</p>
 
             <form id="contact-booking-form" class="space-y-4 text-sm">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -3092,7 +3092,7 @@ function generateContactPage() {
 
   return generateHtmlPage({
     title: 'Contact & 24/7 Cab Booking | Get Taxi Kovai +91 90437 00334',
-    description: 'Contact Get Taxi Kovai for 24/7 taxi booking in Coimbatore. Call +91 90437 00334 or message on WhatsApp for 15-minute doorstep dispatch.',
+    description: 'Contact Get Taxi Kovai for 24/7 taxi booking in Coimbatore. Call +91 90437 00334 or message on WhatsApp with pickup timing confirmed by dispatch.',
     keywords: 'Contact Get Taxi Kovai, Coimbatore taxi phone number, call taxi +91 90437 00334, book taxi Gandhipuram',
     canonicalUrl: `${SITE_URL}/contact.html`,
     activeNav: 'contact',
