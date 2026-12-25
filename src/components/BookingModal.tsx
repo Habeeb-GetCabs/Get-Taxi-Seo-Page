@@ -133,7 +133,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       `*Pickup Date & Time:* ${b.pickupDate} at ${b.pickupTime}\n` +
       `*Pickup Address:* ${b.pickupAddress}\n` +
       (b.totalFare > 0 ? `*Total Fare Quote:* ₹${b.totalFare.toLocaleString('en-IN')}\n\n` : `*Fare Quote:* Best Rate on Confirmation\n\n`) +
-      `*Terms:* Zero Advance • Pay Cash/UPI After Ride • Fast 10-Min Doorstep Pickup\n\n` +
+      `*Payment:* Confirm with dispatch before travel\n` +
+      `*Pickup timing:* Subject to driver availability and dispatch confirmation\n` +
+      `*Cancellation:* Applicable terms will be shared at confirmation\n\n` +
       `Please confirm driver & vehicle registration details!`;
 
     return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(text)}`;
@@ -163,7 +165,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 {confirmedBooking ? 'Booking Request Saved' : 'Complete Your Cab Booking'}
               </h3>
               <p className="text-xs text-slate-500 font-medium">
-                {confirmedBooking ? `Booking Reference: ${confirmedBooking.id}` : 'Fast 1-minute doorstep dispatch in Coimbatore'}
+                {confirmedBooking ? `Booking Reference: ${confirmedBooking.id}` : 'Your request will be sent to dispatch for confirmation'}
               </p>
             </div>
           </div>
@@ -194,15 +196,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             <div className="grid grid-cols-3 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-center text-[11px] font-bold text-slate-700">
               <div className="flex flex-col items-center gap-1">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Zero Advance</span>
+                <span>Fare Confirmed</span>
               </div>
               <div className="flex flex-col items-center gap-1">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Pay After Ride</span>
+                <span>Payment Options</span>
               </div>
               <div className="flex flex-col items-center gap-1">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Free Cancellation</span>
+                <span>Cancellation Terms Apply</span>
               </div>
             </div>
 
