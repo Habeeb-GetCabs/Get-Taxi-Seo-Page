@@ -1,0 +1,16 @@
+# Open and resolved findings
+
+| ID | Severity | Finding | Status | Evidence / action |
+|---|---|---|---|---|
+| B01 | High | Hero and Distance Matrix could use generic fallback distances for unknown routes, producing misleading fares. | Fixed on branch; latest CI pending | Hero now uses Google driving distance, known Coimbatore-origin route fallbacks, or requires custom KM. Distance Matrix no longer defaults unknown routes to 130 km. |
+| B02 | High | Vehicle cards could show the selected vehicle's fare for other vehicles; round-trip cards used stale rates, bata and estimated tolls. | Fixed on branch; latest CI pending | Cards now show a fare only for the selected published Sedan/SUV, and quote-only vehicles show Call for Quote. |
+| B03 | High | Hourly calculator and public hourly rate card disagree for rentals longer than four hours; extra-kilometre calculation is not implemented in the calculator. | Open — owner tariff confirmation required | Do not publish or calculate a definitive 3–12 hour price until the owner confirms tiers and extra-km policy. |
+| B04 | High | Review section included sample testimonials marked verified despite local-only submissions; structured data advertised unsupported rating/count. | Fixed on branch | Removed sample testimonials and local review form; link to live Google profile; removed aggregate rating markup. |
+| B05 | High | Website claimed 4.9/5, 1,840 reviews and 6,000+ customers, while connected Google profile reports 4.6/5 from 9 reviews. | Fixed on branch | Updated the visible snapshot to the verified Google profile data and dated it 25 Dec 2026. |
+| B06 | High | Several old tariff values remained in footer, corporate copy, schema and generated vehicle cards. | Fixed on branch; generated-page regression test added | Updated published Sedan/SUV rates and made unapproved vehicle categories quote-only. |
+| B07 | Medium | Hero/header copy promised 5–10 minute or 15-minute pickup, free cancellation at any time, and instant dispatch without evidence. | Fixed on branch | Replaced with dispatch-confirmed pickup timing and cancellation terms shared at booking. |
+| B08 | Medium | Main booking modal saves to localStorage and then opens WhatsApp; it is not the same as the Firestore enquiry form. | Documented; product decision pending | UI says local-only and not dispatch-confirmed. Contact page posts to the server enquiry API. |
+| B09 | Medium | Fixed-route matching uses string aliases and can be brittle with formatted Google addresses. | Open | Expand route alias tests and validate common origin/drop variants. |
+| B10 | Medium | Vehicle and destination image licensing/visible branding has not been fully audited. | Open | Inspect every asset and replace anything not clearly owned, licensed, or brand-safe. |
+| B11 | Medium | Live Firestore/API configuration and end-to-end form delivery have not been tested against staging. | Open | Unit tests use a transactional memory repository; do not write test records to production. |
+| B12 | Medium | Mobile/desktop booking, WhatsApp, Places/Distance Matrix, keyboard and screen-reader flows have not had manual device verification. | Open | Complete the manual matrix in `test-plan.md` before sign-off. |
