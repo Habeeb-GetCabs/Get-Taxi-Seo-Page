@@ -2862,7 +2862,7 @@ function generateContactPage() {
         <div class="lg:col-span-7">
           <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200">
             <h2 class="text-2xl font-bold text-slate-900 mb-1">Book Your Cab Online</h2>
-            <p class="text-xs text-slate-500 mb-6">Fill in your trip details to submit an enquiry. Dispatch confirmation follows after review.</p>
+            <p class="text-xs text-slate-500 mb-6">Fill in your trip details to submit an enquiry. This is an enquiry, not a confirmed taxi booking. Dispatch will contact you to confirm availability.</p>
 
             <form id="contact-booking-form" class="space-y-4 text-sm">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
