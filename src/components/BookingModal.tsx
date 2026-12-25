@@ -501,10 +501,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {/* Micro-Trust Badges */}
             <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 font-semibold">
               <span className="flex items-center gap-1 text-emerald-700">
-                <CheckCircle2 className="w-4 h-4" /> Zero Advance Required
+                <CheckCircle2 className="w-4 h-4" /> Payment terms confirmed by dispatch
               </span>
               <span className="flex items-center gap-1 text-emerald-700">
-                <CheckCircle2 className="w-4 h-4" /> Pay After Ride (Cash/UPI)
+                <CheckCircle2 className="w-4 h-4" /> Payment options confirmed before travel
               </span>
               <span className="flex items-center gap-1 text-emerald-700">
                 <CheckCircle2 className="w-4 h-4" /> Cancellation Terms Apply
