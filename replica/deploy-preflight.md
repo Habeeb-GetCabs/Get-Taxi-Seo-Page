@@ -11,7 +11,7 @@
 ## Required before merge
 
 - [ ] All 11 adaptation stages reviewed and their evidence/artifacts recorded.
-- [ ] Owner confirms the hourly-rental tariff.
+- [x] Publish only the confirmed hourly Sedan 1–2 hour rate; longer packages remain quote-only until approved.
 - [ ] Customer trust claims and remaining operational promises are substantiated or removed.
 - [ ] Automated branch validation passes on the latest commit.
 - [ ] Manual mobile and desktop booking/WhatsApp checks pass.
