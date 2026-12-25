@@ -20,7 +20,7 @@ Product response already underway:
 - State that tolls and applicable permits are extra.
 - Avoid applying fixed route prices and per-kilometre formulas together.
 - Use quote-only messaging for vehicle categories whose tariffs have not been approved.
-- Keep the hourly rate blocked until its tiers are confirmed.
+- Publish the confirmed Sedan 1–2 hour hourly rate only; longer packages remain quote-only until supported by approved rates.
 
 ## Evidence policy
 
