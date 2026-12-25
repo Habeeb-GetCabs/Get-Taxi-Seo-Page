@@ -96,7 +96,7 @@ function generateHomePage() {
           </h1>
 
           <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-            Experience reliable, transparent taxi travel with Coimbatore call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Sedan rentals from ₹375/hour for 1–2 hours; longer rentals by confirmed quote. local and outstation travellers, professional drivers, and clear fare rules.
+            Experience reliable, transparent taxi travel with Coimbatore call taxi service. Local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Sedan rentals from ₹375/hour for 1–2 hours; longer rentals by confirmed quote. for local and outstation travel, with clear fare rules and dispatch-confirmed pickup timing.
             <span class="block text-xs text-slate-400 mt-1">*Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.</span>
           </p>
 
@@ -1365,7 +1365,7 @@ function generateHomePage() {
 
   return generateHtmlPage({
     title: 'Call Taxi In Coimbatore | Get Taxi Kovai +91 90437 00334 | Fast Pickup',
-    description: 'Book Call Taxi In Coimbatore with Get Taxi Kovai. Prompt doorstep pickup across Coimbatore, instant local city rides, Hourly rentals from ₹375, and One-Way drops from ₹17/km. Call +91 90437 00334!',
+    description: 'Book Call Taxi In Coimbatore with Get Taxi Kovai. Request local pickups, hourly Sedan rentals from ₹375 for 1–2 hours, and One-Way drops from ₹17/km. Pickup timing is confirmed by dispatch. Call +91 90437 00334!',
     keywords: 'Call Taxi In Coimbatore, Get Taxi Kovai, taxi in Coimbatore, Coimbatore airport cab, Ooty drop taxi, outstation cabs Coimbatore, hourly rental cab Coimbatore, Kovai call taxi +91 90437 00334',
     canonicalUrl: `${SITE_URL}/`,
     activeNav: 'home',
@@ -2691,7 +2691,7 @@ function generateIndividualBlogPostPage(post) {
       <!-- Booking CTA Box -->
       <div class="mt-12 bg-slate-900 text-white rounded-2xl p-8 text-center space-y-4">
         <h2 class="text-2xl font-bold tracking-tight">Need a Reliable Cab in Coimbatore?</h2>
-        <p class="text-sm text-slate-300 max-w-xl mx-auto">Get Taxi Kovai provides 24/7 doorstep pickup across Coimbatore with zero surge pricing. Call or WhatsApp +91 90437 00334 now!</p>
+        <p class="text-sm text-slate-300 max-w-xl mx-auto">Get Taxi Kovai provides 24/7 booking assistance across Coimbatore. Pickup timing is confirmed by dispatch. Call or WhatsApp +91 90437 00334.</p>
         <div class="flex flex-wrap justify-center gap-3 pt-2">
           <a href="${PHONE_HREF}" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">Call +91 90437 00334</a>
           <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="blog_post_cta" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">Book on WhatsApp</a>
@@ -2770,7 +2770,7 @@ function generateAboutPage() {
               <div class="flex items-start gap-3">
                 <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold flex-shrink-0">3</span>
                 <div>
-                  <h4 class="font-bold text-slate-900">Prompt Doorstep Pickup</h4>
+                  <h4 class="font-bold text-slate-900">Pickup Timing Confirmed by Dispatch</h4>
                   <p class="text-xs text-slate-500">Dedicated dispatch desks across Gandhipuram, Peelamedu, RS Puram, and Saravanampatti.</p>
                 </div>
               </div>
