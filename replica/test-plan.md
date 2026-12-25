@@ -17,7 +17,7 @@ Checks:
 - `npx vite build`
 - `node tests/consent-build.test.mjs`
 
-Run `51802986422` completed successfully on code commit `1a0f82734efbfa11d22ebbadced67f750ed69a4a`. It passed static generation, generated-page checks, route-distance safeguards, tariff/booking consistency, conversion tracking, enquiry persistence, JS syntax, TypeScript, Vite build, and consent gating. Subsequent commits updated audit documentation only. The workflow validates the development branch and has no deployment steps.
+Run `51822802276` completed successfully on code commit `2f9f1fd24a851d71b92f64a68f4a751f1ed3ca1f`. It passed static generation, generated-page pricing/trust checks, route-distance safeguards, tariff/booking consistency, conversion tracking, enquiry persistence, JS syntax, TypeScript, Vite build, and consent gating. The workflow validates only `replica-skill-improvements` and contains no deployment steps. Any later code changes must be revalidated.
 
 ## Manual test matrix — required before DONE
 
