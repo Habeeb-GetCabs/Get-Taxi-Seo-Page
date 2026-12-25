@@ -21,14 +21,6 @@ export const FIXED_ROUTE_CARDS: RouteCard[] = [
     attractions: ['Manneeswarar Temple', 'Sathy Highway Corridor', 'Textile & Poultry Units'],
   },
   {
-    id: 'r2',
-    route: 'Isha Yoga Center (Full-Day Package)',
-    distance: 'Up to 100 KM / 10 Hrs',
-    fare: 3000,
-    description: 'Private full-day Spiritual & Heritage Tour from Coimbatore covering Perur Pateeswarar Temple, Marudhamalai Temple, and Isha Yoga Center (or ₹3,500 for 12 Hrs / 120 KM Adiyogi + Evening Light Show Tour).',
-    attractions: ['112ft Adiyogi Statue', 'Dhyanalinga', 'Perur Pateeswarar Temple', 'Marudhamalai Temple'],
-  },
-  {
     id: 'r3',
     route: 'Anaikatti',
     distance: '30 KM',
