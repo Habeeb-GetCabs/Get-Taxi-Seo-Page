@@ -200,7 +200,7 @@ export const FAQS = [
   },
   {
     question: 'What are Get Taxi Kovai local ride, hourly rental, and airport transfer rates?',
-    answer: 'Local Sedan: ₹80 base + ₹28/km; SUV: ₹100 base + ₹45/km. Add ₹150 when a local ride exceeds 25 km. Example: 30 km Sedan = ₹1,070. Hourly rental rates are shown separately; please confirm the current hourly package before booking.',
+    answer: 'Local Sedan: ₹80 base + ₹28/km; SUV: ₹100 base + ₹45/km. Add ₹150 when a local ride exceeds 25 km. Example: 30 km Sedan = ₹1,070. Hourly Sedan rental: ₹375/hour for 1–2 hours, with 10 km included per hour and ₹20/km for additional distance. Rentals longer than 2 hours require a confirmed quote.',
   },
   {
     question: 'How do I book or call Get Taxi Kovai?',
