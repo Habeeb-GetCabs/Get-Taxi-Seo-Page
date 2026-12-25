@@ -10,10 +10,8 @@ export const TaxiSchema = ({
   businessName = 'Get Taxi Kovai',
   url = 'https://gettaxikovai.in',
   telephone = CALL_PHONE_E164,
-  priceRange = '₹13 - ₹15 per km',
+  priceRange = '₹80 - ₹3,500',
   currenciesAccepted = 'INR',
-  ratingValue = '4.9',
-  reviewCount = '1840',
   additionalSchema = null,
 }) => {
   const schema = {
@@ -78,68 +76,12 @@ export const TaxiSchema = ({
           'Airport Taxi Service',
           'Hourly Car Rental',
         ],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: ratingValue,
-          bestRating: '5',
-          worstRating: '1',
-          ratingCount: reviewCount,
-          reviewCount: reviewCount,
-        },
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: telephone,
           contactType: 'customer service',
           areaServed: 'IN',
           availableLanguage: ['en', 'ta'],
-        },
-        hasOfferCatalog: {
-          '@type': 'OfferCatalog',
-          name: 'Taxi Services & Tariffs',
-          itemListElement: [
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Round Trip Outstation Taxi',
-                description: 'Outstation round trips starting from ₹13/km with sedan & SUV options.',
-              },
-              priceSpecification: {
-                '@type': 'UnitPriceSpecification',
-                price: '13.00',
-                priceCurrency: 'INR',
-                unitText: 'km',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'One Way Drop Taxi',
-                description: 'Inter-city drop taxi across Tamil Nadu starting from ₹14/km.',
-              },
-              priceSpecification: {
-                '@type': 'UnitPriceSpecification',
-                price: '14.00',
-                priceCurrency: 'INR',
-                unitText: 'km',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Hourly City Car Rental',
-                description: 'Local executive rental packages with 10 km free per hour.',
-              },
-              priceSpecification: {
-                '@type': 'UnitPriceSpecification',
-                price: '350.00',
-                priceCurrency: 'INR',
-                unitText: 'hour',
-              },
-            },
-          ],
         },
         ...(additionalSchema || {}),
       },
