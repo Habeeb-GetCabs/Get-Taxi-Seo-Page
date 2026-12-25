@@ -200,10 +200,10 @@ export const TariffTable: React.FC = () => {
                     )}
                     {activeTab === 'local' && (
                       <>
-                        <th className="p-4">4 Hrs / 40 KM</th>
-                        <th className="p-4">8 Hrs / 80 KM</th>
-                        <th className="p-4">12 Hrs / 120 KM</th>
-                        <th className="p-4">Extra KM / Hour Rate</th>
+                        <th className="p-4">1 Hour</th>
+                        <th className="p-4">2 Hours</th>
+                        <th className="p-4">Included Distance</th>
+                        <th className="p-4">Extra Distance</th>
                       </>
                     )}
                     {activeTab === 'airport' && (
@@ -227,12 +227,10 @@ export const TariffTable: React.FC = () => {
                         </td>
                         <td className="p-4 text-slate-600 text-xs">Swift, WagonR, Dzire, Etios, Ritz</td>
                         <td className="p-4 font-semibold text-slate-700">4 Passengers</td>
-                        <td className="p-4 font-semibold text-slate-900">₹1,450</td>
-                        <td className="p-4 font-bold text-slate-950">₹2,850</td>
-                        <td className="p-4 font-semibold text-slate-900">₹4,250</td>
-                        <td className="p-4 text-slate-700 text-xs font-medium">
-                          ₹375 (1st 2 hrs) + ₹350/hr
-                        </td>
+                        <td className="p-4 font-semibold text-slate-900">₹375</td>
+                        <td className="p-4 font-bold text-slate-950">₹750</td>
+                        <td className="p-4 text-slate-700 text-xs font-medium">10 km per hour</td>
+                        <td className="p-4 text-slate-700 text-xs font-medium">₹20/km; 3+ hours: call for quote</td>
                       </tr>
 
                       {/* 6-Seater Family SUV Row */}
