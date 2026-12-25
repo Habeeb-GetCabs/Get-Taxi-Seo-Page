@@ -107,7 +107,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/one-way-drop-taxi-savings.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80',
     tags: ['One Way Drop Taxi', 'Coimbatore Taxi Rates', 'Outstation Fare Guide', 'Get Taxi Kovai'],
-    excerpt: 'Understand how one-way drop taxi billing works with Get Taxi Kovai. Compare the Sedan and SUV rates, 130 km minimum, ₹500 driver bata, and toll/permit exclusions with round-trip pricing.'
+    excerpt: 'Understand how one-way drop taxi billing works with Get Taxi Kovai. Compare the Sedan and SUV rates, 130 km minimum, ₹500 driver bata, and toll/permit exclusions with round-trip pricing.',
     content: [
       'Traditionally, outstation taxi operators charged passengers double distance fees—forcing travelers to pay for the return journey even if they only needed a one-way drop.',
       'Get Taxi Kovai offers one-way outstation quotes at Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata. A minimum 130 km is billable; tolls and applicable permits are extra.',
