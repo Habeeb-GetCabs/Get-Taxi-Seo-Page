@@ -2737,41 +2737,41 @@ function generateAboutPage() {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6 space-y-5 text-slate-700 text-base leading-relaxed">
-          <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Coimbatore’s Trusted Taxi Partner</h2>
+          <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Taxi Service in Coimbatore</h2>
           <p>
-            Founded in the heart of Gandhipuram, Coimbatore, <strong>Get Taxi Kovai</strong> was built to solve a major frustration among passengers: unexpected surge pricing, driver cancellations, and exorbitant return kilometer charges on one-way outstation trips.
+            Founded in the heart of Gandhipuram, Coimbatore, <strong>Get Taxi Kovai</strong> was built to solve a major frustration among passengers: unclear fares and return-distance charges on one-way outstation trips.
           </p>
           <p>
-            We introduced transparent rates (<strong class="text-slate-900">local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km</strong>, <strong class="text-slate-900">One-Way Drop: Sedan ₹17/km, SUV ₹20/km + ₹500 driver bata</strong>, and <strong class="text-slate-900">Sedan round trip ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km</strong>) with a simple policy: what you are quoted is what you pay.
+            We introduced transparent rates (<strong class="text-slate-900">local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km</strong>, <strong class="text-slate-900">One-Way Drop: Sedan ₹17/km, SUV ₹20/km + ₹500 driver bata</strong>, and <strong class="text-slate-900">Sedan round trip ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km</strong>) with a simple policy: fare components and applicable extra charges are disclosed before the trip.
           </p>
           <p>
-            Our fleet includes compact hatchbacks, executive sedans, spacious SUVs, premium MPVs, and 14-seater Tempo Travellers.
+            Vehicle categories may include compact hatchbacks, executive sedans, spacious SUVs, premium MPVs, and 14-seater Tempo Travellers, subject to availability.
           </p>
         </div>
 
         <div class="lg:col-span-6">
           <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 space-y-6">
-            <h3 class="text-xl font-bold text-slate-900">Our Core Service Promises</h3>
+            <h3 class="text-xl font-bold text-slate-900">Our Service Standards</h3>
             <div class="space-y-4 text-sm text-slate-700">
               <div class="flex items-start gap-3">
                 <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold flex-shrink-0">1</span>
                 <div>
                   <h4 class="font-bold text-slate-900">Zero Surge Pricing Policy</h4>
-                  <p class="text-xs text-slate-500">Same fair rate whether it's 2 AM, heavy rain, or peak festival hours.</p>
+                  <p class="text-xs text-slate-500">Published fare components and applicable extra charges are shared before the booking is accepted.</p>
                 </div>
               </div>
               <div class="flex items-start gap-3">
                 <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold flex-shrink-0">2</span>
                 <div>
-                  <h4 class="font-bold text-slate-900">Nilgiri Mountain Expert Drivers</h4>
-                  <p class="text-xs text-slate-500">Specialized drivers experienced on 36 hairpin bends to Ooty and 40 bends to Valparai.</p>
+                  <h4 class="font-bold text-slate-900">Hill-Route Requests</h4>
+                  <p class="text-xs text-slate-500">Contact dispatch to confirm vehicle availability and driver arrangements for hill routes.</p>
                 </div>
               </div>
               <div class="flex items-start gap-3">
                 <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold flex-shrink-0">3</span>
                 <div>
                   <h4 class="font-bold text-slate-900">Pickup Timing Confirmed by Dispatch</h4>
-                  <p class="text-xs text-slate-500">Dedicated dispatch desks across Gandhipuram, Peelamedu, RS Puram, and Saravanampatti.</p>
+                  <p class="text-xs text-slate-500">Pickup timing is confirmed based on your location, traffic and vehicle availability.</p>
                 </div>
               </div>
             </div>
@@ -2784,7 +2784,7 @@ function generateAboutPage() {
 
   return generateHtmlPage({
     title: 'About Us | Get Taxi Kovai - Premier Coimbatore Call Taxi',
-    description: 'Learn about Get Taxi Kovai, Coimbatore’s most dependable call taxi and outstation cab provider. 24/7 service, transparent rates, and verified mountain drivers.',
+    description: 'Learn about Get Taxi Kovai, a Coimbatore call taxi and outstation cab service with published fare rules and dispatch-confirmed pickup timing.',
     keywords: 'About Get Taxi Kovai, best call taxi Coimbatore, taxi company Gandhipuram, Coimbatore cab service profile',
     canonicalUrl: `${SITE_URL}/about.html`,
     activeNav: 'about',
