@@ -102,7 +102,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       driverBata: bookingData.driverBata,
       estimatedTolls: bookingData.estimatedTolls,
       totalFare: bookingData.totalFare,
-      status: 'confirmed',
+      status: 'pending',
       createdAt: new Date().toLocaleString(),
     };
 
@@ -160,7 +160,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             </div>
             <div>
               <h3 className="font-black text-lg text-slate-950">
-                {confirmedBooking ? 'Booking Confirmed!' : 'Complete Your Cab Booking'}
+                {confirmedBooking ? 'Booking Request Saved' : 'Complete Your Cab Booking'}
               </h3>
               <p className="text-xs text-slate-500 font-medium">
                 {confirmedBooking ? `Booking Reference: ${confirmedBooking.id}` : 'Fast 1-minute doorstep dispatch in Coimbatore'}
@@ -183,9 +183,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             <div className="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 flex items-start gap-3">
               <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-bold text-emerald-900 text-sm">Cab Booking Reserved Successfully!</h4>
+                <h4 className="font-bold text-emerald-900 text-sm">Your booking request is ready to send.</h4>
                 <p className="text-xs text-emerald-800 mt-1 font-medium leading-relaxed">
-                  Your reference ID is <span className="font-mono font-bold text-slate-950 bg-emerald-100 px-1.5 py-0.5 rounded">{confirmedBooking.id}</span>. Our Coimbatore dispatch team ({CALL_PHONE_DISPLAY}) will send your chauffeur contact and vehicle number.
+                  Your request reference is <span className="font-mono font-bold text-slate-950 bg-emerald-100 px-1.5 py-0.5 rounded">{confirmedBooking.id}</span>. It is saved in this browser only and has not reached dispatch yet. Send it to our team using WhatsApp below so they can confirm availability.
                 </p>
               </div>
             </div>
@@ -261,7 +261,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-md cursor-pointer text-sm"
               >
                 <MessageSquare className="w-5 h-5" />
-                <span>Confirm Instantly via WhatsApp</span>
+                <span>Send Booking Request via WhatsApp</span>
               </a>
 
               <div className="grid grid-cols-2 gap-2">
