@@ -292,7 +292,7 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
     if (tripType === 'one-way') {
       const dropLower = (useCustomKm ? `Custom Location (${customKm} km)` : dropAddress).toLowerCase();
 
-      const isSedan = selectedVehicleId === 'sedan' || selectedVehicleId === 'hatchback';
+      const isSedan = selectedVehicleId === 'sedan';
       const isSuv = selectedVehicleId === 'suv';
       if (!isSedan && !isSuv) {
         return {
