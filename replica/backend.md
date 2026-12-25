@@ -15,7 +15,9 @@ The repository contains a separate Express API in `server.ts` backed by Cloud Fi
 
 ## Booking-flow boundary
 
-The generated homepage enquiry form and the generated discovery-page enquiry/trip-planner forms post to `/api/enquiries` and then offer a WhatsApp handoff URL. They report persistence only after the server confirms the Firestore transaction and still distinguish an enquiry from a confirmed taxi booking.\n\nThe main `BookingModal.tsx` path saves a request in browser localStorage and then offers a separate WhatsApp handoff. It does not call the server API.
+The generated homepage enquiry form and the generated discovery-page enquiry/trip-planner forms post to `/api/enquiries` and then offer a WhatsApp handoff URL. They report persistence only after the server confirms the Firestore transaction and still distinguish an enquiry from a confirmed taxi booking.
+
+The main `BookingModal.tsx` path saves a request in browser localStorage and then offers a separate WhatsApp handoff. It does not call the server API.
 
 ## Automated test coverage
 
