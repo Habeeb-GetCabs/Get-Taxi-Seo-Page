@@ -412,14 +412,16 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
       const dropLower = (useCustomKm ? `Custom Location (${customKm} km)` : dropAddress).toLowerCase();
 
       const pickupLower = pickupAddress.toLowerCase();
-      const fixedRoute = selectedVehicleId === 'sedan' && (pickupLower.includes('coimbatore') || pickupLower.includes('cbe'))
+      const isAirportPickup = pickupLower.includes('airport') || pickupLower.includes('cjb');
+      const isCityPickup = (pickupLower.includes('coimbatore') || pickupLower.includes('cbe')) && !isAirportPickup;
+      const fixedRoute = selectedVehicleId === 'sedan' && (isCityPickup || isAirportPickup)
         ? FIXED_ROUTE_CARDS.find((card) => {
             if (card.id === 'r2') return false;
             const route = card.route.toLowerCase();
             if (route.startsWith('airport to ')) {
-              return (pickupLower.includes('airport') || pickupLower.includes('cjb')) && dropLower.includes(route.replace('airport to ', ''));
+              return isAirportPickup && dropLower.includes(route.replace('airport to ', ''));
             }
-            if (route.includes('airport')) return false;
+            if (route.includes('airport') || !isCityPickup) return false;
             const destinations = route.split(/[\/,]/).map((part) => part.trim()).filter(Boolean);
             return destinations.some((part) => dropLower.includes(part) || (part.includes('ooty') && dropLower.includes('ooty')));
           })
