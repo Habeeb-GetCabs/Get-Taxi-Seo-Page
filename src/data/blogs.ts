@@ -212,7 +212,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Whether you are shopping for silk sarees in Gandhipuram, exploring textile showrooms in Cross Cut Road, dining in RS Puram, or commuting to Saravanampatti IT Parks, local travel in Coimbatore demands reliable transit.',
       'Get Taxi Kovai offers unbeatable local city fares: Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km.',
       'We also provide flexible hourly rental packages (4 Hours/40 KM, 8 Hours/80 KM, 12 Hours/120 KM) allowing you to retain the same cab and driver for multiple meetings or shopping stops.',
-      'Enjoy clean AC rides, polite drivers, and instant doorstep pickup.',
+      'Request an air-conditioned vehicle and confirm the pickup timing with dispatch.',
       'For immediate local cab bookings, call +91 90437 00334!'
     ]
   },
@@ -372,7 +372,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Coimbatore is steeped in spiritual heritage, boasting ancient temples that date back over a thousand years.',
       'Perur Pateeswarar Temple: Situated on the banks of the Noyyal River, 7 km west of Coimbatore, this temple built by Chola kings features the sublime Kanaka Sabha (Golden Hall) with intricate stone carved pillars depicting 36 manifestations of Lord Shiva.',
       'Marudhamalai Murugan Temple: Perched atop a verdant hill 12 km west of Coimbatore, Marudhamalai is dedicated to Lord Murugan (Subramanya Swamy) and is surrounded by medicinal herbs.',
-      'Heritage Day Tour Package: Book Get Taxi Kovai hourly rental package (1–2 hours ₹375/hour; 3–4 hours ₹350/hour; 5–12 hours ₹300/hour. Includes 10 free km/hour; extra km ₹20/km) or our Full-Day Isha & Heritage Tour (₹3,000 for 10 Hrs / 100 KM) to conveniently visit Perur, Marudhamalai, and Isha Yoga in a single relaxing trip.',
+      'Heritage Day Tour Package: Sedan hourly rentals are ₹375/hour for 1–2 hours, with 10 km included per hour and ₹20/km for additional distance. Rentals longer than 2 hours require a confirmed quote. For the Full-Day Isha & Heritage Tour, contact dispatch to confirm the current package and itinerary.',
       'Call +91 90437 00334 to book your spiritual Kovai cab tour!'
     ]
   },
