@@ -133,7 +133,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       `*Pickup Date & Time:* ${b.pickupDate} at ${b.pickupTime}\n` +
       `*Pickup Address:* ${b.pickupAddress}\n` +
       (b.totalFare > 0 ? `*Total Fare Quote:* ₹${b.totalFare.toLocaleString('en-IN')}\n\n` : `*Fare Quote:* Best Rate on Confirmation\n\n`) +
-      `*Payment:* Standard bookings require no advance; pay the driver after the ride by Cash/UPI. Any special advance is confirmed before payment.\n` +
+      `*Payment:* Confirm payment terms with dispatch before travel.\n` +
       `*Pickup timing:* Subject to driver availability and dispatch confirmation\n` +
       `*Cancellation:* Applicable terms will be shared at confirmation\n\n` +
       `Please confirm driver & vehicle registration details!`;
