@@ -644,7 +644,7 @@ function generateHomePage() {
             <li>
               <a href="blog-coimbatore-airport-cjb-taxi-transfer-guide.html" class="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 hover:shadow-xs transition group">
                 <span class="font-bold text-slate-800 group-hover:text-amber-600">Airport Taxi (CJB)</span>
-                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 font-bold text-[10px]">24/7 Pickup</span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 font-bold text-[10px]">Airport Transfers</span>
               </a>
             </li>
             <li>
@@ -2918,7 +2918,7 @@ function generateContactPage() {
               <div id="contact-wa-handoff" class="hidden rounded-2xl bg-emerald-50 border border-emerald-300 p-4 space-y-2.5 text-xs text-emerald-950" role="status" aria-live="polite">
                 <p id="contact-wa-heading" class="font-extrabold text-emerald-900 text-sm">Action Required — Enquiry Not Yet Delivered</p>
                 <p id="contact-wa-message" class="text-slate-700 leading-relaxed">
-                  <strong>Important:</strong> Online delivery could not be confirmed automatically. Your entered details remain in the form so you can retry or edit them anytime. Please click below to open WhatsApp and <strong>press Send</strong>, or call our 24/7 dispatch desk (+91 ${PHONE_DISPLAY}).
+                  <strong>Important:</strong> Online delivery could not be confirmed automatically. Your entered details remain in the form so you can retry or edit them anytime. Please click below to open WhatsApp and <strong>press Send</strong>, or call our 24/7 booking desk (+91 ${PHONE_DISPLAY}).
                 </p>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <a id="contact-wa-link" href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-conversion-intent="whatsapp" data-cta-location="contact_form_handoff" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">
