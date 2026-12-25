@@ -7,6 +7,7 @@ The branch-only workflow is `.github/workflows/branch-validation.yml`. It must r
 Checks:
 - `npm ci`
 - `npx tsx generate-all-pages.js`
+- `node tests/generated-pages.test.mjs`
 - `node tests/conversion-tracking.test.mjs`
 - `npx tsx tests/enquiries-persistence.test.ts`
 - browser JavaScript syntax checks
@@ -28,7 +29,7 @@ Run `51798945836` completed successfully on commit `c0f255c8189a3c9100f40ef3dd86
 | Round trip Sedan 1 day | Android mobile | ₹500 + 250×₹15 = ₹4,250 before tolls/permits | Pending |
 | Round trip SUV 1 day | Android mobile | ₹500 + 250×₹20 = ₹5,500 before tolls/permits | Pending |
 | Fixed Ooty route | Android mobile | Sedan fixed fare ₹3,500; other vehicles quote-only | Pending |
-| WhatsApp handoff | Android + desktop | Correct customer, route, date, vehicle and fare in message | Pending |
+| WhatsApp handoff | Android + desktop | Correct customer, route, date, vehicle and fare in message | Pending |\n| Hero local route distance | Android + desktop | Google driving distance is used after both Places selections; no generic fallback fare | Pending |\n| Google Maps unavailable | Android + desktop | Manual KM entry is required; no invented 12/50/130 km default | Pending |\n| Airport pickup fallback | Android + desktop | Airport-to-destination route never uses city-centre fallback distance | Pending |\n| Unknown route in Distance Matrix | Android + desktop | No fare is displayed when route distance cannot be verified | Pending |
 | Local booking history | Android + desktop | Request saved on this device; no false dispatch confirmation | Pending |
 | Places autocomplete | Android + desktop | Select pickup/drop suggestions and recalculate distance | Pending |
 | Consent reject/accept | Android + desktop | Optional Google tags stay blocked until acceptance | Pending |
