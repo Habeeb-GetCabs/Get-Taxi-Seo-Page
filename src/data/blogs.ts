@@ -506,11 +506,11 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Get Taxi Kovai Editorial',
     image: '/images/blog/why-get-taxi-kovai-top-rated.webp',
     fallbackImage: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80',
-    tags: ['Top Taxi Coimbatore', 'Top Rated Taxi', 'Get Taxi Kovai +91 90437 00334', 'No Hidden Fees'],
+    tags: ['Call Taxi Coimbatore', 'Taxi Fare Guide', 'Get Taxi Kovai +91 90437 00334', 'Fare Transparency'],
     excerpt: 'Review the published fare rules, vehicle options, booking channels and dispatch-confirmed pickup process before requesting a Coimbatore taxi.'
     content: [
       '1. Transparent Pricing: Local Sedan rides are ₹80 base + ₹28/km; SUV rides are ₹100 base + ₹45/km. Add ₹150 when a local ride exceeds 25 km. One-way outstation rates are Sedan ₹17/km or SUV ₹20/km, plus ₹500 driver bata and a 130 km minimum. Round trips are Sedan ₹500 base + ₹15/km or SUV ₹500 base + ₹20/km, with a 250 km/day minimum. Tolls and applicable permits are extra.',
-      '2. Zero Return Kilometer Fee: Save up to 50% on outstation drop journeys across Tamil Nadu, Karnataka, and Kerala.',
+      '2. One-Way Billing: A one-way drop does not add a return-distance charge. The fare difference depends on the route and vehicle.',
       '3. Hourly Rental: Sedan 1–2 hours ₹375/hour, with 10 km included per hour and ₹20/km for additional distance. Rentals longer than 2 hours require a confirmed quote.',
       '4. Ooty fares are calculated using the applicable one-way or multi-day tariff.',
       '5. 24/7 Hotline +91 90437 00334: Speak directly with friendly local dispatchers anytime day or night.',
