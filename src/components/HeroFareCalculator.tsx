@@ -187,16 +187,20 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
         };
       }
       const dist = Math.max(1, calculatedDistanceKm);
-      const baseFare = dist <= 2 ? 80 : 80 + Math.round((dist - 2) * 26);
+      const isSuv = selectedVehicleId === 'suv' || selectedVehicleId === 'crysta';
+      const baseAmount = isSuv ? 100 : 80;
+      const ratePerKm = isSuv ? 45 : 28;
+      const outOfCityCharge = dist > 25 ? 150 : 0;
+      const baseFare = baseAmount + Math.round(dist * ratePerKm) + outOfCityCharge;
       return {
         chargedKm: dist,
-        ratePerKm: 26,
+        ratePerKm,
         baseFare,
         driverBata: 0,
         estimatedTolls: 0,
         totalFare: baseFare,
         isCustomQuote: false,
-        notes: 'Doorstep pickup in 5 minutes across Coimbatore with zero hidden charges.',
+        notes: 'Local fare estimate based on the selected vehicle and trip distance.',
       };
     }
 
@@ -288,85 +292,56 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
     if (tripType === 'one-way') {
       const dropLower = (useCustomKm ? `Custom Location (${customKm} km)` : dropAddress).toLowerCase();
 
-      // 1. OOTY FLAT 3500 REQUIREMENT
-      if (dropLower.includes('ooty')) {
+      const isSedan = selectedVehicleId === 'sedan' || selectedVehicleId === 'hatchback';
+      const isSuv = selectedVehicleId === 'suv';
+      if (!isSedan && !isSuv) {
         return {
-          chargedKm: calculatedDistanceKm || 87,
+          chargedKm: Math.max(calculatedDistanceKm, 130),
           ratePerKm: 0,
-          baseFare: 3500,
+          baseFare: 0,
           driverBata: 0,
           estimatedTolls: 0,
-          totalFare: 3500,
-          isCustomQuote: false,
-          notes: `Flat Rate Card Fare for Ooty One-Way Drop (All Inclusive).`,
+          totalFare: 0,
+          isCustomQuote: true,
+          notes: 'Please call us for the confirmed one-way fare for this vehicle category.',
         };
       }
 
-      // Check hill station list (non-Ooty)
-      const hillStationKeywords = ['kodaikanal', 'valparai', 'coonoor', 'kotagiri', 'munnar', 'topslip', 'yercaud', 'wayanad'];
-      const isHillStation = hillStationKeywords.some((hk) => dropLower.includes(hk));
-      const hillCharges = isHillStation ? 400 : 0;
-
-      // 2. Check matched tariff card in FIXED_ROUTE_CARDS
-      const matchedCard = FIXED_ROUTE_CARDS.find((card) => {
-        const cardLower = card.route.toLowerCase();
-        const parts = cardLower.split(/[/,]/).map((p) => p.trim());
-        return (
-          parts.some((part) => part.length > 2 && dropLower.includes(part)) ||
-          dropLower.includes(cardLower)
-        );
-      });
-
-      if (matchedCard) {
-        const baseRouteFare = matchedCard.fare;
-        const totalFare = baseRouteFare + hillCharges;
-        return {
-          chargedKm: calculatedDistanceKm || 50,
-          ratePerKm: 0,
-          baseFare: baseRouteFare,
-          driverBata: hillCharges,
-          estimatedTolls: 0,
-          totalFare,
-          isCustomQuote: false,
-          notes: `Official Tariff Card Fare: Fixed tariff rate for ${matchedCard.route}.`,
-        };
-      }
-
-      // 3. General One-Way calculation: ₹15 per km, minimum 130 km coverage, driver batta ₹500
       const chargedKm = Math.max(calculatedDistanceKm, 130);
-      const baseFare = chargedKm * 15;
+      const ratePerKm = isSuv ? 20 : 17;
+      const baseFare = chargedKm * ratePerKm;
       const driverBata = 500;
-      const total = baseFare + driverBata + hillCharges;
+      const total = baseFare + driverBata;
 
       return {
         chargedKm,
-        ratePerKm: 15,
+        ratePerKm,
         baseFare,
-        driverBata: driverBata + hillCharges,
+        driverBata,
         estimatedTolls: 0,
         totalFare: total,
         isCustomQuote: false,
-        notes: `Confirmed One-Way Drop to ${dropAddress || 'Destination'} (₹15/km, min 130 km coverage, ₹500 batta).`,
+        notes: `One-way outstation estimate: ₹${ratePerKm}/km, minimum 130 km, plus ₹500 driver bata. Tolls and applicable permits are extra.`,
       };
     }
 
-    // Round Trip calculation
+    // Round-trip outstation: minimum coverage applies per day.
     const totalMinKm = v.minKmRoundTripPerDay * tripDays;
     const actualTotalKm = Math.max(calculatedDistanceKm * 2, totalMinKm);
-    const baseFare = actualTotalKm * 15;
-    const driverBata = 400 * tripDays;
-    const estimatedTolls = Math.round(calculatedDistanceKm * 2.2);
-    const total = baseFare + driverBata + estimatedTolls;
+    const ratePerKm = selectedVehicleId === 'suv' ? 20 : v.ratePerKmRoundTrip;
+    const baseFare = 500 + actualTotalKm * ratePerKm;
+    const driverBata = 0;
+    const estimatedTolls = 0;
 
     return {
       chargedKm: actualTotalKm,
-      ratePerKm: 15,
+      ratePerKm,
       baseFare,
       driverBata,
       estimatedTolls,
-      totalFare: total,
+      totalFare: baseFare,
       isCustomQuote: false,
-      notes: `Round Trip Tour (${tripDays} Day${tripDays > 1 ? 's' : ''}) with dedicated vehicle & chauffeur.`,
+      notes: `Round-trip outstation estimate: ₹500 base + ₹${ratePerKm}/km. Minimum coverage is ${v.minKmRoundTripPerDay} km per day; tolls and applicable permits are extra.`,
     };
   }, [calculatedDistanceKm, customKm, dropAddress, hasSelectedDestination, localHours, pickupAddress, selectedVehicle, selectedVehicleId, tripDays, tripType, useCustomKm]);
 
