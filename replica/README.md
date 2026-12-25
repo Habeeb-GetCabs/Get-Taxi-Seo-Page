@@ -8,19 +8,19 @@ We are improving an owned taxi-service website, not cloning a competitor. No com
 
 | Stage | Replica Skill phase | Current status | Exit condition |
 |---|---|---|---|
-| 1 | Recon | In progress | Complete page/flow inventory and confirm important journeys on real devices. |
-| 2 | Architect | In progress | Document the actual frontend, static-page, enquiry API, data, and deployment boundaries. |
-| 3 | Design | In progress | Record the current design tokens and verify contrast, responsive states, and brand-safe imagery. |
+| 1 | Recon | Code audit complete; visual/device checks pending | Complete page/flow inventory and confirm important journeys on real devices. |
+| 2 | Architect | Documented; production configuration checks pending | Verify the actual frontend, static-page, enquiry API, data, and deployment boundaries. |
+| 3 | Design | Palette and contrast audited; visual review pending | Verify responsive states, accessibility, and brand-safe imagery. |
 | 4 | Build | In progress | Finish fare, booking, trust, SEO, and responsive fixes on this branch. |
-| 5 | Backend | In progress | Verify enquiry persistence, admin workflow, failure states, and privacy boundaries; do not imply local requests reached dispatch. |
-| 6 | Test | In progress | Automated checks pass and manual mobile/desktop booking tests are recorded. |
-| 7 | Diff / parity | Adapted | No reference competitor app was supplied; measure coverage against Get Taxi's own agreed requirements instead. |
-| 8 | Entrepreneur | In progress | Use real, linked customer feedback only; sample is currently too small for broad conclusions. |
-| 9 | Brand | In progress | Keep Get Taxi Kovai identity distinct and use only owned/licensed/brand-safe assets. |
+| 5 | Backend | Code audit and service tests reviewed; live configuration pending | Verify enquiry persistence, admin workflow, failure states, and privacy boundaries; do not imply local requests reached dispatch. |
+| 6 | Test | Automated checks passed on commit 38e; later copy/test changes awaiting latest CI; manual tests pending | Automated checks pass and manual mobile/desktop booking tests are recorded. |
+| 7 | Diff / parity | Adapted and documented | No reference competitor app was supplied; measure coverage against Get Taxi's own agreed requirements instead. |
+| 8 | Entrepreneur | Initial evidence review completed; sample remains small | Use real, linked customer feedback only; sample is currently too small for broad conclusions. |
+| 9 | Brand | Text and palette rules documented; image licensing pending | Keep Get Taxi Kovai identity distinct and use only owned/licensed/brand-safe assets. |
 | 10 | Launch | In progress | Validate landing pages, pricing copy, metadata, consent, conversion tracking, and contact paths. |
 | 11 | Deploy | Not started | Preflight passes, user approves merge, then verify the automatic production deployment. |
 
-## Confirmed project constraints
+## Working artifacts\n\n- `recon.md` — page and journey inventory.\n- `architecture.md` and `backend.md` — application and enquiry persistence map.\n- `design-tokens.json` and `design-audit.md` — palette and contrast.\n- `features.csv` and `diff.md` — requirement coverage.\n- `test-plan.md` — automated and manual verification.\n- `entrepreneur.md` — linked Google review evidence.\n- `brand.md`, `launch.md`, and `deploy-preflight.md` — brand and release gates.\n\n## Confirmed project constraints
 
 - Keep all work on `replica-skill-improvements`; do not modify `main` during implementation.
 - Current confirmed tariffs are documented in `src/data/tariffs.ts` and the project notes. Do not invent rates for vehicle categories that are quote-only.
