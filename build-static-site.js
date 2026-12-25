@@ -210,8 +210,7 @@ function getFooter() {
             Tariffs: Local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km. One-way: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (130 km minimum). Round trip: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Hourly: ₹375/hour (1–2h), ₹350/hour (3–4h), ₹300/hour (5–12h); 10 km free/hour, extra km ₹20. Multi-day tours: ₹2,000/day + ₹12/km + hill charge (Sedan ₹300 / SUV ₹500), no driver bata.
           </p>
           <div class="flex items-center gap-3 text-white font-semibold">
-            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-amber-400 text-xs">⭐ 4.9 / 5.0</span>
-            <span class="text-xs text-slate-300">6,000+ Satisfied Customers</span>
+            <a href="https://maps.google.com/maps?cid=13348914906472782557" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-300 hover:underline">Google Reviews: 4.6/5 • 9 reviews (checked 25 Dec 2026)</a>
           </div>
         </div>
 
