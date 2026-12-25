@@ -20,7 +20,7 @@ export function generatePrivacyPage() {
         Privacy Policy
       </h1>
       <p class="text-sm sm:text-base text-slate-300">
-        Effective Date: January 1, 2026 | Last Updated: September 2026 | Official Policy for <strong>gettaxikovai.in</strong>
+        Effective Date: January 1, 2026 | Last Updated: December 25, 2026 | Official Policy for <strong>gettaxikovai.in</strong>
       </p>
     </div>
   </section>
@@ -125,7 +125,7 @@ export function generateTermsPage() {
         Terms & Conditions
       </h1>
       <p class="text-sm sm:text-base text-slate-300">
-        Effective Date: January 1, 2026 | Last Updated: September 2026 | Service Guidelines for <strong>gettaxikovai.in</strong>
+        Effective Date: January 1, 2026 | Last Updated: December 25, 2026 | Service Guidelines for <strong>gettaxikovai.in</strong>
       </p>
     </div>
   </section>
@@ -232,7 +232,7 @@ export function generateCancellationRefundPage() {
         Cancellation & Refund Policy
       </h1>
       <p class="text-sm sm:text-base text-slate-300">
-        Effective Date: January 1, 2026 | Last Updated: September 2026 | Customer Friendly Policies on <strong>gettaxikovai.in</strong>
+        Effective Date: January 1, 2026 | Last Updated: December 25, 2026 | Customer Friendly Policies on <strong>gettaxikovai.in</strong>
       </p>
     </div>
   </section>
