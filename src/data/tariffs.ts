@@ -204,7 +204,7 @@ export const FAQS = [
   },
   {
     question: 'How do I book or call Get Taxi Kovai?',
-    answer: 'You can instantly book by calling or sending a WhatsApp message to +91 90437 00334. Our dispatch desk operates 24/7 with prompt 15-minute doorstep pickups in Coimbatore.',
+    answer: 'You can request a booking by calling or sending a WhatsApp message to +91 90437 00334. Our dispatch desk operates 24/7; pickup timing is confirmed based on your area, traffic and driver availability.',
   },
   {
     question: 'Are there any hidden hill station charges for Ooty or Valparai?',
