@@ -85,8 +85,8 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({ onSelectVehicle })
                       <span className="font-bold text-slate-950">{vehicle.ratePerKmRoundTrip > 0 ? `₹${vehicle.ratePerKmRoundTrip}/km` : 'Custom Quote'}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-500">Driver Allowance:</span>
-                      <span className="font-bold text-slate-800">₹{vehicle.driverBataPerDay}/day</span>
+                      <span className="text-slate-500">One-Way Driver Allowance:</span>
+                      <span className="font-bold text-slate-800">{vehicle.ratePerKmOneWay > 0 ? '₹500/trip' : 'Included in quote'}</span>
                     </div>
                   </div>
                 </div>
