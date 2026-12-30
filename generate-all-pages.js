@@ -436,7 +436,7 @@ function generateHomePage() {
             <p class="text-xs text-slate-600 mb-4">${v.popularFor}</p>
             <div class="bg-slate-50 rounded-xl p-3.5 space-y-1.5 text-xs border border-slate-200/80 mb-5">
               <div class="flex justify-between"><span class="text-slate-500">One-Way Drop:</span> <strong class="text-slate-950 font-bold">${v.ratePerKmOneWay > 0 ? '₹' + v.ratePerKmOneWay + ' / KM + ₹500 driver allowance' : 'Quote by vehicle'}</strong></div>
-              <div class="flex justify-between"><span class="text-slate-500">Round Trip:</span> <strong class="text-slate-950 font-bold">₹${v.ratePerKmRoundTrip} / KM</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">Round Trip:</span> <strong class="text-slate-950 font-bold">${v.ratePerKmRoundTrip > 0 ? "₹" + v.ratePerKmRoundTrip + " / KM" : "Quote by vehicle"}</strong></div>
               <div class="flex justify-between"><span class="text-slate-500">Min One-Way Distance:</span> <strong class="text-slate-700 font-semibold">${v.minKmOneWay} KM</strong></div>
             </div>
           </div>
