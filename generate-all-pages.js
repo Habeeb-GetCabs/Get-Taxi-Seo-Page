@@ -1437,8 +1437,8 @@ function generateTariffsPage() {
           </div>
           <div class="p-3 border-y sm:border-y-0 sm:border-x border-slate-200">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-600 block">SUV One-Way</span>
-            <span class="text-3xl sm:text-4xl font-black text-slate-950 mt-1 block">₹20 <span class="text-base font-bold text-slate-700">/ KM</span></span>
-            <span class="text-[11px] text-slate-600 mt-1 block font-semibold">+ ₹500 Driver Batta • Min 130 KM</span>
+            <span class="text-3xl sm:text-4xl font-black text-slate-950 mt-1 block">₹19 <span class="text-base font-bold text-slate-700">/ KM</span></span>
+            <span class="text-[11px] text-slate-600 mt-1 block font-semibold">+ ₹500 Driver Allowance • Min 130 KM</span>
           </div>
           <div class="p-3">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-600 block">Innova</span>
@@ -1586,7 +1586,7 @@ function generateTariffsPage() {
 
   return generateHtmlPage({
     title: 'Call Taxi In Coimbatore Tariffs & Rate Card | Get Taxi Kovai +91 90437 00334',
-    description: 'One-Way Drop taxi tariff: Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km + ₹500 driver bata (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.',
+    description: 'One-Way Drop taxi tariff: Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km + ₹500 driver allowance (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.',
     keywords: 'Call Taxi In Coimbatore tariff, Coimbatore taxi rate card, Ooty drop taxi price, one way taxi Coimbatore rate card, outstation cab tariff Coimbatore, Kovai call taxi +91 90437 00334',
     canonicalUrl: `${SITE_URL}/tariffs.html`,
     activeNav: 'tariffs',
@@ -2771,7 +2771,7 @@ function generateAboutPage() {
             Founded in the heart of Gandhipuram, Coimbatore, <strong>Get Taxi Kovai</strong> was built to solve a major frustration among passengers: unexpected surge pricing, driver cancellations, and exorbitant return kilometer charges on one-way outstation trips.
           </p>
           <p>
-            We introduced transparent rates (<strong class="text-slate-900">local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km</strong>, <strong class="text-slate-900">One-Way Drop: Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km + ₹500 driver bata</strong>, and <strong class="text-slate-900">Sedan round trip ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km</strong>) with a simple policy: what you are quoted is what you pay.
+            We introduced transparent rates (<strong class="text-slate-900">local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km</strong>, <strong class="text-slate-900">One-Way Drop: Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km + ₹500 driver allowance</strong>, and <strong class="text-slate-900">Sedan round trip ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km</strong>) with a simple policy: what you are quoted is what you pay.
           </p>
           <p>
             Today, our network covers over 500+ verified vehicles ranging from compact hatchbacks to executive sedans, spacious Ertigas, luxury Innova Crystas, and 14-seater Tempo Travellers.
