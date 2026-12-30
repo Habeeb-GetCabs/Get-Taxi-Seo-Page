@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { TripType, LocationOption, VehicleCategory } from '../types';
 import { POPULAR_LOCATIONS, VEHICLES } from '../data/locations';
-import { FIXED_ROUTE_CARDS } from '../data/tariffs';
 import { CALL_PHONE_DISPLAY, CALL_PHONE_TEL, WHATSAPP_BASE_URL } from '../data/contact';
 import { LocationAutocompleteInput } from './LocationAutocompleteInput';
 import { Car, MapPin, Calendar, Clock, ArrowRight, ShieldCheck, CheckCircle2, ChevronRight, Info, AlertCircle, Sparkles, Navigation, Phone, MessageSquare } from 'lucide-react';
