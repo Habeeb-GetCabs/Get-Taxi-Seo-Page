@@ -96,7 +96,7 @@ function generateHomePage() {
           </h1>
 
           <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-            Experience reliable, transparent taxi travel with Coimbatore’s premier call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹20/km), and Hourly Rentals (from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs)). 6,000+ satisfied customers, verified drivers, and zero hidden charges.
+            Experience reliable, transparent taxi travel with Coimbatore’s premier call taxi service. Instant local city rides, One-Way Drops (Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km), and Hourly Rentals (from ₹375/hour (1–2 hrs), ₹350/hour (3–4 hrs), ₹300/hour (5–12 hrs)). 6,000+ satisfied customers, verified drivers, and zero hidden charges.
             <span class="block text-xs text-slate-400 mt-1">*Within Coimbatore Municipal Corporation limits, subject to peak traffic and vehicle availability.</span>
           </p>
 
@@ -185,6 +185,7 @@ function generateHomePage() {
                 <select id="calc-vehicle" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-400 focus:outline-none">
                   <option value="sedan" selected>Executive Sedan (Dzire / Etios) - 4 Seater AC</option>
                   <option value="suv">Family SUV (Ertiga) - 6 Seater AC</option>
+                  <option value="innova">Toyota Innova - 7 Seater AC</option>
                   <option value="crysta">Innova Crysta - 7 Seater Luxury AC</option>
                 </select>
               </div>
@@ -283,9 +284,9 @@ function generateHomePage() {
             🚀
           </div>
           <h3 class="text-lg font-bold text-slate-900 mb-1">One-Way Drop Taxi</h3>
-          <p class="text-xs text-slate-500 mb-4">Sedan ₹17/km • SUV ₹20/km</p>
+          <p class="text-xs text-slate-500 mb-4">Sedan ₹17/km • SUV ₹19/km • Innova ₹21/km • Crysta ₹25/km</p>
           <div class="space-y-2 text-sm border-t border-slate-200 pt-3">
-            <div class="flex justify-between"><span class="text-slate-600">One-Way Rates:</span> <strong class="text-emerald-700 font-bold">Sedan ₹17/km • SUV ₹20/km</strong></div>
+            <div class="flex justify-between"><span class="text-slate-600">One-Way Rates:</span> <strong class="text-emerald-700 font-bold">Sedan ₹17/km • SUV ₹19/km • Innova ₹21/km • Crysta ₹25/km</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">Min Billable:</span> <strong class="text-slate-900">130 km minimum + ₹500 driver bata</strong></div>
             <div class="flex justify-between"><span class="text-slate-600">Extra Charges:</span> <strong class="text-slate-900">Tolls & Permits Extra</strong></div>
           </div>
@@ -434,7 +435,7 @@ function generateHomePage() {
             </div>
             <p class="text-xs text-slate-600 mb-4">${v.popularFor}</p>
             <div class="bg-slate-50 rounded-xl p-3.5 space-y-1.5 text-xs border border-slate-200/80 mb-5">
-              <div class="flex justify-between"><span class="text-slate-500">One-Way Drop:</span> <strong class="text-slate-950 font-bold">${v.id === 'sedan' ? '₹17 / KM + ₹500 bata' : (v.id === 'suv' || v.id === 'crysta' ? '₹20 / KM + ₹500 bata' : 'Quote by vehicle')}</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">One-Way Drop:</span> <strong class="text-slate-950 font-bold">${v.ratePerKmOneWay > 0 ? '₹' + v.ratePerKmOneWay + ' / KM + ₹500 driver allowance' : 'Quote by vehicle'}</strong></div>
               <div class="flex justify-between"><span class="text-slate-500">Round Trip:</span> <strong class="text-slate-950 font-bold">₹${v.ratePerKmRoundTrip} / KM</strong></div>
               <div class="flex justify-between"><span class="text-slate-500">Min One-Way Distance:</span> <strong class="text-slate-700 font-semibold">${v.minKmOneWay} KM</strong></div>
             </div>
@@ -1159,10 +1160,12 @@ function generateHomePage() {
         const pickupText = (pickupInput.value || '').trim();
         const dropText = (dropInput.value || '').trim();
         const isCrysta = activeVehicle === 'crysta';
+        const isInnova = activeVehicle === 'innova';
         const isSedan = activeVehicle === 'sedan';
         const vehName = isCrysta
           ? 'Innova Crysta - 7 Seater Luxury AC'
-          : (isSedan ? 'Executive Sedan (Dzire / Etios) - 4 Seater AC' : 'Family SUV (Ertiga) - 6 Seater AC');
+          : (isInnova ? 'Toyota Innova - 7 Seater AC'
+            : (isSedan ? 'Executive Sedan (Dzire / Etios) - 4 Seater AC' : 'Family SUV (Ertiga) - 6 Seater AC'));
 
         let distText = '';
         let estimatedFare = 0;
@@ -1265,7 +1268,13 @@ function generateHomePage() {
           bookingSummary = 'Outstation Trip from ' + pickupText + ' to ' + dropText;
 
           const chargedKm = Math.max(130, km);
-          const ratePerKm = isSedan ? 17 : 20;
+          const ratePerKm = ({ sedan: 17, suv: 19, innova: 21, crysta: 25 })[activeVehicle] || 0;
+          if (!ratePerKm) {
+            distDisp.textContent = distText;
+            fareDisp.textContent = 'Quote required';
+            breakdownDisp.textContent = '*Please contact Get Taxi Kovai for this vehicle category’s one-way fare.';
+            return;
+          }
           estimatedFare = Math.round((chargedKm * ratePerKm) + 500);
           breakdownText = '*One-way outstation: ' + chargedKm + ' km charged × ₹' + ratePerKm + '/km + ₹500 driver bata. Toll and permits extra.';
         } else if (activeRideType === 'hourly') {
@@ -1397,7 +1406,7 @@ function generateTariffsPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Call Taxi In Coimbatore Tariffs & Rate Card - Get Taxi Kovai",
-    "description": "Transparent One-Way taxi tariff: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata (minimum 130 km charged distance; tolls and permits extra). Hourly rentals from ₹375.",
+    "description": "Transparent One-Way taxi tariff: Sedan ₹17/km + ₹500 driver bata; SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km + ₹500 driver allowance (minimum 130 km charged distance; tolls and permits extra). Hourly rentals from ₹375.",
     "url": `${SITE_URL}/tariffs.html`
   };
 
@@ -1420,7 +1429,7 @@ function generateTariffsPage() {
         <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-950">One-Way Drop Taxi Tariff</h2>
         <p class="text-sm sm:text-base text-slate-900 mt-2 font-medium">Clear, upfront rates for intercity one-way drops across Tamil Nadu, Kerala, and Karnataka with zero return kilometer fees.</p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 bg-white/95 backdrop-blur-xs p-6 rounded-2xl border border-amber-300 shadow-sm text-center">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 bg-white/95 backdrop-blur-xs p-6 rounded-2xl border border-amber-300 shadow-sm text-center">
           <div class="p-3">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-600 block">Sedan One-Way</span>
             <span class="text-3xl sm:text-4xl font-black text-amber-600 mt-1 block">₹17 <span class="text-base font-bold text-slate-700">/ KM</span></span>
@@ -1432,9 +1441,14 @@ function generateTariffsPage() {
             <span class="text-[11px] text-slate-600 mt-1 block font-semibold">+ ₹500 Driver Batta • Min 130 KM</span>
           </div>
           <div class="p-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 block">SUV</span>
-            <span class="text-3xl sm:text-4xl font-black text-emerald-700 mt-1 block">₹20 <span class="text-base font-bold text-slate-700">/ KM</span></span>
-            <span class="text-[11px] text-slate-600 mt-1 block font-semibold">+ ₹500 Driver Batta • Min 130 KM</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 block">Innova</span>
+            <span class="text-3xl sm:text-4xl font-black text-emerald-700 mt-1 block">₹21 <span class="text-base font-bold text-slate-700">/ KM</span></span>
+            <span class="text-[11px] text-slate-600 mt-1 block font-semibold">+ ₹500 Driver Allowance • Min 130 KM</span>
+          </div>
+          <div class="p-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 block">Innova Crysta</span>
+            <span class="text-3xl sm:text-4xl font-black text-slate-950 mt-1 block">₹25 <span class="text-base font-bold text-slate-700">/ KM</span></span>
+            <span class="text-[11px] text-slate-600 mt-1 block font-semibold">+ ₹500 Driver Allowance • Min 130 KM</span>
           </div>
         </div>
 
@@ -1487,7 +1501,7 @@ function generateTariffsPage() {
               </div>
               <ul class="space-y-2 text-xs text-slate-600 mt-4 mb-6">
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Capacity: <strong class="text-slate-900">${v.passengers} Passengers + ${v.luggage} Bags</strong></span></li>
-                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>One-Way Drop: <strong class="text-slate-900">${v.id === 'sedan' ? '₹17/km (+₹500 driver bata)' : (v.id === 'suv' ? '₹20/km (+₹500 driver bata)' : 'Custom Quote')}</strong></span></li>
+                <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>One-Way Drop: <strong class="text-slate-900">${v.ratePerKmOneWay > 0 ? '₹' + v.ratePerKmOneWay + '/km (+₹500 driver allowance)' : 'Custom Quote'}</strong></span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>Zero surge pricing policy</span></li>
                 <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">✓</span> <span>'Hourly: ₹375/hour (1–2h), ₹350/hour (3–4h), ₹300/hour (5–12h)'</span></li>
               </ul>
@@ -1572,7 +1586,7 @@ function generateTariffsPage() {
 
   return generateHtmlPage({
     title: 'Call Taxi In Coimbatore Tariffs & Rate Card | Get Taxi Kovai +91 90437 00334',
-    description: 'One-Way Drop taxi tariff: Sedan ₹17/km, SUV ₹20/km + ₹500 driver bata (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.',
+    description: 'One-Way Drop taxi tariff: Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km + ₹500 driver bata (minimum 130 km billable distance; tolls and permits extra). Hourly rentals from ₹375.',
     keywords: 'Call Taxi In Coimbatore tariff, Coimbatore taxi rate card, Ooty drop taxi price, one way taxi Coimbatore rate card, outstation cab tariff Coimbatore, Kovai call taxi +91 90437 00334',
     canonicalUrl: `${SITE_URL}/tariffs.html`,
     activeNav: 'tariffs',
@@ -2757,7 +2771,7 @@ function generateAboutPage() {
             Founded in the heart of Gandhipuram, Coimbatore, <strong>Get Taxi Kovai</strong> was built to solve a major frustration among passengers: unexpected surge pricing, driver cancellations, and exorbitant return kilometer charges on one-way outstation trips.
           </p>
           <p>
-            We introduced transparent rates (<strong class="text-slate-900">local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km</strong>, <strong class="text-slate-900">One-Way Drop: Sedan ₹17/km, SUV ₹20/km + ₹500 driver bata</strong>, and <strong class="text-slate-900">Sedan round trip ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km</strong>) with a simple policy: what you are quoted is what you pay.
+            We introduced transparent rates (<strong class="text-slate-900">local Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km</strong>, <strong class="text-slate-900">One-Way Drop: Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km + ₹500 driver bata</strong>, and <strong class="text-slate-900">Sedan round trip ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km</strong>) with a simple policy: what you are quoted is what you pay.
           </p>
           <p>
             Today, our network covers over 500+ verified vehicles ranging from compact hatchbacks to executive sedans, spacious Ertigas, luxury Innova Crystas, and 14-seater Tempo Travellers.
