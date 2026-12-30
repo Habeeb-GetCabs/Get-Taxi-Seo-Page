@@ -286,87 +286,64 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
     }
 
     if (tripType === 'one-way') {
-      const dropLower = (useCustomKm ? `Custom Location (${customKm} km)` : dropAddress).toLowerCase();
+      const ratePerKm = v.ratePerKmOneWay || 0;
+      const minimumKm = v.minKmOneWay || 130;
+      const chargedKm = Math.max(calculatedDistanceKm, minimumKm);
 
-      // 1. OOTY FLAT 3500 REQUIREMENT
-      if (dropLower.includes('ooty')) {
+      if (!ratePerKm) {
         return {
-          chargedKm: calculatedDistanceKm || 87,
+          chargedKm,
           ratePerKm: 0,
-          baseFare: 3500,
+          baseFare: 0,
           driverBata: 0,
           estimatedTolls: 0,
-          totalFare: 3500,
-          isCustomQuote: false,
-          notes: `Flat Rate Card Fare for Ooty One-Way Drop (All Inclusive).`,
+          totalFare: 0,
+          isCustomQuote: true,
+          notes: `Please contact Get Taxi Kovai for the one-way fare for ${v.name}.`,
         };
       }
 
-      // Check hill station list (non-Ooty)
-      const hillStationKeywords = ['kodaikanal', 'valparai', 'coonoor', 'kotagiri', 'munnar', 'topslip', 'yercaud', 'wayanad'];
-      const isHillStation = hillStationKeywords.some((hk) => dropLower.includes(hk));
-      const hillCharges = isHillStation ? 400 : 0;
-
-      // 2. Check matched tariff card in FIXED_ROUTE_CARDS
-      const matchedCard = FIXED_ROUTE_CARDS.find((card) => {
-        const cardLower = card.route.toLowerCase();
-        const parts = cardLower.split(/[/,]/).map((p) => p.trim());
-        return (
-          parts.some((part) => part.length > 2 && dropLower.includes(part)) ||
-          dropLower.includes(cardLower)
-        );
-      });
-
-      if (matchedCard) {
-        const baseRouteFare = matchedCard.fare;
-        const totalFare = baseRouteFare + hillCharges;
-        return {
-          chargedKm: calculatedDistanceKm || 50,
-          ratePerKm: 0,
-          baseFare: baseRouteFare,
-          driverBata: hillCharges,
-          estimatedTolls: 0,
-          totalFare,
-          isCustomQuote: false,
-          notes: `Official Tariff Card Fare: Fixed tariff rate for ${matchedCard.route}.`,
-        };
-      }
-
-      // 3. General One-Way calculation: ₹15 per km, minimum 130 km coverage, driver batta ₹500
-      const chargedKm = Math.max(calculatedDistanceKm, 130);
-      const baseFare = chargedKm * 15;
+      const baseFare = chargedKm * ratePerKm;
       const driverBata = 500;
-      const total = baseFare + driverBata + hillCharges;
-
       return {
         chargedKm,
-        ratePerKm: 15,
+        ratePerKm,
         baseFare,
-        driverBata: driverBata + hillCharges,
+        driverBata,
         estimatedTolls: 0,
-        totalFare: total,
+        totalFare: baseFare + driverBata,
         isCustomQuote: false,
-        notes: `Confirmed One-Way Drop to ${dropAddress || 'Destination'} (₹15/km, min 130 km coverage, ₹500 batta).`,
+        notes: `One-way outstation: ${chargedKm} km charged × ₹${ratePerKm}/km + ₹500 driver allowance. Toll and permit charges extra.`,
       };
     }
 
-    // Round Trip calculation
+    // Round Trip calculation: only Sedan and SUV have confirmed published rates.
+    const rateKm = v.ratePerKmRoundTrip || 0;
+    if (!rateKm) {
+      return {
+        chargedKm: 0,
+        ratePerKm: 0,
+        baseFare: 0,
+        driverBata: 0,
+        estimatedTolls: 0,
+        totalFare: 0,
+        isCustomQuote: true,
+        notes: `Please contact Get Taxi Kovai for the round-trip fare for ${v.name}.`,
+      };
+    }
     const totalMinKm = v.minKmRoundTripPerDay * tripDays;
     const actualTotalKm = Math.max(calculatedDistanceKm * 2, totalMinKm);
-    const baseFare = actualTotalKm * 15;
-    const driverBata = 400 * tripDays;
-    const estimatedTolls = Math.round(calculatedDistanceKm * 2.2);
-    const total = baseFare + driverBata + estimatedTolls;
+    const baseFare = 500 + actualTotalKm * rateKm;
 
     return {
       chargedKm: actualTotalKm,
-      ratePerKm: 15,
+      ratePerKm: rateKm,
       baseFare,
-      driverBata,
-      estimatedTolls,
-      totalFare: total,
+      driverBata: 0,
+      estimatedTolls: 0,
+      totalFare: baseFare,
       isCustomQuote: false,
-      notes: `Round Trip Tour (${tripDays} Day${tripDays > 1 ? 's' : ''}) with dedicated vehicle & chauffeur.`,
+      notes: `Round trip: ₹500 base + ₹${rateKm}/km, with ${totalMinKm} km minimum coverage. Toll and parking charges extra where applicable.`,
     };
   }, [calculatedDistanceKm, customKm, dropAddress, hasSelectedDestination, localHours, pickupAddress, selectedVehicle, selectedVehicleId, tripDays, tripType, useCustomKm]);
 
@@ -686,20 +663,18 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
                 } else if (tripType === 'airport') {
                   itemTotalDisplay = 'Best Rate';
                 } else if (tripType === 'one-way') {
-                  if (fareBreakdown.totalFare > 0) {
+                  if (fareBreakdown.isCustomQuote) {
+                    itemTotalDisplay = 'Call for Best Price';
+                  } else if (fareBreakdown.totalFare > 0) {
                     itemTotalDisplay = `₹${fareBreakdown.totalFare.toLocaleString('en-IN')}`;
                   } else {
                     itemTotalDisplay = 'Enter Locations';
                   }
                 } else {
-                  if (hasSelectedDestination && fareBreakdown.totalFare > 0) {
-                    const minKm = (v as any).minKmRoundTripPerDay || 250;
-                    const rateKm = (v as any).ratePerKmRoundTrip || 15;
-                    const batta = (v as any).driverBataPerDay || 400;
-                    const totalMin = minKm * tripDays;
-                    const totalKm = Math.max(calculatedDistanceKm * 2, totalMin);
-                    const itemTotal = totalKm * rateKm + batta * tripDays + Math.round(calculatedDistanceKm * 2.2);
-                    itemTotalDisplay = `₹${itemTotal.toLocaleString('en-IN')}`;
+                  if (fareBreakdown.isCustomQuote) {
+                    itemTotalDisplay = 'Call for Best Price';
+                  } else if (fareBreakdown.totalFare > 0) {
+                    itemTotalDisplay = `₹${fareBreakdown.totalFare.toLocaleString('en-IN')}`;
                   } else {
                     itemTotalDisplay = 'Enter Locations';
                   }
