@@ -187,16 +187,19 @@ export const HeroFareCalculator: React.FC<HeroFareCalculatorProps> = ({
         };
       }
       const dist = Math.max(1, calculatedDistanceKm);
-      const baseFare = dist <= 2 ? 80 : 80 + Math.round((dist - 2) * 26);
+      const isSedan = selectedVehicleId === 'sedan' || selectedVehicleId === 'hatchback';
+      const ratePerKm = isSedan ? 28 : 45;
+      const baseFare = (isSedan ? 80 : 100) + dist * ratePerKm;
+      const outOfCityCharge = dist > 25 ? 150 : 0;
       return {
         chargedKm: dist,
-        ratePerKm: 26,
+        ratePerKm,
         baseFare,
         driverBata: 0,
         estimatedTolls: 0,
-        totalFare: baseFare,
+        totalFare: baseFare + outOfCityCharge,
         isCustomQuote: false,
-        notes: 'Doorstep pickup in 5 minutes across Coimbatore with zero hidden charges.',
+        notes: `${isSedan ? 'Sedan ₹80 base + ₹28/km' : 'SUV ₹100 base + ₹45/km'}${outOfCityCharge ? ' + ₹150 out-of-city charge (over 25 km)' : ''}.`,
       };
     }
 
