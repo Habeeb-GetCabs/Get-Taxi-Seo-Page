@@ -272,7 +272,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'The NH544 six-lane highway connects Coimbatore to Erode (Yellow City/Turmeric City) and Salem (Steel City). This corridor handles immense daily business traffic for textiles, steel works, agriculture, and educational institutions.',
       'Distance & Travel Time: Coimbatore to Erode is ~100 km (2 hours drive via Avinashi & Perundurai), while Salem is ~165 km (3 hours drive).',
       'One-Way Drop vs. Bus Commute: Taking a private Get Taxi Kovai cab offers luggage space, doorstep pickup from your hotel or home in Kovai, direct drop at Erode Railway Station or Salem Steel Plant, and zero stress.',
-      'Transparent Fare Breakdown: One-way drop at Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km, or SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km + ₹500 driver allowance (minimum 130 km billable distance; tolls & permits extra). Round trip at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km.',
+      'Transparent Fare Breakdown: One-way drop at Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km and Innova Crysta ₹25/km + ₹500 driver allowance (minimum 130 km billable distance; tolls & permits extra). Round trip at Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km.',
       'Call +91 90437 00334 for instant 24/7 Erode and Salem cab reservations.'
     ]
   },
@@ -387,11 +387,11 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/coimbatore-to-bangalore-highway.webp',
     fallbackImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Vidhana_Soudha_Bangalore.jpg/800px-Vidhana_Soudha_Bangalore.jpg',
     tags: ['Coimbatore to Bangalore Taxi', 'Bengaluru Drop Cab', 'NH44 Highway Taxi', 'Zero Return Fare', 'Get Taxi Kovai'],
-    excerpt: 'Travel comfortably from Coimbatore to Bangalore (360 km) via Salem & Hosur with Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km, or SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km one-way drop taxis and zero return charges.',
+    excerpt: 'Travel comfortably from Coimbatore to Bangalore (360 km) via Salem & Hosur with Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km and Innova Crysta ₹25/km one-way drop taxis and zero return charges.',
     content: [
       'The 360 km journey from Coimbatore to Bengaluru via Salem, Dharmapuri, and Hosur along the NH44 expressway is one of South India’s smoothest highway routes (~6 to 7 hours drive time).',
       'Whether heading to Kempegowda International Airport (BLR), Electronic City, Whitefield, or Koramangala, private taxi drops eliminate bus transfer hassles.',
-      'Cost Advantage: Traditional taxis charge for 720 km (round trip). With Get Taxi Kovai One-Way Drop Taxi, you pay strictly for the 360 km traveled at Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km, or SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km + ₹500 driver allowance (toll and permit charges extra).',
+      'Cost Advantage: Traditional taxis charge for 720 km (round trip). With Get Taxi Kovai One-Way Drop Taxi, you pay strictly for the 360 km traveled at Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km and Innova Crysta ₹25/km + ₹500 driver allowance (toll and permit charges extra).',
       'Vehicles Available: Comfortable Hatchbacks, Sedan (Swift Dzire, Etios), 6-Seater Ertiga, and Luxury 7-Seater Innova Crysta with experienced highway captains.',
       'Book your Bangalore drop taxi by calling +91 90437 00334!'
     ]
@@ -451,7 +451,7 @@ export const BLOG_POSTS: BlogPost[] = [
     content: [
       'Traveling the 500 km distance between Coimbatore and Chennai takes approximately 8 to 9 hours along the smooth NH544 and NH38 National Highways.',
       'Why Choose a One-Way Taxi over Flights or Trains? When traveling with family or heavy luggage, last-minute flight tickets can cost over ₹15,000. Trains are frequently sold out weeks in advance.',
-      'Get Taxi Kovai One-Way Drop Rates: Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km, and SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km + ₹500 driver allowance (minimum 130 km billable distance; toll and permit charges extra) for the ENTIRE vehicle.',
+      'Get Taxi Kovai One-Way Drop Rates: Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km and Innova Crysta ₹25/km + ₹500 driver allowance (minimum 130 km billable distance; toll and permit charges extra) for the ENTIRE vehicle.',
       'Doorstep pickup from your home in Kovai directly to Chennai Central, Airport, OMR, or ECR without changing transport.',
       'Book your Chennai highway cab by calling +91 90437 00334!'
     ]
@@ -509,7 +509,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ['Top Taxi Coimbatore', 'Top Rated Taxi', 'Get Taxi Kovai +91 90437 00334', 'No Hidden Fees'],
     excerpt: 'Discover why over 50,000 passengers trust Get Taxi Kovai as the most transparent, affordable, and reliable taxi service in Coimbatore.',
     content: [
-      '1. Unbeatable Transparent Pricing: Local Sedan rides start at Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km; One-Way Outstation drops at Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km (+ ₹500 driver bata, min 130 km); Round Trips: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Local fares: Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km, plus ₹150 when distance exceeds 25 km.',
+      '1. Unbeatable Transparent Pricing: Local Sedan rides start at Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km; add ₹150 when local distance exceeds 25 km; One-Way Outstation drops at Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km, Innova Crysta ₹25/km (+ ₹500 driver allowance, min 130 km); Round Trips: Sedan ₹500 base + ₹15/km; SUV ₹500 base + ₹20/km. Local fares: Sedan ₹80 base + ₹28/km; SUV ₹100 base + ₹45/km, plus ₹150 when distance exceeds 25 km.',
       '2. Zero Return Kilometer Fee: Save up to 50% on outstation drop journeys across Tamil Nadu, Karnataka, and Kerala.',
       '3. Hourly Rental Tariff Rule: 1–2 hours ₹375/hour; 3–4 hours ₹350/hour; 5–12 hours ₹300/hour. Includes 10 free km/hour; extra km ₹20/km.',
       '4. Ooty fares are calculated using the applicable one-way or multi-day tariff.',
