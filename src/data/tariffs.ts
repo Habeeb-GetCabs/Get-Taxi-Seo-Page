@@ -187,9 +187,9 @@ export const TARIFF_POLICIES = [
   {
     title: 'One-Way Drop Taxi Rules',
     points: [
-      'One-Way Rates: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata.',
+      'One-Way Rates: Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km and Innova Crysta ₹25/km; ₹500 driver allowance; 130 km minimum.',
       'Minimum charged distance: 130 km for one-way outstation trips.',
-      'Driver bata: ₹500 for Sedan and SUV.',
+      'Driver allowance: ₹500 per one-way outstation trip.',
       'Toll charges and applicable permit charges are extra.',
       'Zero return kilometer charges for one-way drops.',
     ],
@@ -225,7 +225,7 @@ export const TARIFF_POLICIES = [
 export const FAQS = [
   {
     question: 'How is the fare calculated for outstation one-way drop taxis with Get Taxi Kovai?',
-    answer: 'One-way outstation: Sedan ₹17/km + ₹500 driver bata; SUV ₹20/km + ₹500 driver bata. Minimum charged distance: 130 km. There are no return-kilometre charges.',
+    answer: 'One-way outstation: Sedan ₹17/km, SUV ₹19/km, Innova ₹21/km and Innova Crysta ₹25/km. Add ₹500 driver allowance; minimum charged distance is 130 km. No return-kilometre charge.',
   },
   {
     question: 'What is the fare for outstation round trips?',
