@@ -462,9 +462,38 @@ function generateHtmlPage({
   bodyContent,
   schemaJson = null
 }) {
-  const finalSchema = schemaJson
-    ? [DEFAULT_GLOBAL_SCHEMA, ...(Array.isArray(schemaJson) ? schemaJson : [schemaJson])]
-    : DEFAULT_GLOBAL_SCHEMA;
+  const pageSchemas = schemaJson
+    ? (Array.isArray(schemaJson) ? schemaJson : [schemaJson])
+    : [];
+  // Keep one canonical business entity per page. Page-specific details are merged
+  // into the shared TaxiService entity instead of emitting duplicate @id nodes.
+  const schemaById = new Map([[DEFAULT_GLOBAL_SCHEMA["@id"], { ...DEFAULT_GLOBAL_SCHEMA }]]);
+  const additionalSchemas = [];
+  for (const item of pageSchemas) {
+    if (!item || typeof item !== 'object') continue;
+    const existing = item["@id"] ? schemaById.get(item["@id"]) : null;
+    if (existing) {
+      const mergedTypes = [...new Set([
+        ...(Array.isArray(existing["@type"]) ? existing["@type"] : [existing["@type"]]),
+        ...(Array.isArray(item["@type"]) ? item["@type"] : [item["@type"]])
+      ].filter(Boolean))];
+      const mergedAreas = [...(existing.areaServed || []), ...(item.areaServed || [])];
+      schemaById.set(item["@id"], {
+        ...existing,
+        ...item,
+        "@type": mergedTypes,
+        areaServed: [...new Map(mergedAreas.map(area => [
+          typeof area === 'string' ? area : (area.name || JSON.stringify(area)),
+          area
+        ])).values()]
+      });
+    } else if (item["@id"]) {
+      schemaById.set(item["@id"], item);
+    } else {
+      additionalSchemas.push(item);
+    }
+  }
+  const finalSchema = [...schemaById.values(), ...additionalSchemas];
   const safeTitle = String(title || '').replace(/"/g, '&quot;');
   const safeDesc = String(description || '').replace(/"/g, '&quot;');
   const safeKeywords = String(keywords || '').replace(/"/g, '&quot;');
@@ -491,7 +520,7 @@ function generateHtmlPage({
     <script src="/js/fraud-radar.js" defer></script>
     <title>${safeTitle}</title>
     <meta name="description" content="${safeDesc}" />
-    <meta name="keywords" content="${safeKeywords}" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="${canonicalUrl}" />
     
     <!-- Google Search Favicon Optimization (Exact match tag requirement) -->
@@ -519,6 +548,11 @@ function generateHtmlPage({
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Get Taxi Kovai" />
     <meta property="og:image" content="https://gettaxikovai.in/images/brand/og-banner.webp" />
+    <meta property="og:image:alt" content="Get Taxi Kovai — Coimbatore taxi and outstation cab service" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${safeTitle}" />
+    <meta name="twitter:description" content="${safeDesc}" />
+    <meta name="twitter:image" content="https://gettaxikovai.in/images/brand/og-banner.webp" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -577,11 +611,9 @@ ${JSON.stringify(finalSchema, null, 2)}
             if (pickup) pickup.addEventListener(evt, loadGmaps, { once: true, passive: true });
             if (drop) drop.addEventListener(evt, loadGmaps, { once: true, passive: true });
           });
-          if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(loadGmaps, { timeout: 2500 });
-          } else {
-            setTimeout(loadGmaps, 2000);
-          }
+          // Load Places only after a visitor interacts with a location field.
+          // Avoids downloading and executing the Maps SDK on page load for visitors
+          // who only read the page or use the call/WhatsApp buttons.
         }
       });
     </script>` : ''}
