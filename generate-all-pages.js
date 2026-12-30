@@ -1291,9 +1291,7 @@ function generateHomePage() {
 
         distDisp.textContent = distText;
 
-        const fareText = activeRideType === 'local' && currentDrivingKm > 25
-          ? '₹' + (estimatedFare - 20).toLocaleString('en-IN') + '~₹' + estimatedFare.toLocaleString('en-IN')
-          : '₹' + estimatedFare.toLocaleString('en-IN');
+        const fareText = '₹' + estimatedFare.toLocaleString('en-IN');
         fareDisp.textContent = fareText;
         breakdownDisp.textContent = breakdownText;
 
