@@ -47,7 +47,7 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({ onSelectVehicle })
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
                   <span className="absolute top-3 left-3 bg-amber-400 text-slate-950 text-xs font-black px-3 py-1 rounded-full shadow">
-                    One-Way ₹{vehicle.ratePerKmOneWay}/km
+                    {vehicle.ratePerKmOneWay > 0 ? `One-Way ₹${vehicle.ratePerKmOneWay}/km` : 'One-Way Custom Quote'}
                   </span>
 
                   <span className="absolute top-3 right-3 bg-white/95 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full border border-emerald-200 shadow-sm">
@@ -82,11 +82,11 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({ onSelectVehicle })
                   <div className="pt-3 border-t border-slate-100 text-xs space-y-1.5 font-medium">
                     <div className="flex justify-between">
                       <span className="text-slate-500">Round Trip Rate:</span>
-                      <span className="font-bold text-slate-950">₹{vehicle.ratePerKmRoundTrip}/km</span>
+                      <span className="font-bold text-slate-950">{vehicle.ratePerKmRoundTrip > 0 ? `₹${vehicle.ratePerKmRoundTrip}/km` : 'Custom Quote'}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-500">Driver Allowance:</span>
-                      <span className="font-bold text-slate-800">₹{vehicle.driverBataPerDay}/day</span>
+                      <span className="text-slate-500">One-Way Driver Allowance:</span>
+                      <span className="font-bold text-slate-800">{vehicle.ratePerKmOneWay > 0 ? '₹500/trip' : 'Included in quote'}</span>
                     </div>
                   </div>
                 </div>
